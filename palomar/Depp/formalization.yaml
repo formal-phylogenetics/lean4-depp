@@ -12,14 +12,20 @@ project:
     Aguileta and Ollier; Layer and Rhodes, by their argument); with positive branch lengths n - 1
     dimensions are necessary, so DEPP's loss can vanish in R^k exactly when the sequences of distinct
     taxa differ and k >= n - 1; inserting a leaf into a Layer-Rhodes embedding; the uniqueness of the
-    unrooted tree of an additive matrix and the non-uniqueness of the rooted one; the default
-    embedding size; the asymptotics of DEPP's subsample size and its correction; and the bound 17 on
-    the HGT sum in binary trees, with the finding that the minimum is 18 on rooted trees and on
+    unrooted tree of an additive matrix and the non-uniqueness of the rooted one; the almost sure
+    convergence of the Jukes-Cantor distances of sequences evolving under the Jukes-Cantor model on a
+    tree to the tree's distances; the default embedding size; the asymptotics of DEPP's subsample
+    size and its correction, and the convergence of its subsampling distribution; and the bound 17
+    on the HGT sum in binary trees, with the finding that the minimum is 18 on rooted trees and on
     unrooted trees with seven taxa or more.
 
 
-    Not formalized: the convergence of the Jukes-Cantor distance, which needs a model of sequence
-    evolution on trees, and Theorem 2.2.1 of Politis, Romano and Wolf on subsampling.
+    The cited results are proved: Layer and Rhodes' embedding and their Theorems 1 and 2; the
+    Jukes-Cantor model on a rooted tree and the relation of Jukes and Cantor (1969) between path
+    length and the probability of a difference; and Theorem 2.2.1 of Politis, Romano and Wolf (1999),
+    from its first publication, Theorem 2.1 of Politis and Romano (1994), parts (i), (ii) and (iv),
+    with Hoeffding's inequality for U-statistics. Part (iii) of that theorem, which DEPP does not
+    use, is false as printed, and a counterexample is formalized.
   authors:
     - "The-Anh Vu-Le"
   license: "Apache-2.0"
@@ -50,7 +56,7 @@ sources:
     type: "article"
     location: "J. Math. Biol. 74 (2017) 99-111, https://doi.org/10.1007/s00285-016-1018-0"
     relationship: "background"
-    note: "Their square root embedding (Definition 1), Lemma 1, Theorem 1, the configuration in R^(n-1) and Theorem 2 with the remark after it, for the taxa of a tree. Stated and proved in Depp/External/LayerRhodes2017 by their arguments; Theorem 2 uses their pendant-edge coordinates for all taxa at once instead of their induction."
+    note: "Their square root embedding (Definition 1), Lemma 1, Theorem 1, the configuration in R^(n-1) and Theorem 2 with the remark after it, numbered as in the published version, for the taxa of a tree. Stated and proved in Depp/External/LayerRhodes2017 by their arguments; Theorem 2 uses their pendant-edge coordinates for all taxa at once instead of their induction. The collection's repository lean4-layer2017 formalizes the whole paper; this formalization keeps its own proofs, for the taxa."
   - title: "Euclidean nature of phylogenetic distance matrices"
     authors:
       - "Damien M. de Vienne"
@@ -66,7 +72,15 @@ sources:
     type: "article"
     location: "J. Combin. Theory Ser. B 17 (1974) 48-50, https://doi.org/10.1016/0095-8956(74)90047-1"
     relationship: "background"
-    note: "Cited for the uniqueness of the tree of an additive matrix. Stated in Depp/External/Buneman1974 and proved by the theorem of the library Phylogenetics (Buneman's argument by quartets)."
+    note: "Cited by DEPP for the uniqueness of the tree of an additive matrix, which the note does not state (finding E2). The note's four-point condition and Theorem 2 are stated in Depp/External/Buneman1974 and proved by the theorems of the library Phylogenetics; the uniqueness is the library's theorem, which it attributes to Buneman (1971) and proves by his argument on quartets."
+  - title: "Evolution of protein molecules"
+    authors:
+      - "Thomas H. Jukes"
+      - "Charles R. Cantor"
+    type: "book chapter"
+    location: "In H. N. Munro (ed.), Mammalian Protein Metabolism III, Academic Press (1969) 21-132, https://doi.org/10.1016/B978-1-4832-3211-9.50009-7"
+    relationship: "background"
+    note: "The Jukes-Cantor model (p. 99), built on a rooted tree from independent replacements along the branches, and the relation mu = 3/4 ln(3/(3 - 4p)) (p. 100), which Jukes and Cantor state without proof; proved in Depp/External/JukesCantor1969 by the formalization's own argument, with the convergence of the Jukes-Cantor distance by Mathlib's strong law of large numbers."
   - title: "Subsampling"
     authors:
       - "Dimitris N. Politis"
@@ -75,7 +89,15 @@ sources:
     type: "book"
     location: "Springer Series in Statistics, Springer (1999), https://doi.org/10.1007/978-1-4612-1554-7"
     relationship: "background"
-    note: "Assumption 2.2.1, proved for sample means with rate sqrt(n) by Mathlib's central limit theorem (Depp/External/PolitisRomanoWolf1999). Theorem 2.2.1, which DEPP cites as motivation, is not formalized."
+    note: "Assumption 2.2.1, proved for sample means with rate sqrt(n) by Mathlib's central limit theorem, and Theorem 2.2.1, which DEPP cites, stated from its first publication (Politis and Romano 1994, Theorem 2.1(i), (ii)) and proved from it (Depp/External/PolitisRomanoWolf1999). The book was not available, and its statement is not compared."
+  - title: "Large sample confidence regions based on subsamples under minimal assumptions"
+    authors:
+      - "Dimitris N. Politis"
+      - "Joseph P. Romano"
+    type: "article"
+    location: "Ann. Statist. 22(4) (1994) 2031-2050, https://doi.org/10.1214/aos/1176325770"
+    relationship: "background"
+    note: "Theorem 2.1, parts (i), (ii) and (iv), and inequality (2.4), proved by their arguments in Depp/External/PolitisRomano1994, with Hoeffding's inequality for U-statistics proved by Hoeffding's argument (Depp/Basic/Probability). Part (iii) is false as printed: a counterexample is formalized (not_theorem2_1_iii). DEPP uses parts (i) and (ii) only."
 
 related_formalizations:
   - id: "https://github.com/formal-phylogenetics/lean4-phylogenetics"
@@ -84,14 +106,16 @@ related_formalizations:
 
 status:
   scope: >-
-    Every mathematical claim of the paper is formalized and proved, except two cited results:
-    the convergence of the Jukes-Cantor distance under the JC model on a tree (p. 19), and
-    Theorem 2.2.1 of Politis, Romano and Wolf (p. 22). The paper gives no proofs; the cited
-    results its claims rest on are proved (Layer and Rhodes by their arguments, Buneman from the
-    library Phylogenetics, the central limit theorem from Mathlib). The description of APPLES's
-    dynamic program, the consistency of INSTRAL, the neural network and the experiments are
-    context or empirical and are not formalized. Two claims are formalized with what makes them
-    precise: the uniqueness of the tree of an additive matrix holds for the unrooted tree only, and
+    Every mathematical claim of the paper is formalized and proved, and so are the cited results
+    that its claims rest on: Layer and Rhodes' embedding and their Theorems 1 and 2, by their
+    arguments; the uniqueness of the tree of an additive matrix, from the library Phylogenetics; the
+    Jukes-Cantor model on a rooted tree and the relation of Jukes and Cantor; Theorem 2.2.1 of
+    Politis, Romano and Wolf, from Theorem 2.1(i), (ii) of Politis and Romano (1994); and the
+    central limit theorem and the strong law of large numbers, from Mathlib. The formalization is
+    unconditional. The description of APPLES's dynamic program, the consistency of INSTRAL, the
+    neural network and the experiments are context or empirical and are not formalized. Some claims
+    are formalized with what makes them precise: the uniqueness of the tree of an additive matrix
+    holds for the unrooted tree only, DEPP's subsample size is read as the number of sites kept, and
     the value 17 of the HGT sum is attained only on six taxa.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -114,23 +138,29 @@ automation:
 fidelity:
   divergences: >-
     Statements (docs/Depp/REPORT.md, Sections 3 to 6): the uniqueness of the tree of an additive
-    matrix is stated for unrooted trees, with a counterexample for rooted trees (E2); the HGT bound
-    needs binary trees, and is accompanied by the bound 18 for rooted trees and for unrooted trees
-    with seven taxa or more (E7); the n - 1 dimensions need positive branch lengths; the number m of
-    DEPP's subsampling is read as the number of sites kept, as the cited theorem requires, while the
-    text says the m sites are masked (E6); "if sequences are a function of the tree" is read as
-    "the tree distances are a function of the sequences"; the claim on inserting a leaf in a
-    Layer-Rhodes embedding is formalized for their embedding, with one coordinate per edge (E5); the
+    matrix is stated for unrooted trees with positive edge lengths, with a counterexample for rooted
+    trees (E2); the Jukes-Cantor distance is read with its minus sign and with h the proportion of
+    differing sites, for sequences of independent sites under the Jukes-Cantor model on the rooted
+    tree (E1); the HGT bound needs binary trees, and is accompanied by the bound 18 for rooted trees
+    and for unrooted trees with seven taxa or more (E7); the n - 1 dimensions need positive branch
+    lengths; the number m of DEPP's subsampling is read as the number of sites kept, as the cited
+    theorem requires, while the text says the m sites are masked (E6), and the subsampling
+    distribution is taken over all subsets of that size; "if sequences are a function of the tree"
+    is read as "the tree distances are a function of the sequences"; the claim on inserting a leaf in
+    a Layer-Rhodes embedding is formalized for their embedding, with one coordinate per edge (E5); the
     central limit theorem is formalized for means of independent, identically distributed variables
-    with finite variance. Proofs: the paper gives none; the proofs of the cited results follow their
-    sources, with Theorem 2 of Layer and Rhodes proved without their induction (Section 7).
+    with finite variance; Theorem 2.2.1 of Politis, Romano and Wolf is stated from its first
+    publication. Proofs: the paper gives none; the cited results are proved by their sources'
+    arguments, except Theorem 2 of Layer and Rhodes, proved without their induction, and Theorem 2
+    of Buneman's note, proved by the library's argument (Section 7).
 
 review:
   status: "agent-reviewed"
   reviewers:
     - "claude-opus-5-5 (independent agent, first round): the statements and the Challenge against the paper and Layer and Rhodes' source"
     - "claude-opus-5-5 (independent agent, first round): the report against the paper, the sources and the literature"
-  notes: "No person has reviewed the proofs. The statements were checked by an agent other than their writer before the proofs were finished, and the report's findings, arithmetic and literature by another."
+    - "claude-opus-5-5 (independent agent, second round): the statements of Politis and Romano's Theorem 2.1, of inequality (2.4) and of DEPP's subsampling claim against Politis and Romano's paper"
+  notes: "No person has reviewed the proofs. The statements were checked by an agent other than their writer before the proofs were finished; the report's findings, arithmetic and literature by another, whose corrections the report applies; and the statements of the subsampling theorem by a third."
 
 alignment:
   namespace: "DeppChallenge"
@@ -211,4 +241,4 @@ alignment:
       status: "proved"
       note: "By an unrooted binary tree on seven taxa."
 
-acknowledgements: "Mathlib (Euclidean spaces, affine independence, the central limit theorem) and the library Phylogenetics of the collection rooted at lean4-phylogenetics (trees, tree metrics, Buneman's theorems)."
+acknowledgements: "Mathlib (Euclidean spaces, affine independence, independence and product measures, the strong law of large numbers, the central limit theorem, Hoeffding's lemma, weak convergence) and the library Phylogenetics of the collection rooted at lean4-phylogenetics (trees, tree metrics, Buneman's theorems)."
