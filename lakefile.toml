@@ -21,6 +21,12 @@ name = "PhyloPlacement"
 git = "https://github.com/formal-phylogenetics/lean4-phylo-placement"
 rev = "994f5ababb6d3c540b31e9002b6a14dadb8ca4c6"
 
+# Layer, Rhodes 2017, which this paper builds on.
+[[require]]
+name = "Layer2017"
+git = "https://github.com/formal-phylogenetics/lean4-layer2017"
+rev = "4cdbc4f434cc54c76e59f761119312449780a806"
+
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"

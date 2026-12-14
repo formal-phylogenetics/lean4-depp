@@ -20,8 +20,8 @@ project:
     unrooted trees with seven taxa or more.
 
 
-    The cited results are proved: Layer and Rhodes' embedding and their Theorems 1 and 2; the
-    Jukes-Cantor model on a rooted tree and the relation of Jukes and Cantor (1969) between path
+    The cited results are proved: Layer and Rhodes' embedding and their Theorem 1, and their Theorem
+    2 from the formalization of their paper in lean4-layer2017; the Jukes-Cantor model on a rooted tree and the relation of Jukes and Cantor (1969) between path
     length and the probability of a difference; and Theorem 2.2.1 of Politis, Romano and Wolf (1999),
     from its first publication, Theorem 2.1 of Politis and Romano (1994), parts (i), (ii) and (iv),
     with Hoeffding's inequality for U-statistics. Part (iii) of that theorem, which DEPP does not
@@ -56,7 +56,7 @@ sources:
     type: "article"
     location: "J. Math. Biol. 74 (2017) 99-111, https://doi.org/10.1007/s00285-016-1018-0"
     relationship: "background"
-    note: "Their square root embedding (Definition 1), Lemma 1, Theorem 1, the configuration in R^(n-1) and Theorem 2 with the remark after it, numbered as in the published version, for the taxa of a tree. Stated and proved in Depp/External/LayerRhodes2017 by their arguments; Theorem 2 uses their pendant-edge coordinates for all taxa at once instead of their induction. The collection's repository lean4-layer2017 formalizes the whole paper; this formalization keeps its own proofs, for the taxa."
+    note: "Their square root embedding (Definition 1), Lemma 1, Theorem 1, the configuration in R^(n-1) and Theorem 2 with the remark after it, numbered as in the published version, for the taxa of a tree given by its splits, stated in Depp/External/LayerRhodes2017. Theorem 2 and the remark after it are proved from the collection's formalization of the paper, lean4-layer2017, on the tree of the split family as a graph; Lemma 1, Theorem 1 and the configuration, stated for any family of splits closed under complement with nonnegative lengths, are proved by their arguments."
   - title: "Euclidean nature of phylogenetic distance matrices"
     authors:
       - "Damien M. de Vienne"
@@ -103,12 +103,15 @@ related_formalizations:
   - id: "https://github.com/formal-phylogenetics/lean4-phylogenetics"
     relationship: "dependency"
     note: "The library of the collection: rooted trees as hierarchies, unrooted trees as split families, tree metrics, Buneman's theorems and the rerooting of binary trees, which this formalization uses."
+  - id: "https://github.com/formal-phylogenetics/lean4-layer2017"
+    relationship: "builds-on"
+    note: "The formalization of Layer and Rhodes (2017) in the same collection, which this formalization requires: its Theorem 2 for the nodes of a tree, and the remark after it, give Theorem 2 for the taxa, through the tree of a split family as a graph; its lemmas on configurations of points in Euclidean space are used too."
 
 status:
   scope: >-
     Every mathematical claim of the paper is formalized and proved, and so are the cited results
-    that its claims rest on: Layer and Rhodes' embedding and their Theorems 1 and 2, by their
-    arguments; the uniqueness of the tree of an additive matrix, from the library Phylogenetics; the
+    that its claims rest on: Layer and Rhodes' embedding and their Theorem 1, by their arguments,
+    and their Theorem 2, from lean4-layer2017; the uniqueness of the tree of an additive matrix, from the library Phylogenetics; the
     Jukes-Cantor model on a rooted tree and the relation of Jukes and Cantor; Theorem 2.2.1 of
     Politis, Romano and Wolf, from Theorem 2.1(i), (ii) of Politis and Romano (1994); and the
     central limit theorem and the strong law of large numbers, from Mathlib. The description of
@@ -131,7 +134,7 @@ automation:
         wall_time: "First round: 1.1 hours elapsed (2026-12-13 19:31 to 20:36 UTC-8) to the first version of the report, 0.3 hours of sub-agent working time, tokens 0.5 M output, 1.2 M input, 99 M cache reads. Second round: 2.0 hours elapsed (20:45 to 22:44 UTC-8), 1.5 hours of working time of this repository's sub-agents, tokens 1.2 M output, 2.4 M input, 251 M cache reads; the main session's share also covers the formalization of Layer and Rhodes (2017) in lean4-layer2017, made in turns in the same period."
         spend_usd: "not tracked"
         hardware: "local machine for Lean; models via API"
-      prompting_notes: "One prompt invoking the skill to formalize DEPP; then the maintainer's answers on where to build the Jukes-Cantor model and whether to formalize the subsampling theorem."
+      prompting_notes: "One prompt invoking the skill to formalize DEPP; then the maintainer's answers on where to build the Jukes-Cantor model and whether to formalize the subsampling theorem; then a request to require lean4-layer2017 and prove from its theorems the results of Layer and Rhodes that DEPP uses, carried out by a sub-agent (claude-opus-5-5)."
   spend_usd: "not tracked"
   notes: "The formalization, the audit of the paper and the packaging were made by AI agents following the formalize-math-paper skill, under the direction of The-Anh Vu-Le. Agents other than the writers reviewed the statements against the paper before the proofs were finished, the report, and the statements of the subsampling theorem. Details: docs/Depp/CREDITS.md."
 
@@ -151,8 +154,7 @@ fidelity:
     central limit theorem is formalized for means of independent, identically distributed variables
     with finite variance; Theorem 2.2.1 of Politis, Romano and Wolf is stated from its first
     publication. Proofs: the paper gives none; the cited results are proved by their sources'
-    arguments, except Theorem 2 of Layer and Rhodes, proved without their induction, and Theorem 2
-    of Buneman's note, proved by the library's argument (Section 7).
+    arguments, except Theorem 2 of Buneman's note, proved by the library's argument (Section 7).
 
 review:
   status: "agent-reviewed"
@@ -242,4 +244,4 @@ alignment:
       status: "proved"
       note: "By an unrooted binary tree on seven taxa."
 
-acknowledgements: "Mathlib (Euclidean spaces, affine independence, independence and product measures, the strong law of large numbers, the central limit theorem, Hoeffding's lemma, weak convergence) and the library Phylogenetics of the collection rooted at lean4-phylogenetics (trees, tree metrics, Buneman's theorems)."
+acknowledgements: "Mathlib (Euclidean spaces, affine independence, independence and product measures, the strong law of large numbers, the central limit theorem, Hoeffding's lemma, weak convergence), the library Phylogenetics of the collection rooted at lean4-phylogenetics (trees, tree metrics, Buneman's theorems), and the formalization of Layer and Rhodes (2017) in that collection, lean4-layer2017 (their Theorem 2, configurations of points in Euclidean space)."

@@ -2,7 +2,7 @@ module
 
 public import Phylogenetics.Tree.Splits
 public import Phylogenetics.Tree.Metric
-public import Depp.Basic.Analysis.InnerProductSpace.Configuration
+public import Layer2017.Features
 
 /-!
 # Layer and Rhodes (2017): the square root embedding of a metric tree
@@ -30,7 +30,17 @@ the split `A | Aᶜ` is named by its side `A` away from `r`. That edge lies on t
   configuration of the taxa in `ℝ^k` with these distances has `n ≤ k + 1`.
 
 Layer and Rhodes state Lemma 1, Theorem 1 and Theorem 2 for all the nodes of the tree, internal ones
-included; DEPP uses them for its taxa, which is what is formalized.
+included; DEPP uses them for its taxa, which is what is stated here.
+
+lean4-layer2017, which this repository requires, formalizes the paper for a tree given as a graph,
+for all its nodes (`Layer2017Challenge.sqrtEmbedding`). Theorem 2 and the remark after it are proved
+from its theorems (`Layer2017.theorem2_affineIndependent`, `Layer2017.card_le_of_configuration`) on
+the tree of `T` as a graph: rooted at `r`, the sides of `T` away from `r` form a laminar family,
+whose graph (`Phylogenetics.SplitsEquivalence.lamGraph`) is a tree with one edge for each split
+(`edgeEquiv`), and Layer and Rhodes' embedding of its nodes, at the labels of the taxa, is
+`sqrtEmbedding T w r` with its coordinates renamed (`sqrtEmbedding_eq`). Lemma 1, Theorem 1 and the
+configuration are stated for any family `T` of sides closed under complement, with nonnegative
+lengths, which need not be a tree, and are proved by Layer and Rhodes' arguments.
 -/
 
 @[expose] public noncomputable section
@@ -38,6 +48,8 @@ included; DEPP uses them for its taxa, which is what is formalized.
 namespace External.LayerRhodes2017
 
 open Finset Phylogenetics Module
+open Phylogenetics.SplitsEquivalence (IsLaminar LamNode lamRoot lamGraph lamGraph_adj
+  lamGraph_isTree lam_reachable_deleteEdges_iff exists_covBy_of_ne_root le_lamRoot)
 open scoped Classical
 
 variable {X : Type*} [Fintype X] [DecidableEq X]
@@ -167,27 +179,201 @@ theorem exists_configuration {T : Finset (Finset X)} {w : Finset X → ℝ} (hT 
     obtain ⟨φ, hφ⟩ := exists_euclideanSpace_fin_dist_eq (sqrtEmbedding T w r)
     exact ⟨φ, fun x y => by rw [hφ, theorem1 hT hw]⟩
 
-/-- A family of vectors of `ℝ^κ` in which each vector has a coordinate that is nonzero on it and
-zero on the others is linearly independent. -/
-theorem linearIndependent_of_private_coord {ι κ : Type*} [Fintype ι] [Fintype κ]
-    (v : ι → EuclideanSpace ℝ κ) (k : ι → κ) (c : ι → ℝ) (hc : ∀ i, c i ≠ 0)
-    (hv : ∀ i j, v j (k i) = if j = i then c i else 0) : LinearIndependent ℝ v := by
-  classical
-  rw [Fintype.linearIndependent_iff]
-  intro g hg i
-  have h := congrArg (fun u : EuclideanSpace ℝ κ => u (k i)) hg
-  simp only [PiLp.zero_apply] at h
-  rw [show (∑ j, g j • v j) (k i) = ∑ j, g j * v j (k i) by simp [Finset.sum_apply]] at h
-  simp only [hv i, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte] at h
-  exact (mul_eq_zero.1 h).resolve_right (hc i)
+/-! ### The tree of a split family, as a graph
+
+Rooted at the taxon `r`, the sides of the splits of `T` that avoid `r` form a laminar family. Its
+graph (`Phylogenetics.SplitsEquivalence.lamGraph`), whose nodes are these sides and `X` and whose
+edges join each side to the least node above it, is a tree, with one edge for each of these sides
+(`edgeEquiv`). With the length of each split on its edge, Layer and Rhodes' embedding of the nodes
+of this tree, with the root `X` as base node, is at the label of a taxon `x` the embedding
+`sqrtEmbedding T w r x`, its coordinates renamed (`sqrtEmbedding_eq`). -/
+
+/-- The sides of the splits of `T` that avoid the taxon `r`, as sets. -/
+def awaySides (T : Finset (Finset X)) (r : X) : Set (Set X) :=
+  {S | ∃ A ∈ T, r ∉ A ∧ (A : Set X) = S}
+
+theorem isLaminar_awaySides {T : Finset (Finset X)} (hT : IsUnrootedTree T) (r : X) :
+    IsLaminar (awaySides T r) where
+  nonempty := by
+    rintro _ ⟨A, hA, -, rfl⟩
+    exact Finset.coe_nonempty.2 (hT.nonempty_of_mem hA)
+  comparable := by
+    rintro _ ⟨A, hA, hrA, rfl⟩ _ ⟨B, hB, hrB, rfl⟩
+    rcases hT.compatible hA hB with h | h | h | h
+    · exact Or.inr (Or.inl (Finset.coe_subset.2 h))
+    · exact Or.inr (Or.inr (Finset.coe_subset.2 h))
+    · exact Or.inl (Finset.disjoint_coe.2 h)
+    · have hr := h ▸ Finset.mem_univ r
+      rw [Finset.mem_union] at hr
+      exact absurd hr (by tauto)
+
+variable {T : Finset (Finset X)} {r : X}
+
+/-- The node of the tree of `T` for the edge `A`: the side `A`. -/
+def edgeNode (A : Edge T r) : LamNode (awaySides T r) :=
+  ⟨A.1, Or.inl ⟨A.1, A.2.1, A.2.2, rfl⟩⟩
+
+omit [Fintype X] [DecidableEq X] in
+theorem edgeNode_ne_root (A : Edge T r) : edgeNode A ≠ lamRoot _ := fun h => by
+  have h' : ((A.1 : Finset X) : Set X) = Set.univ := congrArg Subtype.val h
+  exact A.2.2 (Finset.mem_coe.1 (h' ▸ Set.mem_univ r))
+
+/-- The node just above the node `a` of the tree of `T`, when `a` is not the root. -/
+def parent (a : LamNode (awaySides T r)) : LamNode (awaySides T r) :=
+  if h : a = lamRoot _ then a else (exists_covBy_of_ne_root h).choose
+
+omit [DecidableEq X] in
+theorem covBy_parent {a : LamNode (awaySides T r)} (h : a ≠ lamRoot _) : a ⋖ parent a := by
+  simp only [parent, h, ↓reduceDIte]
+  exact (exists_covBy_of_ne_root h).choose_spec
+
+/-- The edge of the tree of `T` for the split with side `A` away from `r`: from the node `A` to the
+node just above it. -/
+def toEdge (A : Edge T r) : (lamGraph (awaySides T r)).edgeSet :=
+  ⟨s(edgeNode A, parent (edgeNode A)),
+    (SimpleGraph.mem_edgeSet _).2 (lamGraph_adj.2 (Or.inl (covBy_parent (edgeNode_ne_root A))))⟩
+
+/-- The tree of `T` has one edge for each split. -/
+theorem toEdge_bijective (hT : IsUnrootedTree T) :
+    Function.Bijective (toEdge (T := T) (r := r)) := by
+  have hL := isLaminar_awaySides hT r
+  have : Nonempty X := ⟨r⟩
+  refine ⟨fun A B h => ?_, fun e => ?_⟩
+  · have hA := covBy_parent (edgeNode_ne_root A)
+    have hB := covBy_parent (edgeNode_ne_root B)
+    rcases Sym2.eq_iff.1 (congrArg Subtype.val h) with ⟨h₁, -⟩ | ⟨h₁, h₂⟩
+    · exact Subtype.ext (Finset.coe_injective (congrArg Subtype.val h₁))
+    · have k₁ : edgeNode A < edgeNode B := by rw [← h₂]; exact hA.lt
+      have k₂ : edgeNode B < edgeNode A := by rw [h₁]; exact hB.lt
+      exact absurd k₁ k₂.not_gt
+  · -- an edge joins a node `a` to the node `b` just above it, and `a` is a side avoiding `r`
+    suffices key : ∀ a b : LamNode (awaySides T r), a ⋖ b →
+        ∃ A : Edge T r, (toEdge A : Sym2 (LamNode (awaySides T r))) = s(a, b) by
+      obtain ⟨e, he⟩ := e
+      induction e using Sym2.ind with
+      | _ a b =>
+        rcases lamGraph_adj.1 ((SimpleGraph.mem_edgeSet _).1 he) with hab | hba
+        · obtain ⟨A, hA⟩ := key a b hab
+          exact ⟨A, Subtype.ext hA⟩
+        · obtain ⟨A, hA⟩ := key b a hba
+          exact ⟨A, Subtype.ext (hA.trans Sym2.eq_swap)⟩
+    intro a b hab
+    have ha : a ≠ lamRoot _ := fun h => hab.lt.not_ge (h ▸ le_lamRoot b)
+    obtain ⟨A, hA, hrA, hAa⟩ : a.1 ∈ awaySides T r := a.2.resolve_right fun h => ha (Subtype.ext h)
+    have hnode : edgeNode ⟨A, hA, hrA⟩ = a := Subtype.ext hAa
+    refine ⟨⟨A, hA, hrA⟩, ?_⟩
+    change s(edgeNode _, parent (edgeNode _)) = _
+    rw [hnode, hL.covBy_unique (covBy_parent ha) hab]
+
+/-- The edges of the tree of `T`, named by the sides of their splits away from `r`. -/
+def edgeEquiv (hT : IsUnrootedTree T) : Edge T r ≃ (lamGraph (awaySides T r)).edgeSet :=
+  Equiv.ofBijective toEdge (toEdge_bijective hT)
+
+/-- The length of an edge of the tree of `T`: the length of its split. -/
+def edgeWeight (hT : IsUnrootedTree T) (w : Finset X → ℝ) (e : Sym2 (LamNode (awaySides T r))) :
+    ℝ :=
+  if h : e ∈ (lamGraph (awaySides T r)).edgeSet then w ((edgeEquiv hT).symm ⟨e, h⟩).1 else 0
+
+theorem edgeWeight_toEdge (hT : IsUnrootedTree T) (w : Finset X → ℝ) (A : Edge T r) :
+    edgeWeight hT w (toEdge A).1 = w A.1 := by
+  simp only [edgeWeight, (toEdge A).2, ↓reduceDIte, Subtype.coe_eta]
+  congr 2
+  exact (edgeEquiv hT).symm_apply_apply A
+
+theorem edgeWeight_pos (hT : IsUnrootedTree T) {w : Finset X → ℝ} (hw : ∀ A ∈ T, 0 < w A) :
+    ∀ e ∈ (lamGraph (awaySides T r)).edgeSet, 0 < edgeWeight hT w e := by
+  intro e he
+  simp only [edgeWeight, he, ↓reduceDIte]
+  exact hw _ ((edgeEquiv hT).symm ⟨e, he⟩).2.1
+
+/-- The edge of the split with side `A` away from `r` is on the path from the root to the label of
+the taxon `x` exactly when `x ∈ A`. -/
+theorem mem_pathEdges_toEdge (hT : IsUnrootedTree T) (A : Edge T r) (x : X) :
+    (toEdge A : Sym2 (LamNode (awaySides T r))) ∈ Layer2017Challenge.pathEdges
+      (lamGraph (awaySides T r)) (lamRoot _) ((isLaminar_awaySides hT r).label x) ↔ x ∈ A.1 := by
+  have hL := isLaminar_awaySides hT r
+  have : Nonempty X := ⟨r⟩
+  have hroot : ¬ lamRoot _ ≤ edgeNode A := fun h =>
+    edgeNode_ne_root A (le_antisymm (le_lamRoot _) h)
+  rw [Layer2017.mem_pathEdges_iff (lamGraph_isTree hL), and_iff_right (toEdge A).2]
+  change ¬ ((lamGraph _).deleteEdges {s(edgeNode A, parent (edgeNode A))}).Reachable _ _ ↔ _
+  rw [lam_reachable_deleteEdges_iff hL (covBy_parent (edgeNode_ne_root A)), hL.label_le_iff]
+  simp only [hroot, false_iff, not_not]
+  exact Finset.mem_coe
+
+/-- Layer and Rhodes' embedding of the nodes of the tree of `T`, with the root as base node, at the
+label of a taxon: its coordinate at the edge of the split with side `A` is that of
+`sqrtEmbedding T w r`. -/
+theorem sqrtEmbedding_apply_toEdge (hT : IsUnrootedTree T) (w : Finset X → ℝ) (x : X)
+    (A : Edge T r) :
+    Layer2017Challenge.sqrtEmbedding (lamGraph (awaySides T r)) (edgeWeight hT w) (lamRoot _)
+      ((isLaminar_awaySides hT r).label x) (toEdge A) = sqrtEmbedding T w r x A := by
+  rw [Layer2017.sqrtEmbedding_apply, sqrtEmbedding_apply, edgeWeight_toEdge]
+  have h := mem_pathEdges_toEdge hT A x
+  split_ifs with h₁ h₂ h₂
+  · rfl
+  · exact absurd (h.1 h₁) h₂
+  · exact absurd (h.2 h₂) h₁
+  · rfl
+
+/-- `sqrtEmbedding T w r` is Layer and Rhodes' embedding of the nodes of the tree of `T`, with the
+root as base node, at the labels of the taxa, with its coordinates renamed by `edgeEquiv`. -/
+theorem sqrtEmbedding_eq (hT : IsUnrootedTree T) (w : Finset X → ℝ) (x : X) :
+    sqrtEmbedding T w r x = LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (edgeEquiv hT).symm
+      (Layer2017Challenge.sqrtEmbedding (lamGraph (awaySides T r)) (edgeWeight hT w) (lamRoot _)
+        ((isLaminar_awaySides hT r).label x)) := by
+  ext A
+  rw [LinearIsometryEquiv.piLpCongrLeft_apply]
+  simp only [Equiv.piCongrLeft', Equiv.symm_symm, Equiv.coe_fn_mk]
+  exact (sqrtEmbedding_apply_toEdge hT w x A).symm
+
+/-- On at least two taxa, distinct taxa have distinct labels in the tree of `T`: the label of a
+taxon `y ≠ r` is the side `{y}`, and that of `r` is the root. -/
+theorem label_injective (hT : IsUnrootedTree T) (h2 : 2 ≤ Fintype.card X) :
+    Function.Injective (isLaminar_awaySides hT r).label := by
+  have hL := isLaminar_awaySides hT r
+  have hS := hT.isSplitFamily h2
+  have : Nonempty X := ⟨r⟩
+  have key : ∀ y, y ≠ r → (hL.label y).1 = {y} := by
+    intro y hy
+    let s : LamNode (awaySides T r) :=
+      ⟨{y}, Or.inl ⟨{y}, hS.singleton_mem y, by simpa [eq_comm] using hy, by simp⟩⟩
+    have hle : hL.label y ≤ s := hL.label_le_iff.2 (Set.mem_singleton y)
+    exact (hL.node_nonempty _).subset_singleton_iff.1 (Subtype.coe_le_coe.2 hle)
+  intro x y hxy
+  by_cases hy : y = r
+  · by_cases hx : x = r
+    · rw [hx, hy]
+    · have hm := hL.mem_label y
+      rw [← hxy, key x hx] at hm
+      exact hm.symm
+  · have hm := hL.mem_label x
+    rw [hxy, key y hy] at hm
+    exact hm
+
+/-- The tree distance between the labels of two taxa in the tree of `T` is the tree metric of
+`T`. -/
+theorem treeDist_label (hT : IsUnrootedTree T) {w : Finset X → ℝ}
+    (hw : ∀ A ∈ T, 0 < w A ∧ w Aᶜ = w A) (x y : X) :
+    Layer2017Challenge.treeDist (lamGraph (awaySides T r)) (edgeWeight hT w)
+      ((isLaminar_awaySides hT r).label x) ((isLaminar_awaySides hT r).label y) =
+      treeMetric T w x y := by
+  have hL := isLaminar_awaySides hT r
+  have : Nonempty X := ⟨r⟩
+  have hwG := edgeWeight_pos hT (r := r) fun A hA => (hw A hA).1
+  have h := Layer2017.dist_sqrtEmbedding (lamGraph_isTree hL) hwG (lamRoot _) (hL.label x)
+    (hL.label y)
+  rw [← Real.sq_sqrt (Layer2017.treeDist_nonneg hwG _ _), ← h,
+    ← dist_sq_sqrtEmbedding (fun A hA => hT.compl_mem hA)
+      (fun A hA => ⟨(hw A hA).1.le, (hw A hA).2⟩) r,
+    sqrtEmbedding_eq hT w x, sqrtEmbedding_eq hT w y, LinearIsometryEquiv.dist_map]
 
 /-- **Theorem 2** (`layer2017:thm:dimcor`), for taxa, as affine independence: with positive edge
 lengths, the images of the taxa are affinely independent.
 
-The argument is Layer and Rhodes': the coordinate of the pendant edge of a taxon `x` is nonzero at
-`x` and constant on the other taxa, so `Ψ(x)` is not in the affine span of their images. Layer and
-Rhodes remove the taxa one at a time, by induction; the same coordinates are used here for all the
-taxa at once, in the vectors `Ψ(x) - Ψ(x₀)` from a fixed taxon `x₀`. -/
+Proved from lean4-layer2017's Theorem 2 for the nodes of a tree
+(`Layer2017.theorem2_affineIndependent`), on the tree of `T`, at the labels of the taxa
+(`sqrtEmbedding_eq`). -/
 theorem theorem2_affineIndependent {T : Finset (Finset X)} {w : Finset X → ℝ}
     (hT : IsUnrootedTree T) (hw : ∀ A ∈ T, 0 < w A) (r : X) :
     AffineIndependent ℝ (sqrtEmbedding T w r) := by
@@ -195,37 +381,18 @@ theorem theorem2_affineIndependent {T : Finset (Finset X)} {w : Finset X → ℝ
   | inl _ => exact affineIndependent_of_subsingleton ℝ _
   | inr hX =>
     have h2 : 2 ≤ Fintype.card X := Fintype.one_lt_card_iff_nontrivial.2 hX
-    have hS := (isUnrootedTree_iff h2 T).1 hT
-    obtain ⟨x₀⟩ : Nonempty X := inferInstance
-    rw [affineIndependent_iff_linearIndependent_vsub ℝ _ x₀]
-    -- the pendant edge of each taxon, named by its side away from `r`
-    have hmem : ∀ x : X, (if x = r then ({x}ᶜ : Finset X) else {x}) ∈ T ∧
-        r ∉ (if x = r then ({x}ᶜ : Finset X) else {x}) := by
-      intro x
-      split_ifs with h
-      · subst h; exact ⟨hS.compl_mem _ (hS.singleton_mem x), by simp⟩
-      · exact ⟨hS.singleton_mem x, by simpa [eq_comm] using h⟩
-    refine linearIndependent_of_private_coord _ (fun i => ⟨_, hmem i⟩)
-      (fun i => if (i : X) = r then -√(w {(i : X)}ᶜ) else √(w {(i : X)})) ?_ ?_
-    · intro i
-      split_ifs with h
-      · exact neg_ne_zero.2 (Real.sqrt_pos.2 (hw _ (hS.compl_mem _ (hS.singleton_mem _)))).ne'
-      · exact (Real.sqrt_pos.2 (hw _ (hS.singleton_mem _))).ne'
-    · intro i j
-      have hi := i.2
-      simp only [vsub_eq_sub, PiLp.sub_apply, sqrtEmbedding_apply]
-      by_cases hir : (i : X) = r
-      · have hx₀ : x₀ ≠ r := fun h => hi (hir.trans h.symm)
-        simp only [hir, ↓reduceIte, Finset.mem_compl, Finset.mem_singleton]
-        by_cases hj : j = i
-        · subst hj; simp [hir, hx₀]
-        · have hjr : (j : X) ≠ r := fun h => hj (Subtype.ext (h.trans hir.symm))
-          simp [hjr, hx₀, hj]
-      · simp only [hir, ↓reduceIte, Finset.mem_singleton]
-        by_cases hj : j = i
-        · subst hj; simp [Ne.symm hi]
-        · have hji : (j : X) ≠ i := fun h => hj (Subtype.ext h)
-          simp [hji, Ne.symm hi, hj]
+    have hL := isLaminar_awaySides hT r
+    -- Layer and Rhodes' Theorem 2 for the nodes of the tree of `T`, at the labels of the taxa
+    have h := (Layer2017.theorem2_affineIndependent (lamGraph_isTree hL) (edgeWeight_pos hT hw)
+      (lamRoot _) univ).comp_embedding
+        ⟨fun x => ⟨hL.label x, mem_univ _⟩,
+          fun x y h => label_injective hT h2 (congrArg Subtype.val h)⟩
+    -- with its coordinates renamed, this is the embedding of the taxa
+    let f := LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (edgeEquiv (r := r) hT).symm
+    have h' := h.map' f.toLinearEquiv.toLinearMap.toAffineMap f.injective
+    convert h' using 1
+    funext x
+    exact sqrtEmbedding_eq hT w x
 
 /-- **Theorem 2** (`layer2017:thm:dimcor`), for taxa: with positive edge lengths, the images of any `m`
 taxa span an affine space of dimension exactly `m - 1`. -/
@@ -240,22 +407,31 @@ theorem theorem2 {T : Finset (Finset X)} {w : Finset X → ℝ} (hT : IsUnrooted
 /-- **The configuration is essentially unique** (`layer2017:sec3:congruent`, the remark after Theorem 2
 of Layer and Rhodes): any configuration of the taxa with these distances is the image of theirs by
 an isometry, so it spans an affine space of dimension `n - 1` too. Hence a configuration in `ℝ^k`
-needs `n ≤ k + 1`. -/
+needs `n ≤ k + 1`.
+
+Proved from lean4-layer2017's statement for the nodes of a tree
+(`Layer2017.card_le_of_configuration`), on the tree of `T`, at the labels of the taxa, whose tree
+distances are the tree metric of `T` (`treeDist_label`). -/
 theorem card_le_of_configuration {T : Finset (Finset X)} {w : Finset X → ℝ}
     (hT : IsUnrootedTree T) (hw : ∀ A ∈ T, 0 < w A ∧ w Aᶜ = w A) {k : ℕ}
     (φ : X → EuclideanSpace ℝ (Fin k)) (hφ : ∀ x y, dist (φ x) (φ y) = √(treeMetric T w x y)) :
     Fintype.card X ≤ k + 1 := by
-  cases isEmpty_or_nonempty X with
-  | inl _ => simp
-  | inr h =>
-    obtain ⟨r⟩ := h
-    have hai := (theorem2_affineIndependent hT (fun A hA => (hw A hA).1) r).of_forall_dist_eq
-      (q := φ) fun x y => by
-        rw [hφ, theorem1 (fun A hA => hT.compl_mem hA)
-          (fun A hA => ⟨(hw A hA).1.le, (hw A hA).2⟩)]
-    calc Fintype.card X ≤ finrank ℝ (vectorSpan ℝ (Set.range φ)) + 1 := hai.card_le_finrank_succ
-      _ ≤ finrank ℝ (EuclideanSpace ℝ (Fin k)) + 1 := by
-          gcongr; exact Submodule.finrank_le _
-      _ = k + 1 := by rw [finrank_euclideanSpace_fin]
+  cases subsingleton_or_nontrivial X with
+  | inl _ =>
+    have := Fintype.card_le_one_iff_subsingleton.2 ‹Subsingleton X›
+    omega
+  | inr hX =>
+    obtain ⟨r⟩ : Nonempty X := inferInstance
+    have h2 : 2 ≤ Fintype.card X := Fintype.one_lt_card_iff_nontrivial.2 hX
+    have hL := isLaminar_awaySides hT r
+    -- the labels of the taxa, and the configuration that `φ` gives them
+    let L := univ.map ⟨hL.label, label_injective hT h2⟩
+    have hpre : ∀ a : L, ∃ x, hL.label x = a := fun a => by
+      obtain ⟨x, -, hx⟩ := Finset.mem_map.1 a.2
+      exact ⟨x, hx⟩
+    have h := Layer2017.card_le_of_configuration (lamGraph_isTree hL)
+      (edgeWeight_pos hT fun A hA => (hw A hA).1) L (fun a => φ (hpre a).choose) fun a b => by
+        rw [hφ, ← treeDist_label hT hw, (hpre a).choose_spec, (hpre b).choose_spec]
+    simpa [L] using h
 
 end External.LayerRhodes2017

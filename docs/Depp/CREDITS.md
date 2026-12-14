@@ -94,3 +94,15 @@ round's checks of the report and of the follow-up papers (0.3 hours), are left o
 figures, as are the review of the complete report and its fixes, which came after. The figures are
 those of the session transcript, taken with `session_stats.py` of the skill and its functions for
 each group of sub-agents.
+
+## Requiring lean4-layer2017 (2026-12-14)
+
+The maintainer asked that this repository require lean4-layer2017, the collection's formalization of
+Layer and Rhodes (2017), and prove from its theorems the results of that paper that
+[`Depp/External/LayerRhodes2017/`](../../Depp/External/LayerRhodes2017) states. A sub-agent (`claude-opus-5-5`) of the maintainer's session
+added the requirement, built the tree of a split family as a graph, proved Theorem 2 and the remark
+after it from lean4-layer2017's theorems, and brought the documents up to date. Lemma 1, Theorem 1
+and the configuration in `ℝ^(n-1)`, stated for families of splits that need not be trees, keep their
+proofs by Layer and Rhodes' arguments. The lemmas on configurations of points in Euclidean space,
+which this repository and lean4-layer2017 both held in their `Basic/`, are taken from
+lean4-layer2017.

@@ -15,7 +15,8 @@ distance converges to the tree's distances, the choice of the embedding size, th
 its support values, and a bound used to measure horizontal gene transfer.
 
 Every mathematical claim of the paper is stated and proved, and so are the results of other works
-that the claims rest on: Layer and Rhodes' embedding, by their arguments; the Jukes–Cantor model on
+that the claims rest on: Layer and Rhodes' embedding, by their arguments, with their Theorem 2 from
+lean4-layer2017, the collection's formalization of their paper; the Jukes–Cantor model on
 a tree, with the relation of Jukes and Cantor (1969) between path length and the probability of a
 difference; and the subsampling theorem of Politis, Romano and Wolf (1999), from its first
 publication, Theorem 2.1 of Politis and Romano (1994). Part (iii) of Politis and Romano's theorem,
@@ -94,6 +95,8 @@ The paper gives no proofs; the cited results are proved by their sources' argume
 | [Mathlib](https://github.com/leanprover-community/mathlib4) | analysis, Euclidean spaces, affine independence, independence and product measures, the strong law of large numbers, the central limit theorem, Hoeffding's lemma, weak convergence |
 | [Phylogenetics](https://github.com/formal-phylogenetics/lean4-phylogenetics) | rooted trees as hierarchies, unrooted trees as split families, tree metrics, Buneman's theorems, rerooting binary trees |
 | [PhyloPlacement](https://github.com/formal-phylogenetics/lean4-phylo-placement) | the library of the hub of phylogenetic placement |
+| [Layer2017](https://github.com/formal-phylogenetics/lean4-layer2017) | Layer and Rhodes (2017): the square root embedding of the nodes of a tree, their Theorem 2 and the remark after it, which give Theorem 2 for the taxa; lemmas on configurations of points in Euclidean space |
+| [PhyloGeometry](https://github.com/formal-phylogenetics/lean4-phylo-geometry) | through lean4-layer2017: the library of the hub of phylogenetic geometry |
 
 ## Palomar
 
@@ -123,7 +126,7 @@ Lean and Mathlib `v4.37.0-rc1` ([`lean-toolchain`](lean-toolchain),
 | --- | --- |
 | [`Depp/`](Depp) | the paper's library, by section: `Background`, `Embedding/`, `Uncertainty`, `Evaluation/`, `Discussion`; `Trees/Rooted` bridges rooted and unrooted trees; `Defs` and `Bridge` hold the Challenge's definitions |
 | [`Depp/External/`](Depp/External) | the cited results: Layer and Rhodes (2017), Buneman (1974), Jukes and Cantor (1969), Politis and Romano (1994), Politis, Romano and Wolf (1999) |
-| [`Depp/Basic/`](Depp/Basic) | general lemmas: finite configurations in inner product spaces, U-statistics and Hoeffding's inequality for them, distribution functions under weak convergence, convergence in measure |
+| [`Depp/Basic/`](Depp/Basic) | general lemmas: U-statistics and Hoeffding's inequality for them, distribution functions under weak convergence, convergence in measure |
 | [`palomar/Depp/`](palomar/Depp) | the Palomar submission |
 | [`docs/Depp/`](docs/Depp) | the report, the credits, the routes of the paper's claims |
 | [`scripts/`](scripts) | the audit and the checks |
@@ -132,7 +135,7 @@ Lean and Mathlib `v4.37.0-rc1` ([`lean-toolchain`](lean-toolchain),
 
 - The square root embedding of tree metrics is due to de Vienne, Aguileta and Ollier (2011), with a
   direct proof by Layer and Rhodes (2017), whose paper the collection's repository lean4-layer2017
-  formalizes. H-DEPP (2022) and C-DEPP (2024) extend DEPP; Rachtman et al. (2022) and Hasan et al.
+  formalizes; this formalization requires it. H-DEPP (2022) and C-DEPP (2024) extend DEPP; Rachtman et al. (2022) and Hasan et al.
   (2022) use the same subsampling correction with subsamples of `n^{0.9}`. No other formalization of
   these results was found ([report, Section 10](docs/Depp/REPORT.md#10-the-paper-in-the-literature)).
 - The formalization was written by Claude (Anthropic) in Claude Code, at the request of The-Anh

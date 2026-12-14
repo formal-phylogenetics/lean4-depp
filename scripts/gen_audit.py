@@ -2,7 +2,7 @@
 """Generate scripts/Audit.lean from its template, with one `import all` line per module.
 
 The modules are those of this repository (`Depp/` and the Solution in `palomar/`) and of the
-libraries it requires (Phylogenetics, PhyloPlacement), whose proofs the audit must see too: the
+libraries it requires (Phylogenetics, PhyloPlacement, Layer2017), whose proofs the audit must see too: the
 module system hides them from a plain `import`. Each library is where
 `lake-manifest.json` puts it: `.lake/packages/<name>`, or its `dir` for a path dependency.
 
@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = (ROOT / 'scripts' / 'Audit.lean.in').read_text()
 OWN = 'Depp'
 SOLUTIONS = ['Depp.Solution']
-REQUIRED = {'Phylogenetics': 'Phylogenetics', 'PhyloPlacement': 'PhyloPlacement'}   # Lake package -> module root
+REQUIRED = {'Phylogenetics': 'Phylogenetics', 'PhyloPlacement': 'PhyloPlacement', 'Layer2017': 'Layer2017'}   # Lake package -> module root
 
 
 def package_dir(name):

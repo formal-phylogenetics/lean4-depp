@@ -60,6 +60,7 @@ NAMESPACES_BY_DIR = {
                                         'External.PolitisRomano1994.Coverage'],
     'Depp/External/PolitisRomanoWolf1999': ['External.PolitisRomanoWolf1999'],
     'Depp/External/JukesCantor1969': ['External.JukesCantor1969'],
+    'Depp/External/LayerRhodes2017': ['External.LayerRhodes2017'],
 }
 # Top-level module names of the project: a code span naming such a module links to its file. With
 # one paper, every module is under `PaperName`: the library's (`PaperName.Main`,
@@ -96,6 +97,7 @@ PRIVATE = ('notes',)
 # {'<Area>': 'https://github.com/<owner>/lean4-<area>/blob/'}.
 LIBRARIES = {
     'Phylogenetics': 'https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/',
+    'Layer2017': 'https://github.com/formal-phylogenetics/lean4-layer2017/blob/',
 }
 # ---------------------------------------------------------------------------------------------
 
