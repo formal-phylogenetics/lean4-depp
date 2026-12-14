@@ -5,7 +5,7 @@ D. N. Politis, J. P. Romano, M. Wolf, *Subsampling*, Springer Series in Statisti
 
 ## The statement
 
-`External.PolitisRomanoWolf1999.Assumption2_2_1`: Assumption 2.2.1, that the law of
+[`External.PolitisRomanoWolf1999.Assumption2_2_1`](Rate.lean#L35): Assumption 2.2.1, that the law of
 `τ_n (θ̂_n − θ)` converges weakly to a limit law `J`. `assumption2_2_1_sampleMean` (`prw:clt`): the
 mean of independent, identically distributed observations with a finite variance satisfies it with
 `τ_n = √n` and the normal limit law of variance `Var[Y]`.
@@ -14,7 +14,7 @@ mean of independent, identically distributed observations with a finite variance
 
 DEPP, p. 22: Theorem 2.2.1 of the book, under Assumption 2.2.1, motivates the correction `√(m/n)`
 of its subsampling; "by central limit theorem, for any estimator that can be described as the sum
-of independent random variables, `τ_n = √n` is the correct choice" (`Depp.clt_rate`). Theorem 2.2.1
+of independent random variables, `τ_n = √n` is the correct choice" ([`Depp.clt_rate`](../../Uncertainty.lean#L123)). Theorem 2.2.1
 itself is not formalized.
 
 ## The proof

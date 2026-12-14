@@ -32,18 +32,18 @@ its side `A` away from the base taxon `r`, and lies on the path from `r` to `x` 
 DEPP, p. 20: "As de Vienne et al. (2012) showed and Layer and Rhodes (2017) elaborated, for any tree
 T, there exists a collection of points P = {Φ(t_i)} in the R^{n−1} Euclidean space such that the
 distance between the points Φ(t_i) and Φ(t_j) equals to √d_ij"
-(`Depp.sqrt_embedding_unrooted`, `Depp.sqrt_embedding`); "The Layer and Rhodes (2017) (LR)
-formulation requires n−1 dimensions" (`Depp.card_sub_one_le_of_sqrt_embedding`); and "in LR
+([`Depp.sqrt_embedding_unrooted`](../../Embedding/Existence.lean#L54), [`Depp.sqrt_embedding`](../../Embedding/Existence.lean#L62)); "The Layer and Rhodes (2017) (LR)
+formulation requires n−1 dimensions" ([`Depp.card_sub_one_le_of_sqrt_embedding`](../../Embedding/Dimension.lean#L50)); and "in LR
 embeddings, adding a leaf would require simply dividing one of the n−1 dimensions into two
-dimensions, leaving the rest of the embeddings intact" (`Depp.lr_insertion`, which uses the
+dimensions, leaving the rest of the embeddings intact" ([`Depp.lr_insertion`](../../Embedding/Insertion.lean#L601), which uses the
 embedding itself, `sqrtEmbedding` and `sqrtCoord`).
 
 ## The proofs
 
 Layer and Rhodes' arguments. Theorem 2.2 follows from Lemma 2.1 by the Pythagorean theorem, and
 the configuration in `ℝ^(n-1)` from the dimension of the affine span (a general lemma,
-`exists_euclideanSpace_fin_dist_eq`, in `Depp/Basic/`). For Theorem 3.1 the coordinate of the
+[`exists_euclideanSpace_fin_dist_eq`](../../Basic/Analysis/InnerProductSpace/Configuration.lean#L45), in [`Depp/Basic/`](../../Basic)). For Theorem 3.1 the coordinate of the
 pendant edge of a taxon is nonzero at that taxon and constant on the others; Layer and Rhodes remove
 the taxa one at a time, and the proof uses the same coordinates for all the taxa at once. The remark
 after it transfers affine independence to any configuration with the same distances
-(`AffineIndependent.of_forall_dist_eq`, in `Depp/Basic/`).
+([`AffineIndependent.of_forall_dist_eq`](../../Basic/Analysis/InnerProductSpace/Configuration.lean#L98), in [`Depp/Basic/`](../../Basic)).
