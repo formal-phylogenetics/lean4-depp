@@ -186,10 +186,10 @@ theorem sum_half_pow_splitCount {T : Finset (Finset X)} (hT : Phylogenetics.IsBi
       splitCount]
     refine card_nbij' compl compl ?_ ?_ ?_ ?_
     · intro C hC
-      simp only [coe_filter, Set.mem_setOf_eq] at hC ⊢
+      simp only [coe_filter, Set.mem_ofPred_eq] at hC ⊢
       exact ⟨compl_mem_unroot.2 hC.1, by simpa using hC.2.1, by simpa using hC.2.2⟩
     · intro C hC
-      simp only [coe_filter, Set.mem_setOf_eq] at hC ⊢
+      simp only [coe_filter, Set.mem_ofPred_eq] at hC ⊢
       exact ⟨compl_mem_unroot.2 hC.1, by simpa using hC.2.1, by simpa using hC.2.2⟩
     · intro C _; exact compl_compl C
     · intro C _; exact compl_compl C

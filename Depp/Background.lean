@@ -78,6 +78,7 @@ theorem isAdditive_iff_rooted (δ : X → X → ℝ) :
     funext x y
     rw [rootedMetric_eq_treeMetric]
 
+omit [Fintype X] in
 /-- The tree distances satisfy the triangle inequality. -/
 theorem treeMetric_triangle {T : Finset (Finset X)} {w : Finset X → ℝ} (hw : ∀ A ∈ T, 0 ≤ w A)
     (x y z : X) : treeMetric T w x z ≤ treeMetric T w x y + treeMetric T w y z := by

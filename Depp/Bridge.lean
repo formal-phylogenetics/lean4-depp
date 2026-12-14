@@ -20,6 +20,7 @@ open Finset
 
 variable {X : Type*} [Fintype X] [DecidableEq X]
 
+omit [DecidableEq X] in
 theorem isHierarchy_iff (H : Finset (Finset X)) :
     IsHierarchy H ↔ Phylogenetics.IsHierarchy H := Iff.rfl
 

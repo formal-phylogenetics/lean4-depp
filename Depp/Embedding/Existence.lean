@@ -88,7 +88,7 @@ theorem exists_sequence_embedding_iff {α : Type*} {H : Finset (Finset X)} {ℓ 
     have hΦ : ∀ i, Φ (s i) = φ i := by
       intro i
       have h : ∃ i', s i' = s i := ⟨i, rfl⟩
-      simp only [Φ, dif_pos h]
+      simp only [Φ, dite_eq_left h]
       have := hφ h.choose i
       rw [hs _ _ h.choose_spec, Real.sqrt_zero, dist_eq_zero] at this
       exact this
@@ -110,6 +110,7 @@ theorem distances_function_of_sequences_iff {α : Type*} {H : Finset (Finset X)}
     show _ = dist (Φ (s i)) (Φ (s j)) ^ 2
     rw [hΦ, Real.sq_sqrt (rootedMetric_nonneg hℓ i j)]
 
+omit [DecidableEq X] in
 /-- The unweighted loss vanishes exactly at the embeddings that match the tree
 . -/
 theorem loss_eq_zero_iff {α : Type*} {k : ℕ} (d : X → X → ℝ) (s : X → α)
@@ -122,6 +123,7 @@ theorem loss_eq_zero_iff {α : Type*} {k : ℕ} (d : X → X → ℝ) (s : X →
   rw [Finset.sum_eq_zero_iff_of_nonneg fun j _ => sq_nonneg _]
   simp only [Finset.mem_univ, forall_const, pow_eq_zero_iff two_ne_zero, sub_eq_zero]
 
+omit [DecidableEq X] in
 /-- The loss of Eq. (1) vanishes exactly at the embeddings that match the tree, when distinct taxa
 are at positive distance . -/
 theorem weightedLoss_eq_zero_iff {α : Type*} {k : ℕ} {d : X → X → ℝ}
@@ -167,6 +169,7 @@ theorem exists_loss_eq_zero {α : Type*} {H : Finset (Finset X)} {ℓ : Finset X
   · refine Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => mul_nonneg ?_ (sq_nonneg _)
     exact one_div_nonneg.2 (rootedMetric_nonneg hℓ' i j)
 
+omit [Fintype X] [DecidableEq X] in
 /-- **The estimated distance** (`obj:estimated-distance`, p. 20): "the estimated distance of i and
 j is `(‖Φ(s_i) − Φ(s_j)‖₂)²`"; at an embedding that matches the tree it is the tree distance. -/
 theorem estimated_distance {α : Type*} {k : ℕ} {d : X → X → ℝ} (hd : ∀ i j, 0 ≤ d i j)

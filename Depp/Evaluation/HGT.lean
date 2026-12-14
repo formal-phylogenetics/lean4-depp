@@ -126,7 +126,7 @@ theorem hgt_sum_ge_eighteen_unrooted {T : Finset (Finset X)} (hT : Phylogenetics
     18 ≤ ∑ i ∈ N, splitCount T q i := by
   obtain ⟨j, hj⟩ : ∃ j, j ∉ insert q N := by
     by_contra h
-    push_neg at h
+    push Not at h
     have := card_le_card (fun x _ => h x : (univ : Finset X) ⊆ insert q N)
     rw [card_univ, card_insert_of_notMem hq, hN] at this
     omega

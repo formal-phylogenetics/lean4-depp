@@ -73,12 +73,12 @@ def oldPart (S : Finset (Option X)) : Finset X :=
 theorem mem_oldPart {S : Finset (Option X)} {x : X} : x ∈ oldPart S ↔ some x ∈ S := by
   simp [oldPart]
 
-omit [Fintype X] in
+omit [Fintype X] [DecidableEq X] in
 theorem some_mem_map_some {B : Finset X} {x : X} :
     some x ∈ B.map Function.Embedding.some ↔ x ∈ B := by
   simp
 
-omit [Fintype X] in
+omit [Fintype X] [DecidableEq X] in
 theorem none_notMem_map_some (B : Finset X) : none ∉ B.map Function.Embedding.some := by
   simp
 
@@ -104,7 +104,7 @@ theorem compatible_iff {α : Type*} [Fintype α] [DecidableEq α] {S S' : Finset
       exact this.elim h4 h4'
   · intro h
     by_contra hc
-    push_neg at hc
+    push Not at hc
     obtain ⟨h1, h2, h3, h4⟩ := hc
     refine h ⟨?_, ?_, ?_, ?_⟩
     · obtain ⟨o, ho, ho'⟩ := not_subset.1 h1; exact ⟨o, ho, ho'⟩
@@ -567,7 +567,7 @@ theorem insertWeight_pos (hT : IsUnrootedTree T) {w : Finset X → ℝ}
 
 /-- The edges of the new tree, named by their sides away from the base taxon `r`: the edges of `T`
 other than `A`, lifted, the two halves of `A`, and the pendant edge of the new taxon. -/
-theorem edges_insertLeaf (hT : IsUnrootedTree T) (hA : A ∈ T) {r : X} (hr : r ∉ A) :
+theorem edges_insertLeaf {r : X} (hr : r ∉ A) :
     (insertLeaf T A).filter (fun S => some r ∉ S) =
       (T.filter fun B => r ∉ B ∧ B ≠ A).image (liftSide A) ∪
         {A.map Function.Embedding.some, insert none (A.map Function.Embedding.some), {none}} := by
