@@ -111,8 +111,8 @@ status:
     arguments; the uniqueness of the tree of an additive matrix, from the library Phylogenetics; the
     Jukes-Cantor model on a rooted tree and the relation of Jukes and Cantor; Theorem 2.2.1 of
     Politis, Romano and Wolf, from Theorem 2.1(i), (ii) of Politis and Romano (1994); and the
-    central limit theorem and the strong law of large numbers, from Mathlib. The formalization is
-    unconditional. The description of APPLES's dynamic program, the consistency of INSTRAL, the
+    central limit theorem and the strong law of large numbers, from Mathlib. The description of
+    APPLES's dynamic program, the consistency of INSTRAL, the
     neural network and the experiments are context or empirical and are not formalized. Some claims
     are formalized with what makes them precise: the uniqueness of the tree of an additive matrix
     holds for the unrooted tree only, DEPP's subsample size is read as the number of sites kept, and
@@ -126,7 +126,7 @@ automation:
     - method: "agent"
       models: ["claude-opus-5-5", "claude-haiku-5-5"]
       framework: "Claude Code 2.1.346 (VS Code extension, Claude Agent SDK)"
-      tool_setup: "The formalize-math-paper skill, version 4.8.1 (https://github.com/vltanh/formalize-math-paper), with the conventions of the collection of lean4-phylogenetics, in one session. First round: a main agent (claude-opus-5-5) that wrote the statements and the proofs and compiled against a local Lean toolchain (Lean and Mathlib v4.37.0-rc1), and 5 sub-agents (at most 3 at once): two (claude-opus-5-5) that checked the statements and the report against the paper, and three that read web pages (claude-haiku-5-5). Second round: the main agent built the Jukes-Cantor model; sub-agents (claude-opus-5-5) formalized Politis and Romano's Theorem 2.1, checked its statements, and updated the documents; one (claude-haiku-5-5) read web pages."
+      tool_setup: "The formalize-math-paper skill, version 4.8.1 (https://github.com/vltanh/formalize-math-paper), with the conventions of the collection of lean4-phylogenetics, in one session. First round: a main agent (claude-opus-5-5) that wrote the statements and the proofs and compiled against a local Lean toolchain (Lean and Mathlib v4.37.0-rc1), and 5 sub-agents (at most 3 at once): two (claude-opus-5-5) that checked the statements and the report against the paper, and three that read web pages (claude-haiku-5-5). Second round: the main agent built the Jukes-Cantor model; sub-agents (claude-opus-5-5) formalized Politis and Romano's Theorem 2.1, checked its statements, and updated the documents; one (claude-haiku-5-5) read web pages. After the report: an independent sub-agent (claude-opus-5-5) reviewed it, and another applied its fixes to the documents."
       cost:
         wall_time: "First round: 1.1 hours elapsed (2026-12-13 19:31 to 20:36 UTC-8) to the first version of the report, 0.3 hours of sub-agent working time, tokens 0.5 M output, 1.2 M input, 99 M cache reads. Second round: 2.0 hours elapsed (20:45 to 22:44 UTC-8), 1.5 hours of working time of this repository's sub-agents, tokens 1.2 M output, 2.4 M input, 251 M cache reads; the main session's share also covers the formalization of Layer and Rhodes (2017) in lean4-layer2017, made in turns in the same period."
         spend_usd: "not tracked"
@@ -157,10 +157,11 @@ fidelity:
 review:
   status: "agent-reviewed"
   reviewers:
-    - "claude-opus-5-5 (independent agent, first round): the statements and the Challenge against the paper and Layer and Rhodes' source"
-    - "claude-opus-5-5 (independent agent, first round): the report against the paper, the sources and the literature"
-    - "claude-opus-5-5 (independent agent, second round): the statements of Politis and Romano's Theorem 2.1, of inequality (2.4) and of DEPP's subsampling claim against Politis and Romano's paper"
-  notes: "No person has reviewed the proofs. The statements were checked by an agent other than their writer before the proofs were finished; the report's findings, arithmetic and literature by another, whose corrections the report applies; and the statements of the subsampling theorem by a third."
+    - "claude-opus-5-5 (an independent sub-agent, of the same model as the writers): a review of the statements and the Challenge against the paper and Layer and Rhodes' source, before the proofs were finished"
+    - "claude-opus-5-5 (an independent sub-agent, of the same model as the writers): a review of the first version of the report against the paper, the sources and the literature"
+    - "claude-opus-5-5 (an independent sub-agent, of the same model as the writers): a review of the statements of Politis and Romano's Theorem 2.1, of inequality (2.4) and of DEPP's subsampling claim against Politis and Romano's paper"
+    - "claude-opus-5-5 (an independent sub-agent, of the same model as the writers): a review of the complete report, with the README and the Palomar metadata, against the paper, the cited sources and the literature"
+  notes: "No person has reviewed the proofs. The statements were checked by an agent other than their writer before the proofs were finished; the report by other agents, on its first version and once it was complete, whose corrections the documents apply; and the statements of the subsampling theorem by another."
 
 alignment:
   namespace: "DeppChallenge"

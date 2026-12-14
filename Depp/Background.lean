@@ -34,7 +34,7 @@ matches a unique tree and is called additive (Buneman 1974)."
   proportions `p` of differing sites converge almost surely to the distances of the tree, which are
   additive. The formula as printed lacks the minus sign, and its `h` is the proportion of differing
   sites (the Hamming distance divided by the length of the sequences): of the Hamming distance itself,
-  a count, the logarithm is undefined once two sequences differ at two sites.
+  a count, the logarithm is undefined as soon as two sequences differ at a site.
 -/
 
 @[expose] public noncomputable section

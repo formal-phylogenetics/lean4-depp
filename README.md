@@ -16,9 +16,8 @@ Every mathematical claim of the paper is stated and proved, and so are the resul
 that the claims rest on: Layer and Rhodes' embedding, by their arguments; the Jukes–Cantor model on
 a tree, with the relation of Jukes and Cantor (1969) between path length and the probability of a
 difference; and the subsampling theorem of Politis, Romano and Wolf (1999), from its first
-publication, Theorem 2.1 of Politis and Romano (1994). The formalization is unconditional. Part (iii)
-of Politis and Romano's theorem, which DEPP does not use, is false as printed, and the formalization
-refutes it.
+publication, Theorem 2.1 of Politis and Romano (1994). Part (iii) of Politis and Romano's theorem,
+which DEPP does not use, is false as printed, and the formalization refutes it.
 
 ## Status
 
@@ -62,7 +61,7 @@ The report, [`docs/Depp/REPORT.md`](docs/Depp/REPORT.md), lists every claim and 
 | | Finding |
 | --- | --- |
 | E7 | The HGT sum is at least 17, but no balanced tree attains 17: on six taxa only a caterpillar does, and on the paper's rooted trees the minimum is 18, so the HGT level is at least 1/5 and never 0. |
-| E8 | The Discussion says that Layer and Rhodes do not state that `n − 1` dimensions are necessary; their Theorem 2 states it. |
+| E8 | The Discussion says that Layer and Rhodes do not state that `n − 1` dimensions are necessary; their Theorem 2, with the remark after it, states it. |
 | Cited source | Theorem 2.1(iii) of Politis and Romano (1994), on the coverage of subsampling intervals, is false as printed; DEPP does not use it. |
 | E6 | The text masks `m` sites, while the theorem and the factor `√(m/n)` that motivate `m` make it the number of sites kept. |
 | E2 | The paper's tree is rooted, but a distance matrix determines only the unrooted tree; and Buneman's note of 1974, cited for the uniqueness, does not state it. |
@@ -83,7 +82,7 @@ The paper gives no proofs; the cited results are proved by their sources' argume
   compares them with the results the paper's claims rest on.
 - Comparator accepts the Solution under the Lean and nanoda kernels.
 - Independent AI agents checked the statements against the paper, the statements of Politis and
-  Romano's theorem against their paper, and the report's findings against the paper and the
+  Romano's theorem against their paper, and the report against the paper, the cited sources and the
   literature. No person has reviewed the proofs.
 
 ## Dependencies

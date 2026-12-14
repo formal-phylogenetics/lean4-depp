@@ -22,10 +22,9 @@ Status of the formalization:
     Politis and Romano (1994), whose parts (i), (ii) and (iv) and inequality (2.4) are proved by
     their arguments;
   - the central limit theorem, from Mathlib.
-- No cited result is a hypothesis: the formalization is unconditional. `lake build` succeeds; the
-  only `sorry`s are in the Challenge, by design; there is no `axiom`. [`scripts/Audit.lean`](../../scripts/Audit.lean) checks
-  that every declaration of the library depends only on [`propext`](https://leanprover-community.github.io/mathlib4_docs/Init/Core.html#propext), [`Classical.choice`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Classical.choice) and
-  [`Quot.sound`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Quot.sound).
+- `lake build` succeeds; the only `sorry`s are in the Challenge, by design; there is no `axiom`.
+  [`scripts/Audit.lean`](../../scripts/Audit.lean) checks that every declaration of the library depends only on [`propext`](https://leanprover-community.github.io/mathlib4_docs/Init/Core.html#propext),
+  [`Classical.choice`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Classical.choice) and [`Quot.sound`](https://leanprover-community.github.io/mathlib4_docs/Init/Prelude.html#Quot.sound).
 - The Challenge, [`palomar/Depp/Challenge.lean`](../../palomar/Depp/Challenge.lean), states the main claims in Mathlib's vocabulary;
   Comparator accepts the Solution, under the Lean and nanoda kernels.
 - Some claims are formalized together with what makes them precise: the uniqueness of the tree of an
@@ -38,7 +37,7 @@ Status of the formalization:
 
 | Kind | Findings |
 | --- | --- |
-| Errors | E7: the HGT sum is at least 17 branches, but no balanced tree attains 17: on six taxa only a caterpillar does, and the paper's trees give at least 18. E8: the Discussion says Layer and Rhodes do not state that `n − 1` dimensions are necessary; their Theorem 2 does. |
+| Errors | E7: the HGT sum is at least 17 branches, but no balanced tree attains 17: on six taxa only a caterpillar does, and the paper's trees give at least 18. E8: the Discussion says Layer and Rhodes do not state that `n − 1` dimensions are necessary; their Theorem 2, with the remark after it, does. |
 | Imprecisions | E2: "it matches a unique tree" holds for the unrooted tree with positive edge lengths, not for the rooted `T` of the paper. E5: an LR embedding has a coordinate for each edge, not `n − 1`; inserting a leaf divides one coordinate and adds one. |
 | Inconsistencies | E6: `m` sites are said to be masked, while the theorem and the factor `√(m/n)` that motivate `m` make it the number of sites kept. |
 | Citations | E2: Buneman's note of 1974 does not state the uniqueness for which it is cited. E3: the result credited to de Vienne et al. (2012) is in their 2011 paper. |
@@ -136,11 +135,12 @@ converges to additivity where h is the hamming distance between sequences." The 
 `−3/4 ln(1 − 4/3 p)`, with `p` the proportion of sites at which the sequences differ. The sentence
 mixes two readings of `h`. With `h` a proportion, as the formula needs, the printed expression is at
 most `0` for `h < 3/4` and converges to minus the tree distance: only the sign is missing. With `h`
-the Hamming distance, a count, as the sentence defines it, the expression is undefined once two
-sequences differ at two sites or more. With the sign and the proportion, the claim holds: for
-sequences of independent sites that evolve under the JC model on a rooted tree with positive
-branch lengths, the JC distances converge almost surely to the distances of the tree, which are
-additive ([`Depp.jc_consistency`](../../Depp/Background.lean#L189), from [`External.JukesCantor1969.jcDistance_tendsto`](../../Depp/External/JukesCantor1969/Consistency.lean#L129)).
+the Hamming distance, a count, as the sentence defines it, the expression is undefined as soon as
+the sequences differ at a site: at `h ≥ 1`, `1 − 4/3 h < 0`. With the sign and the proportion, the
+claim holds: for sequences of independent sites that evolve under the JC model on a rooted tree with
+positive branch lengths, the JC distances converge almost surely to the distances of the tree, which
+are additive ([`Depp.jc_consistency`](../../Depp/Background.lean#L189), from
+[`External.JukesCantor1969.jcDistance_tendsto`](../../Depp/External/JukesCantor1969/Consistency.lean#L129)).
 
 ### E2. "it matches a unique tree" (Buneman 1974), p. 19
 
@@ -154,11 +154,13 @@ unrooted tree. Nothing in the paper depends on the root, so its results are unaf
 is imprecise, and correct for the unrooted tree.
 
 The citation: Buneman's note, *A note on the metric properties of trees*, J. Combin. Theory Ser. B
-17 (1974) 48–50, proves that the distances of a tree satisfy the four-point condition and, in its
-Theorem 2, that a metric satisfying it is the metric of a tree. It does not state that the tree is
-unique. The uniqueness is the library's [`Phylogenetics.TreeMetric.eq_of_treeMetric_eq`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/3fcabfd7d191990dda268b0b3968d945b65eb59a/Phylogenetics/Tree/Metric.lean#L386), which the
-library attributes to Buneman (1971), and the formalization states what the note proves
-([`External.Buneman1974.four_point`](../../Depp/External/Buneman1974/FourPoint.lean#L36), [`External.Buneman1974.theorem2`](../../Depp/External/Buneman1974/FourPoint.lean#L42)).
+17 (1974) 48–50, states that the distances of a tree satisfy the four-point condition and proves, in
+its Theorem 2, that a metric satisfying it is the metric of a tree. It does not state that the tree
+is unique. The uniqueness is the library's
+[`Phylogenetics.TreeMetric.eq_of_treeMetric_eq`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/3fcabfd7d191990dda268b0b3968d945b65eb59a/Phylogenetics/Tree/Metric.lean#L386),
+which the library attributes to Buneman (1971), and the formalization states what the note proves
+([`External.Buneman1974.four_point`](../../Depp/External/Buneman1974/FourPoint.lean#L36),
+[`External.Buneman1974.theorem2`](../../Depp/External/Buneman1974/FourPoint.lean#L42)).
 
 ### E3. The credit for the square root embedding, p. 20
 
@@ -167,12 +169,13 @@ exists a collection of points …", and again: "The square root is to match the 
 al. (2012) and Layer and Rhodes (2017)." The reference list's de Vienne et al. 2012 is *Phylo-MCOA*
 (Mol. Biol. Evol. 29:1587–1598), which uses the square root transformation and cites for it D. M. de
 Vienne, G. Aguileta, S. Ollier, *Euclidean nature of phylogenetic distance matrices*, Syst. Biol. 60
-(2011) 826–832. The result is in the 2011 paper. Layer and Rhodes call its argument incomplete, in
-their introduction, and explain the gap in their footnote 1: the doubly centered matrix of the
-distances was identified with the covariance matrix of a diffusion on the tree, while the correct
-relation, through a double centering of that covariance matrix, was not established. They then give
-a complete argument, which the formalization follows. H-DEPP (Jiang, Tabaghi, Mirarab 2022) repeats
-the attribution to Phylo-MCOA.
+(2011) 826–832 ("taking their square root does not affect the results (de Vienne et al. 2011)"). The
+result is in the 2011 paper. Layer and Rhodes call its argument incomplete, in their introduction,
+and explain the gap in their footnote 1: the doubly centered matrix of the distances was identified
+with the covariance matrix of a diffusion on the tree, while the correct relation, through a double
+centering of that covariance matrix, was not established. They then give a complete argument, which
+the formalization follows. H-DEPP (Jiang, Tabaghi, Mirarab 2022) repeats the attribution to
+Phylo-MCOA.
 
 ### E4. The weights of Eq. (1), p. 20
 
@@ -410,10 +413,11 @@ root embedding; the papers of this hub's catalog).
 
 ### Before the paper
 
-- De Vienne, Aguileta, Ollier (Syst. Biol. 60, 2011) observed that the square roots of the
-  distances between the taxa of a tree are Euclidean, through the covariance matrix of Brownian
-  motion on the tree, and used the configuration for principal coordinates analysis; their 2012
-  paper (Mol. Biol. Evol.), which DEPP cites, applies it to detect outlier genes and species.
+- De Vienne, Aguileta, Ollier (Syst. Biol. 60, 2011) observed that the square roots of the distances
+  between the taxa of a tree are Euclidean (through the covariance matrix of Brownian motion on the
+  tree, according to Layer and Rhodes), and used the configuration for principal coordinates
+  analysis; their 2012 paper (Mol. Biol. Evol.), which DEPP cites, applies it to detect outlier
+  genes and species.
 - Layer and Rhodes (J. Math. Biol. 74, 2017) gave the direct construction formalized here, proved
   that `n` taxa span exactly `n − 1` dimensions (Theorem 2), and related the configuration to the
   splits of the tree and to NJ and BIONJ. They note that the existence of the configuration also
@@ -469,18 +473,19 @@ for the taxa ([`Depp/External/LayerRhodes2017/README.md`](../../Depp/External/La
 
 - **Few dimensions with small distortion.** The paper finds that `k` far below `n − 1` works in
   practice, while an exact embedding needs `n − 1` dimensions
-  ([`Depp.card_sub_one_le_of_sqrt_embedding`](../../Depp/Embedding/Dimension.lean#L50)). Since the configuration is Euclidean, the
-  Johnson–Lindenstrauss lemma gives, for the fixed set of reference taxa, an embedding in
-  `O(ε^{−2} log n)` dimensions whose distances are within a factor `1 ± ε` of `√d_ij`, so that the
-  tree distances are within a factor `(1 ± ε)²`. The constants are far from the paper's sizes: with
-  Dasgupta and Gupta's bound `k ≥ 4 ln n/(ε²/2 − ε³/3)`, `ε = 0.5` needs about 250 dimensions at
-  `n = 190`, more than `n − 1`, and about 440 at `n = 10,000`, while `ε = 0.1` needs about 4,500 and
-  7,900. In the worst case the square roots of tree metrics do no better: the star tree with equal
-  pendant lengths gives a regular simplex, for which Alon (2003) shows that
-  `Ω(ε^{−2} log n / log(1/ε))` dimensions are needed. What remains open is what placement needs,
-  which may be less than a near-isometry: the distortion that APPLES-II's placement tolerates, for
-  queries outside the embedded set, and the dimension that this requires on given trees.
-  Johnson–Lindenstrauss is not in Mathlib.
+  ([`Depp.card_sub_one_le_of_sqrt_embedding`](../../Depp/Embedding/Dimension.lean#L50)). Since the
+  configuration is Euclidean, the Johnson–Lindenstrauss lemma gives, for the fixed set of reference
+  taxa, an embedding in `O(ε^{−2} log n)` dimensions whose squared distances are within a factor
+  `1 ± ε` of the squared Euclidean distances of the configuration, which are the tree distances
+  `d_ij`; its distances are then within a factor `√(1 ± ε)` of `√d_ij`. The constants are far from
+  the paper's sizes: with Dasgupta and Gupta's bound `k ≥ 4 ln n/(ε²/2 − ε³/3)`, `ε = 0.5` needs
+  about 250 dimensions at `n = 190`, more than `n − 1`, and about 440 at `n = 10,000`, while
+  `ε = 0.1` needs about 4,500 and 7,900. In the worst case the square roots of tree metrics do no
+  better: the star tree with equal pendant lengths gives a regular simplex, for which Alon (2003)
+  shows that `Ω(ε^{−2} log n / log(1/ε))` dimensions are needed. What remains open is what placement
+  needs, which may be less than a near-isometry: the distortion that APPLES-II's placement
+  tolerates, for queries outside the embedded set, and the dimension that this requires on given
+  trees. Johnson–Lindenstrauss is not in Mathlib.
 - **The calibration of the subsampling support.** The paper says it has no proof that its distances
   converge at rate `√n`, or are consistent. A first aim: a model of sequences and of the learned map
   under which DEPP's distances satisfy Assumption 2.2.1 with `τ_n = √n`. Theorem 2.2.1 then also
@@ -504,8 +509,8 @@ for the taxa ([`Depp/External/LayerRhodes2017/README.md`](../../Depp/External/La
   `x` and to `y`, that is `Σ_A w_A 1[x ∈ A] 1[y ∈ A]` over the sides `A` away from `r`: a sum of
   positive semidefinite matrices of rank one, and a square root of `G` gives the configuration in
   one step. This is Layer and Rhodes' Theorem 1, Eq. (1), with `v₁ = v₃ = r`, and the covariance
-  argument of de Vienne et al. with the base taxon as root, which needs no double centering.
-  Checked only on paper.
+  argument that Layer and Rhodes ascribe to de Vienne et al., with the base taxon as root, which
+  needs no double centering. Checked only on paper.
 - **Theorem 2 of Layer and Rhodes**, without induction (Section 7). Checked in Lean.
 
 ### The formalization

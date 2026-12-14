@@ -14,8 +14,9 @@ How this formalization was made, from the run log and the session transcripts.
   [lean4-phylogenetics](https://github.com/formal-phylogenetics/lean4-phylogenetics).
 - Review: no person has reviewed the proofs. Independent agents (`claude-opus-5-5`) checked the
   statements and the Challenge against the paper and Layer and Rhodes' source before the proofs
-  were finished, the report against the paper and the literature, and, in the second round, the
-  statements of Politis and Romano's theorem against their paper.
+  were finished, the report against the paper and the literature (in the first round, and again
+  once the second round's report was complete), and, in the second round, the statements of
+  Politis and Romano's theorem against their paper.
 
 ## First formalization (2026-12-13)
 
@@ -69,6 +70,12 @@ How it was made:
   Palomar metadata up to date, with the corrections of the independent check of the report.
 - Over the same period, the main session and other sub-agents (`claude-opus-5-5`) formalized Layer
   and Rhodes (2017) in its own repository, lean4-layer2017.
+- After the report was complete, an independent sub-agent (`claude-opus-5-5`) reviewed it again,
+  with the README and the Palomar metadata, against the paper, the cited sources and the literature.
+  Another sub-agent applied its fixes to these documents and to a docstring of
+  [`Depp/Background.lean`](../../Depp/Background.lean), without changing any Lean statement, and
+  confirmed on the publisher's page of Phylo-MCOA its citation of de Vienne et al. (2011) for the
+  square root transformation.
 
 Figures, from 2026-12-13 20:45 PST (UTC−8), the maintainer's answer, to the commit that completes
 [`REPORT.md`](REPORT.md), at 22:44:
@@ -84,5 +91,6 @@ The main session worked on this repository and on lean4-layer2017 in turns over 
 and its figures cannot be separated between the two: they cover both. The sub-agents of
 lean4-layer2017 (5 of them, 1.5 hours of working time, 316 tool calls), and the end of the first
 round's checks of the report and of the follow-up papers (0.3 hours), are left out of the sub-agent
-figures. The figures are those of the session transcript, taken with `session_stats.py` of the skill
-and its functions for each group of sub-agents.
+figures, as are the review of the complete report and its fixes, which came after. The figures are
+those of the session transcript, taken with `session_stats.py` of the skill and its functions for
+each group of sub-agents.
