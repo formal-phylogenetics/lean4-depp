@@ -20,6 +20,8 @@ import all Depp.Evaluation.Coverage
 import all Depp.Evaluation.HGT
 import all Depp.Evaluation.Kraft
 import all Depp.External.Buneman1974.FourPoint
+import all Depp.External.JukesCantor1969.Consistency
+import all Depp.External.JukesCantor1969.Model
 import all Depp.External.LayerRhodes2017.Embedding
 import all Depp.External.PolitisRomanoWolf1999.Rate
 import all Depp.Introduction
@@ -206,6 +208,7 @@ meta def externalResults : List (String × Name) :=
    ("Layer, Rhodes 2017, after Theorem 3.1", ``External.LayerRhodes2017.card_le_of_configuration),
    ("Buneman 1974, four-point condition", ``External.Buneman1974.four_point),
    ("Buneman 1974, Theorem 2", ``External.Buneman1974.theorem2),
+   ("Jukes, Cantor 1969, p. 100", ``External.JukesCantor1969.pathLength_eq_log),
    ("Politis, Romano, Wolf 1999, Assumption 2.2.1 for a mean",
      ``External.PolitisRomanoWolf1999.assumption2_2_1_sampleMean)]
 
@@ -216,6 +219,7 @@ meta def paperResults : List (String × Name) :=
    ("bg: not all matrices additive", ``Depp.exists_not_isAdditive),
    ("bg: additive matrix, unique tree", ``Depp.additive_unique),
    ("bg: rooted tree not unique", ``Depp.rooted_not_unique),
+   ("bg: JC distances converge to additivity", ``Depp.jc_consistency),
    ("obj: square root embedding, unrooted", ``Depp.sqrt_embedding_unrooted),
    ("obj: square root embedding", ``Depp.sqrt_embedding),
    ("obj: embedding of sequences", ``Depp.exists_sequence_embedding_iff),

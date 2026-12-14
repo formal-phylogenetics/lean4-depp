@@ -2,6 +2,7 @@ module
 
 public import Depp.Trees.Rooted
 public import Depp.External.Buneman1974.FourPoint
+public import Depp.External.JukesCantor1969.Consistency
 public import Phylogenetics.Hierarchy.Counts
 
 /-!
@@ -25,13 +26,22 @@ matches a unique tree and is called additive (Buneman 1974)."
 * `rooted_not_unique` (`bg:rooted-not-unique`): the rooted tree is not unique: two rooted trees on three
   taxa, with different clusters and positive branch lengths, have the same distances. The distances
   determine the tree without its root.
+* `jc_consistency` (`bg:jc-consistency`): "These distances can converge to additivity if computed
+  under the correct statistical model. For example, under the Jukes and Cantor (1969) (JC) model,
+  3/4 ln(1 − 4/3 h) [sic] asymptotically converges to additivity where h is the hamming distance
+  between sequences." For sequences of independent sites that evolve under the Jukes–Cantor model on
+  a rooted tree with positive branch lengths, the Jukes–Cantor distances `−3/4 ln(1 − 4/3 p)` of the
+  proportions `p` of differing sites converge almost surely to the distances of the tree, which are
+  additive. The formula as printed lacks the minus sign, and its `h` is the proportion of differing
+  sites (the Hamming distance divided by the length of the sequences): of the Hamming distance itself,
+  a count, the logarithm is undefined once two sequences differ at two sites.
 -/
 
 @[expose] public noncomputable section
 
 namespace Depp
 
-open Finset Phylogenetics
+open Finset Phylogenetics MeasureTheory ProbabilityTheory Filter Topology
 open DeppChallenge (rootedMetric)
 open scoped Classical
 
@@ -152,5 +162,42 @@ theorem rooted_not_unique : ∃ (H H' : Finset (Finset (Fin 3))) (ℓ ℓ' : Fin
   fin_cases x <;> fin_cases y <;>
     simp (config := {decide := true}) [rootedMetric, Finset.filter_insert,
       Finset.filter_singleton] <;> norm_num
+
+/-- The length of the path between two taxa in the Jukes–Cantor model on a rooted tree is their
+distance in the tree. -/
+theorem pathLength_eq_rootedMetric (H : Finset (Finset X)) (ℓ : Finset X → ℝ) (i j : X) :
+    External.JukesCantor1969.pathLength H ℓ i j = rootedMetric H ℓ i j := by
+  unfold External.JukesCantor1969.pathLength rootedMetric
+  refine sum_bij' (fun e _ => e.1) (fun C hC => ⟨C, (mem_filter.1 hC).1, (mem_filter.1 hC).2.1⟩)
+    ?_ ?_ (fun _ _ => rfl) (fun _ _ => rfl) fun _ _ => rfl
+  · intro e he
+    simp only [mem_filter, mem_univ, true_and] at he ⊢
+    exact ⟨e.2.1, e.2.2, he⟩
+  · intro C hC
+    simp only [mem_filter, mem_univ, true_and] at hC ⊢
+    exact hC.2.2
+
+/-- **Claim** (`bg:jc-consistency`, p. 19): under the Jukes–Cantor model, the Jukes–Cantor distances
+converge to additivity. For sequences of independent sites, each with the law of the Jukes–Cantor
+model on the rooted tree `H` with positive branch lengths `ℓ`, the matrix of the tree is additive,
+and almost surely, for every pair of taxa, the Jukes–Cantor distance `−3/4 ln(1 − 4/3 p_L)` of the
+proportion `p_L` of the first `L` sites at which their sequences differ converges to their distance
+in the tree as `L → ∞`.
+
+Reading of the paper: the paper prints `3/4 ln(1 − 4/3 h)` with `h` the Hamming distance; the
+statement has the minus sign, and `h` the proportion of differing sites. -/
+theorem jc_consistency {H : Finset (Finset X)} {ℓ : Finset X → ℝ} (hH : IsHierarchy H)
+    (hℓ : ∀ C ∈ H, C ≠ univ → 0 < ℓ C)
+    {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {σ : ℕ → Ω → X → Fin 4} (hσ : ∀ k, Measurable (σ k)) (hindep : iIndepFun σ P)
+    (hlaw : ∀ k, P.map (σ k) = External.JukesCantor1969.siteLaw H ℓ) :
+    IsAdditive (rootedMetric H ℓ) ∧ ∀ᵐ ω ∂P, ∀ i j,
+      Tendsto (fun L => External.JukesCantor1969.jcDistance
+        (External.JukesCantor1969.pDistance σ i j L ω)) atTop (𝓝 (rootedMetric H ℓ i j)) := by
+  refine ⟨(isAdditive_iff_rooted _).2 ⟨H, ℓ, hH, hℓ, rfl⟩, ?_⟩
+  filter_upwards [External.JukesCantor1969.jcDistance_tendsto hH
+    (fun e => (hℓ e.1 e.2.1 e.2.2).le) hσ hindep hlaw] with ω hω i j
+  rw [← pathLength_eq_rootedMetric]
+  exact hω i j
 
 end Depp

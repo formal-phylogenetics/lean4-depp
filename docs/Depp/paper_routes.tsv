@@ -6,9 +6,9 @@
 # (intro, bg: background, obj: learning objective, rem: remarks on the embedding, eq: displayed formula, impl:
 # implementation details, eval: evaluation procedure, def: definition, disc: discussion), and appears in the docstrings
 # of the Lean results. A claim the paper justifies by a citation is marked 1 with the cited result as its route.
-# `lr:` labels are those of Layer and Rhodes' arXiv TeX source (1605.01039), and `bn:`, `prw:` mark Buneman (1974) and
-# Politis, Romano, Wolf (1999); `prw:clt` is their Assumption 2.2.1 for a sample mean, which is the central limit
-# theorem. `eval:hgt-18` and `bg:rooted-not-unique` are findings of the formalization, not claims of
+# `lr:` labels are those of Layer and Rhodes' arXiv TeX source (1605.01039), and `bn:`, `jukes1969:`, `prw:` mark
+# Buneman (1974), Jukes and Cantor (1969) and Politis, Romano, Wolf (1999); `prw:clt` is their Assumption 2.2.1 for a
+# sample mean, which is the central limit theorem. `eval:hgt-18` and `bg:rooted-not-unique` are findings of the formalization, not claims of
 # the paper.
 intro:three-quartets	claim	0
 bn:four-point	claim	0
@@ -16,7 +16,8 @@ bn:thm2	theorem	0
 bg:not-all-additive	claim	0
 bg:additive-unique	claim	0
 bg:rooted-not-unique	finding	0
-bg:jc-consistency	claim	0
+jukes1969:mu	claim	0
+bg:jc-consistency	claim	1	jukes1969:mu
 lr:lem:posneglemma	lemma	1
 lr:thm:subpath	theorem	1	lr:lem:posneglemma
 lr:sec2:config	claim	1	lr:thm:subpath
