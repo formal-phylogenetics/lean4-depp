@@ -71,7 +71,7 @@ Status of the formalization:
 | Theorem 2.1(iii) | not used | Politis, Romano 1994 | [`External.PolitisRomano1994.not_theorem2_1_iii`](../../Depp/External/PolitisRomano1994/Coverage.lean#L519) | false as printed: a counterexample (below) |
 
 The uniqueness of the unrooted tree of a tree metric with positive edge lengths, for which DEPP
-cites Buneman (1974), is the library's [`Phylogenetics.TreeMetric.eq_of_treeMetric_eq`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/3fcabfd7d191990dda268b0b3968d945b65eb59a/Phylogenetics/Tree/Metric.lean#L386), which the
+cites Buneman (1974), is the library's [`Phylogenetics.TreeMetric.eq_of_treeMetric_eq`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/Metric.lean#L386), which the
 library attributes to Buneman (1971) and proves by his argument on quartets; [`Depp.additive_unique`](../../Depp/Background.lean#L127)
 uses it directly.
 
@@ -105,7 +105,7 @@ and (ii), and not the coverage of part (iii).
 | The distances of a rooted tree are those of its unrooted tree | throughout | [`Depp.rootedMetric_eq_treeMetric`](../../Depp/Trees/Rooted.lean#L78) |
 | `n` points of a Euclidean space have a congruent copy in `ℝ^(n-1)` | p. 20 | [`exists_euclideanSpace_fin_dist_eq`](../../Depp/Basic/Analysis/InnerProductSpace/Configuration.lean#L45) ([`Depp/Basic/`](../../Depp/Basic)) |
 | Families with the same distances are affinely independent together | p. 20 | [`AffineIndependent.of_forall_dist_eq`](../../Depp/Basic/Analysis/InnerProductSpace/Configuration.lean#L98) ([`Depp/Basic/`](../../Depp/Basic)) |
-| A resolved quartet tree is one of three on four taxa | p. 19 | [`Phylogenetics.card_treesOn`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/3fcabfd7d191990dda268b0b3968d945b65eb59a/Phylogenetics/Tree/Splits.lean#L373) |
+| A resolved quartet tree is one of three on four taxa | p. 19 | [`Phylogenetics.card_treesOn`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/Splits.lean#L373) |
 | The strong law of large numbers | p. 19, "asymptotically converges" | Mathlib's `ProbabilityTheory.strong_law_ae` |
 
 ### Does the paper use each cited result correctly?
@@ -157,7 +157,7 @@ The citation: Buneman's note, *A note on the metric properties of trees*, J. Com
 17 (1974) 48–50, states that the distances of a tree satisfy the four-point condition and proves, in
 its Theorem 2, that a metric satisfying it is the metric of a tree. It does not state that the tree
 is unique. The uniqueness is the library's
-[`Phylogenetics.TreeMetric.eq_of_treeMetric_eq`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/3fcabfd7d191990dda268b0b3968d945b65eb59a/Phylogenetics/Tree/Metric.lean#L386),
+[`Phylogenetics.TreeMetric.eq_of_treeMetric_eq`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/Metric.lean#L386),
 which the library attributes to Buneman (1971), and the formalization states what the note proves
 ([`External.Buneman1974.four_point`](../../Depp/External/Buneman1974/FourPoint.lean#L36),
 [`External.Buneman1974.theorem2`](../../Depp/External/Buneman1974/FourPoint.lean#L42)).
@@ -306,7 +306,7 @@ hypotheses of their theorem, Assumption A and `b → ∞` only; its Lean stateme
 - **Trees.** The paper's rooted tree `T` is a hierarchy of clusters of `Phylogenetics`, with the
   length `ℓ C` of the branch above each cluster `C ≠ X`, and `d_ij` is `rootedMetric H ℓ i j`, the
   total length of the branches above the clusters containing exactly one of `i`, `j`. Unrooted trees
-  are split families, with [`Phylogenetics.treeMetric`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/3fcabfd7d191990dda268b0b3968d945b65eb59a/Phylogenetics/Tree/Metric.lean#L40), and [`Depp.rootedMetric_eq_treeMetric`](../../Depp/Trees/Rooted.lean#L78) bridges
+  are split families, with [`Phylogenetics.treeMetric`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/Metric.lean#L40), and [`Depp.rootedMetric_eq_treeMetric`](../../Depp/Trees/Rooted.lean#L78) bridges
   the two. Additive matrices are those of unrooted trees with positive edge lengths, or equivalently
   of rooted trees with positive branch lengths ([`Depp.isAdditive_iff_rooted`](../../Depp/Background.lean#L57)).
 - **The Jukes–Cantor model** (p. 19). The sites are independent and identically distributed, each
@@ -359,7 +359,7 @@ that proves a cited result differs from its source's own:
 | Result | The source's argument | The formalization's | Why |
 | --- | --- | --- | --- |
 | Layer, Rhodes 2017, Theorem 2 | Induction on the number of nodes: remove a leaf `w` of the subtree spanned by the nodes; the coordinate of its pendant edge is positive at `w` and `0` on the others, so `w` is off the affine span of the others | The same coordinates, for all the taxa at once: the vectors `Ψ(x) − Ψ(x₀)` each have a coordinate that is nonzero on that vector only, so they are linearly independent | A cited result may be proved by any sound argument; this one is Layer and Rhodes' idea without the induction, and is named in the docstring |
-| Buneman 1974, Theorem 2 | Buneman's induction, through the triple that maximizes `d(p,r) + d(q,r) − d(p,q)` | The library's, by joining neighbours ([`Phylogenetics.FourPoint.exists_tree_of_isFourPoint`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/3fcabfd7d191990dda268b0b3968d945b65eb59a/Phylogenetics/Tree/FourPoint.lean#L802)) | A cited result may be proved by a theorem of a library; no claim of DEPP uses it |
+| Buneman 1974, Theorem 2 | Buneman's induction, through the triple that maximizes `d(p,r) + d(q,r) − d(p,q)` | The library's, by joining neighbours ([`Phylogenetics.FourPoint.exists_tree_of_isFourPoint`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/FourPoint.lean#L802)) | A cited result may be proved by a theorem of a library; no claim of DEPP uses it |
 
 ## 8. What each result depends on
 
@@ -370,7 +370,7 @@ Generated from [`scripts/Audit.lean`](../../scripts/Audit.lean). Every result us
 | --- | --- | --- |
 | Three quartet topologies | [`Depp.three_quartet_topologies`](../../Depp/Introduction.lean#L24) | none |
 | Not every matrix is additive | [`Depp.exists_not_isAdditive`](../../Depp/Background.lean#L117) | none |
-| An additive matrix matches a unique tree | [`Depp.additive_unique`](../../Depp/Background.lean#L127) | none (the library's [`Phylogenetics.TreeMetric.eq_of_treeMetric_eq`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/3fcabfd7d191990dda268b0b3968d945b65eb59a/Phylogenetics/Tree/Metric.lean#L386)) |
+| An additive matrix matches a unique tree | [`Depp.additive_unique`](../../Depp/Background.lean#L127) | none (the library's [`Phylogenetics.TreeMetric.eq_of_treeMetric_eq`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/Metric.lean#L386)) |
 | The rooted tree is not unique | [`Depp.rooted_not_unique`](../../Depp/Background.lean#L153) | none |
 | The JC distances converge to additivity | [`Depp.jc_consistency`](../../Depp/Background.lean#L189) | [`External.JukesCantor1969.pathLength_eq_log`](../../Depp/External/JukesCantor1969/Consistency.lean#L103) |
 | The square root embedding | [`Depp.sqrt_embedding`](../../Depp/Embedding/Existence.lean#L62), [`Depp.sqrt_embedding_unrooted`](../../Depp/Embedding/Existence.lean#L54) | [`External.LayerRhodes2017.exists_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L159) |

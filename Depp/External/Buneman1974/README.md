@@ -18,11 +18,11 @@ DEPP, p. 19: "A distance matrix may or may not be equal to that of some tree, bu
 a tree, it matches a unique tree and is called additive (Buneman 1974)." The note characterizes the
 matrices that match a tree; it does not state that the tree is unique. The uniqueness
 ([`Depp.additive_unique`](../../Background.lean#L127)) is proved from the library's theorem
-[`Phylogenetics.TreeMetric.eq_of_treeMetric_eq`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/3fcabfd7d191990dda268b0b3968d945b65eb59a/Phylogenetics/Tree/Metric.lean#L386), which attributes it to Buneman (1971).
+[`Phylogenetics.TreeMetric.eq_of_treeMetric_eq`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/Metric.lean#L386), which attributes it to Buneman (1971).
 
 ## The proofs
 
-The library `Phylogenetics`: [`Phylogenetics.FourPoint.isFourPoint_treeMetric`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/3fcabfd7d191990dda268b0b3968d945b65eb59a/Phylogenetics/Tree/FourPoint.lean#L225) for the four-point
-condition, and [`Phylogenetics.FourPoint.exists_tree_of_isFourPoint`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/3fcabfd7d191990dda268b0b3968d945b65eb59a/Phylogenetics/Tree/FourPoint.lean#L802) for Theorem 2, which it proves
+The library `Phylogenetics`: [`Phylogenetics.FourPoint.isFourPoint_treeMetric`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/FourPoint.lean#L225) for the four-point
+condition, and [`Phylogenetics.FourPoint.exists_tree_of_isFourPoint`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/FourPoint.lean#L802) for Theorem 2, which it proves
 by joining neighbours rather than by Buneman's induction on the triple maximizing
 `d(p,r) + d(q,r) − d(p,q)`.
