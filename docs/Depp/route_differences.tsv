@@ -1,0 +1,2 @@
+# Differences between the routes of the formal proofs and those of the paper, each with its reason.
+# Columns: label, difference (-X: the paper uses X, the Lean proof does not; +X: the reverse), reason.
