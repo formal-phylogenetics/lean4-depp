@@ -50,7 +50,7 @@ Status of the formalization:
 | Configuration in `ℝ^(n-1)` (end of Section 2) | p. 20, "there exists a collection of points … in the R^{n−1}" | de Vienne, Aguileta, Ollier 2011; Layer, Rhodes 2017 | [`External.LayerRhodes2017.exists_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L158) | Layer and Rhodes': the affine span of `n` points has dimension at most `n − 1` |
 | Theorem 3.1 | p. 20, "requires n−1 dimensions"; p. 31 | Layer, Rhodes 2017 | [`External.LayerRhodes2017.theorem3_1`](../../Depp/External/LayerRhodes2017/Embedding.lean#L231), `theorem3_1_affineIndependent` | the source's pendant-edge coordinates (Section 7) |
 | The remark after Theorem 3.1 | p. 20, p. 31 | Layer, Rhodes 2017 | [`External.LayerRhodes2017.card_le_of_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L243) | the source's: configurations with the same distances are affinely independent together |
-| Uniqueness of the tree of an additive matrix | p. 19 | Buneman 1974 | [`External.Buneman1974.tree_unique`](../../Depp/External/Buneman1974/Uniqueness.lean#L32) | the library's [`Phylogenetics.TreeMetric.eq_of_treeMetric_eq`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/3fcabfd7d191990dda268b0b3968d945b65eb59a/Phylogenetics/Tree/Metric.lean#L386) (Buneman 1971's argument by quartets) |
+| Uniqueness of the tree of an additive matrix | p. 19 | Buneman 1974 | `External.Buneman1974.tree_unique` | the library's [`Phylogenetics.TreeMetric.eq_of_treeMetric_eq`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/3fcabfd7d191990dda268b0b3968d945b65eb59a/Phylogenetics/Tree/Metric.lean#L386) (Buneman 1971's argument by quartets) |
 | Assumption 2.2.1 for a sample mean, with `τ_n = √n` | p. 22 | Politis, Romano, Wolf 1999; the central limit theorem | [`External.PolitisRomanoWolf1999.assumption2_2_1_sampleMean`](../../Depp/External/PolitisRomanoWolf1999/Rate.lean#L42) | Mathlib's central limit theorem |
 
 ### Standard facts used without citation
@@ -94,9 +94,9 @@ standard consistency of the JC distance. The claim is not formalized (Section 9)
 "Let T denote a rooted phylogenetic tree … A distance matrix may or may not be equal to that of some
 tree, but when it does match a tree, it matches a unique tree and is called additive (Buneman
 1974)." The distances determine the unrooted tree, when its edge lengths are positive
-([`Depp.additive_unique`](../../Depp/Background.lean#L114)), not the rooted one: `((0,1),2)` with all branches of length 1 and
+([`Depp.additive_unique`](../../Depp/Background.lean#L127)), not the rooted one: `((0,1),2)` with all branches of length 1 and
 `(0,(1,2))` with branches of lengths ½, ½, 1 and 2 above `0`, `12`, `1` and `2` both give
-`d(0,1) = 2`, `d(0,2) = d(1,2) = 3` ([`Depp.rooted_not_unique`](../../Depp/Background.lean#L140)). The root can sit anywhere on the
+`d(0,1) = 2`, `d(0,2) = d(1,2) = 3` ([`Depp.rooted_not_unique`](../../Depp/Background.lean#L153)). The root can sit anywhere on the
 unrooted tree. Nothing in the paper depends on the root, so its results are unaffected.
 
 ### E3. The credit for the square root embedding, p. 20
@@ -136,8 +136,8 @@ correction `D̃_i = √(m/n)(D̂_i − D̄) + D`, and the motivation that "the d
 subsample, and the factor `τ_b/τ_n = √(b/n)` is that of `b`. With `m` sites masked, the subsamples
 have `n − m` sites and `(n − m)/n = 1 − log^{−0.1}(n) → 1`, against `b/n → 0`, and the factor
 would be `√((n − m)/n)`. With `m` the number of sites kept, the choice satisfies the theorem's
-conditions ([`Depp.subsampleSize_tendsto_atTop`](../../Depp/Uncertainty.lean#L41), [`Depp.subsampleSize_div_tendsto_zero`](../../Depp/Uncertainty.lean#L62)) and the
-factor is `√(m/n)` ([`Depp.subsampleCorrection_eq`](../../Depp/Uncertainty.lean#L79)). The formalization reads `m` so. The released
+conditions ([`Depp.subsampleSize_tendsto_atTop`](../../Depp/Uncertainty.lean#L46), [`Depp.subsampleSize_div_tendsto_zero`](../../Depp/Uncertainty.lean#L67)) and the
+factor is `√(m/n)` ([`Depp.subsampleCorrection_eq`](../../Depp/Uncertainty.lean#L84)). The formalization reads `m` so. The released
 code of DEPP (github.com/yueyujiang/DEPP) has no subsampling routine that settles the question. The
 quoted sentence also has `θ_n` for `θ̂_n`.
 
@@ -205,7 +205,7 @@ dimensions").
 
 The paper's claims have no formal hypotheses beyond the readings of Section 6, and none of these is
 unused. The formalization's uniqueness of the tree of an additive matrix holds on any number of taxa
-([`Depp.additive_unique`](../../Depp/Background.lean#L114)), while the library theorem it uses asks for two taxa or more: on fewer, the
+([`Depp.additive_unique`](../../Depp/Background.lean#L127)), while the library theorem it uses asks for two taxa or more: on fewer, the
 unrooted trees are empty.
 
 ## 6. How the formalization reads the paper
@@ -215,7 +215,7 @@ unrooted trees are empty.
   total length of the branches above the clusters containing exactly one of `i`, `j`. Unrooted trees
   are split families, with [`Phylogenetics.treeMetric`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/3fcabfd7d191990dda268b0b3968d945b65eb59a/Phylogenetics/Tree/Metric.lean#L40), and [`Depp.rootedMetric_eq_treeMetric`](../../Depp/Trees/Rooted.lean#L78) bridges
   the two. Additive matrices are those of unrooted trees with positive edge lengths, or equivalently
-  of rooted trees with positive branch lengths ([`Depp.isAdditive_iff_rooted`](../../Depp/Background.lean#L44)).
+  of rooted trees with positive branch lengths ([`Depp.isAdditive_iff_rooted`](../../Depp/Background.lean#L57)).
 - **The embedding.** `Φ` maps the sequences, of any type `α`, to `EuclideanSpace ℝ (Fin k)`; the
   sequence of taxon `i` is `s i`.
 - **"If sequences are a function of the tree"** (p. 20) is read as: the tree distances are a function
@@ -238,10 +238,10 @@ unrooted trees are empty.
   adjusts for the increased variance of estimates obtained from fewer data points", is formalized
   for means of independent, identically distributed variables with finite variance: `√(m/n)` times
   the error of the mean of `m` of them has the variance of the error of the mean of `n`
-  ([`Depp.variance_subsample_correction`](../../Depp/Uncertainty.lean#L103)).
+  ([`Depp.variance_subsample_correction`](../../Depp/Uncertainty.lean#L108)).
 - **The central limit theorem** (p. 22) is formalized for the mean of independent, identically
   distributed variables with finite variance, as Politis et al.'s Assumption 2.2.1 with `τ_n = √n`
-  and a normal limit law ([`Depp.clt_rate`](../../Depp/Uncertainty.lean#L123)).
+  and a normal limit law ([`Depp.clt_rate`](../../Depp/Uncertainty.lean#L128)).
 - **The HGT sum** (p. 23) is formalized for any five taxa other than `q`, counting branches in the
   rooted species tree ([`DeppChallenge.branchCount`](../../palomar/Depp/Challenge.lean#L96)) and in its unrooted tree
   ([`DeppChallenge.splitCount`](../../palomar/Depp/Challenge.lean#L101)).
@@ -265,9 +265,9 @@ Generated from [`scripts/Audit.lean`](../../scripts/Audit.lean). Every result us
 | Result | Lean | Results from prior work used |
 | --- | --- | --- |
 | Three quartet topologies | [`Depp.three_quartet_topologies`](../../Depp/Introduction.lean#L24) | – |
-| Not every matrix is additive | [`Depp.exists_not_isAdditive`](../../Depp/Background.lean#L104) | – |
-| An additive matrix matches a unique tree | [`Depp.additive_unique`](../../Depp/Background.lean#L114) | [`External.Buneman1974.tree_unique`](../../Depp/External/Buneman1974/Uniqueness.lean#L32) |
-| The rooted tree is not unique | [`Depp.rooted_not_unique`](../../Depp/Background.lean#L140) | – |
+| Not every matrix is additive | [`Depp.exists_not_isAdditive`](../../Depp/Background.lean#L117) | – |
+| An additive matrix matches a unique tree | [`Depp.additive_unique`](../../Depp/Background.lean#L127) | `External.Buneman1974.tree_unique` |
+| The rooted tree is not unique | [`Depp.rooted_not_unique`](../../Depp/Background.lean#L153) | – |
 | The square root embedding | [`Depp.sqrt_embedding`](../../Depp/Embedding/Existence.lean#L62), [`Depp.sqrt_embedding_unrooted`](../../Depp/Embedding/Existence.lean#L54) | [`External.LayerRhodes2017.exists_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L158) |
 | An embedding of the sequences | [`Depp.exists_sequence_embedding_iff`](../../Depp/Embedding/Existence.lean#L73), [`Depp.distances_function_of_sequences_iff`](../../Depp/Embedding/Existence.lean#L100), [`Depp.exists_loss_eq_zero`](../../Depp/Embedding/Existence.lean#L153) | [`External.LayerRhodes2017.exists_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L158) |
 | The estimated distance | [`Depp.estimated_distance`](../../Depp/Embedding/Existence.lean#L175) | – |
@@ -275,8 +275,8 @@ Generated from [`scripts/Audit.lean`](../../scripts/Audit.lean). Every result us
 | `n − 1` dimensions are needed and enough; after insertion; the loss | [`Depp.exists_sqrt_embedding_iff`](../../Depp/Embedding/Dimension.lean#L61), [`Depp.not_sqrt_embedding_after_insertion`](../../Depp/Embedding/Dimension.lean#L73), [`Depp.exists_loss_eq_zero_iff`](../../Depp/Embedding/Dimension.lean#L92) | [`External.LayerRhodes2017.exists_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L158), [`External.LayerRhodes2017.card_le_of_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L243) |
 | Inserting a leaf in an LR embedding | [`Depp.lr_insertion`](../../Depp/Embedding/Insertion.lean#L601) | – (uses the definitions `sqrtEmbedding`, `sqrtCoord`) |
 | The default size | [`Depp.defaultEmbeddingSize_spec`](../../Depp/Embedding/Size.lean#L33), [`Depp.defaultEmbeddingSize_eq`](../../Depp/Embedding/Size.lean#L57), [`Depp.defaultEmbeddingSize_eq_128_iff`](../../Depp/Embedding/Size.lean#L65), [`Depp.defaultEmbeddingSize_eq_512_iff`](../../Depp/Embedding/Size.lean#L85), [`Depp.defaultEmbeddingSize_10575`](../../Depp/Embedding/Size.lean#L110), `Depp.embedding_gap` | – |
-| The subsample size and its correction | [`Depp.subsampleSize_tendsto_atTop`](../../Depp/Uncertainty.lean#L41), [`Depp.subsampleSize_div_tendsto_zero`](../../Depp/Uncertainty.lean#L62), [`Depp.subsampleCorrection_eq`](../../Depp/Uncertainty.lean#L79), [`Depp.variance_subsample_correction`](../../Depp/Uncertainty.lean#L103) | – |
-| The rate `√n` | [`Depp.clt_rate`](../../Depp/Uncertainty.lean#L123) | [`External.PolitisRomanoWolf1999.assumption2_2_1_sampleMean`](../../Depp/External/PolitisRomanoWolf1999/Rate.lean#L42) |
+| The subsample size and its correction | [`Depp.subsampleSize_tendsto_atTop`](../../Depp/Uncertainty.lean#L46), [`Depp.subsampleSize_div_tendsto_zero`](../../Depp/Uncertainty.lean#L67), [`Depp.subsampleCorrection_eq`](../../Depp/Uncertainty.lean#L84), [`Depp.variance_subsample_correction`](../../Depp/Uncertainty.lean#L108) | – |
+| The rate `√n` | [`Depp.clt_rate`](../../Depp/Uncertainty.lean#L128) | [`External.PolitisRomanoWolf1999.assumption2_2_1_sampleMean`](../../Depp/External/PolitisRomanoWolf1999/Rate.lean#L42) |
 | The HGT sum | [`Depp.hgt_sum_ge_seventeen`](../../Depp/Evaluation/HGT.lean#L91), [`Depp.hgt_sum_ge_seventeen_unrooted`](../../Depp/Evaluation/HGT.lean#L98), [`Depp.hgt_sum_eq_seventeen`](../../Depp/Evaluation/HGT.lean#L106), [`Depp.hgt_sum_ge_eighteen`](../../Depp/Evaluation/HGT.lean#L117), [`Depp.hgt_sum_ge_eighteen_unrooted`](../../Depp/Evaluation/HGT.lean#L124), [`Depp.hgt_sum_eq_eighteen`](../../Depp/Evaluation/HGT.lean#L148), [`Depp.hgt_sum_eq_eighteen_unrooted`](../../Depp/Evaluation/HGT.lean#L157), [`Depp.hgtLevel_nonneg`](../../Depp/Evaluation/HGT.lean#L172), [`Depp.one_fifth_le_hgtLevel`](../../Depp/Evaluation/HGT.lean#L181) | – |
 | MAG coverage | [`Depp.magCoverage_mem_Icc`](../../Depp/Evaluation/Coverage.lean#L29) | – |
 | 19,900 pairs | [`Depp.pairs_200`](../../Depp/Discussion.lean#L28) | – |

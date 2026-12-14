@@ -44,9 +44,9 @@ the Challenge.
 | p. 20, `rem:lr-needs-n-1` ★ | [`Depp.not_sqrt_embedding_after_insertion`](Depp/Embedding/Dimension.lean#L73) | After a query is inserted, the `n` reference taxa embed in `ℝ^(n-1)` and the `n + 1` taxa do not. |
 | p. 20, `rem:lr-needs-n-1` ★ | [`Depp.exists_loss_eq_zero_iff`](Depp/Embedding/Dimension.lean#L92) | The loss of Eq. (1) can be made `0` in `ℝ^k` exactly when the sequences of distinct taxa differ and `n − 1 ≤ k`. |
 | p. 20, `rem:lr-insertion` | [`Depp.lr_insertion`](Depp/Embedding/Insertion.lean#L601) | Inserting a leaf on an edge of an LR embedding divides that edge's coordinate in two and leaves the other coordinates of the old taxa intact. |
-| p. 19, `bg:additive-unique` | [`Depp.additive_unique`](Depp/Background.lean#L114), [`Depp.rooted_not_unique`](Depp/Background.lean#L140) ★ | An additive matrix determines its unrooted tree; two different rooted trees can have the same distances. |
+| p. 19, `bg:additive-unique` | [`Depp.additive_unique`](Depp/Background.lean#L127), [`Depp.rooted_not_unique`](Depp/Background.lean#L153) ★ | An additive matrix determines its unrooted tree; two different rooted trees can have the same distances. |
 | p. 20, `eq:default-k` ★ | [`Depp.defaultEmbeddingSize_spec`](Depp/Embedding/Size.lean#L33) | `2^⌊½ log₂(100n)⌋` is `10√n` rounded down to a power of 2. |
-| p. 21, `rem:subsample-rate` ★ | [`Depp.subsampleSize_tendsto_atTop`](Depp/Uncertainty.lean#L41), [`Depp.subsampleSize_div_tendsto_zero`](Depp/Uncertainty.lean#L62) | `m = n / log^{0.1}(n)` tends to infinity and `m/n` to `0`. |
+| p. 21, `rem:subsample-rate` ★ | [`Depp.subsampleSize_tendsto_atTop`](Depp/Uncertainty.lean#L46), [`Depp.subsampleSize_div_tendsto_zero`](Depp/Uncertainty.lean#L67) | `m = n / log^{0.1}(n)` tends to infinity and `m/n` to `0`. |
 | p. 23, `eval:hgt-17` ★ | [`Depp.hgt_sum_ge_seventeen`](Depp/Evaluation/HGT.lean#L91), [`Depp.hgt_sum_ge_seventeen_unrooted`](Depp/Evaluation/HGT.lean#L98) | In a binary species tree, the numbers of branches from a taxon to any five others sum to at least 17. |
 | `eval:hgt-18` ★ | [`Depp.hgt_sum_ge_eighteen`](Depp/Evaluation/HGT.lean#L117), [`Depp.hgt_sum_ge_eighteen_unrooted`](Depp/Evaluation/HGT.lean#L124) | At least 18 in a rooted binary tree, and in an unrooted one with seven taxa or more; 17 and 18 are attained. |
 
