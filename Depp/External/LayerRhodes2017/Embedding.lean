@@ -110,10 +110,11 @@ theorem dist_sq_sqrtEmbedding {T : Finset (Finset X)} {w : Finset X → ℝ} (hT
     (hw : ∀ A ∈ T, 0 ≤ w A ∧ w Aᶜ = w A) (r x y : X) :
     dist (sqrtEmbedding T w r x) (sqrtEmbedding T w r y) ^ 2 = treeMetric T w x y := by
   rw [EuclideanSpace.dist_sq_eq]
+  -- by Lemma 2.1, the coordinates of `Ψ(x) - Ψ(y)` are `±√w(e)` on the path and `0` elsewhere
   have h1 : ∀ e : Edge T r, dist (sqrtEmbedding T w r x e) (sqrtEmbedding T w r y e) ^ 2 =
       if (x ∈ e.1 ∧ y ∉ e.1) ∨ (y ∈ e.1 ∧ x ∉ e.1) then w e.1 else 0 := by
     intro e
-    rw [Real.dist_eq, sq_abs, sqrtEmbedding_apply, sqrtEmbedding_apply]
+    rw [Real.dist_eq, sq_abs, ← PiLp.sub_apply, lemma2_1]
     have hw0 := (hw e.1 e.2.1).1
     by_cases hx : x ∈ e.1 <;> by_cases hy : y ∈ e.1 <;> simp [hx, hy, Real.sq_sqrt hw0]
   simp_rw [h1]

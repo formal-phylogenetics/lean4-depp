@@ -14,7 +14,7 @@ independent random variables". For the mean of independent, identically distribu
 a finite variance, this is the central limit theorem of Mathlib.
 
 * `Assumption2_2_1`: the assumption, with the limit law `J` named.
-* `assumption2_2_1_sampleMean` (`ext:clt-rate`): the sample mean satisfies it with `τ_n = √n` and
+* `assumption2_2_1_sampleMean` (`prw:clt`): the sample mean satisfies it with `τ_n = √n` and
   the normal limit law of variance `Var[Y]`.
 -/
 
@@ -36,7 +36,7 @@ def Assumption2_2_1 (θhat : ℕ → Ω → ℝ) (θ : ℝ) (τ : ℕ → ℝ) (
     [IsProbabilityMeasure P] (J : ProbabilityMeasure ℝ) : Prop :=
   TendstoInDistribution (fun n ω => τ n * (θhat n ω - θ)) atTop id (fun _ => P) (J : Measure ℝ)
 
-/-- **The rate `√n`** (`ext:clt-rate`): for independent, identically distributed observations with
+/-- **The rate `√n`** (`prw:clt`): for independent, identically distributed observations with
 a finite variance, the sample mean satisfies Assumption 2.2.1 with `τ_n = √n`, the limit law being
 the normal law of mean `0` and variance `Var[Y]` (the central limit theorem). -/
 theorem assumption2_2_1_sampleMean {P : Measure Ω} [IsProbabilityMeasure P] {Y : ℕ → Ω → ℝ}

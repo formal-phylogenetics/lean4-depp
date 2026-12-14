@@ -1,2 +1,3 @@
 # Differences between the routes of the formal proofs and those of the paper, each with its reason.
 # Columns: label, difference (-X: the paper uses X, the Lean proof does not; +X: the reverse), reason.
+rem:lr-needs-n-1	+rem:function-of-tree	The consequence for the loss of Eq. (1), `exists_loss_eq_zero_iff`, is our formulation of what the claim means for DEPP's training: the loss vanishes in R^k exactly when an embedding of the sequences matches the tree, which uses the embedding of the sequences (`rem:function-of-tree`).

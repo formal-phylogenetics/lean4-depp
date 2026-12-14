@@ -19,7 +19,7 @@ matches a unique tree and is called additive (Buneman 1974)."
 * `exists_not_isAdditive` (`bg:not-all-additive`): a distance matrix need not be additive.
 * `additive_unique` (`bg:additive-unique`): an additive matrix matches a unique unrooted tree
   (Buneman).
-* `rooted_not_unique` (`bg:additive-unique`): the rooted tree is not unique: two rooted trees on three
+* `rooted_not_unique` (`bg:rooted-not-unique`): the rooted tree is not unique: two rooted trees on three
   taxa, with different clusters and positive branch lengths, have the same distances. The distances
   determine the tree without its root.
 -/
@@ -133,8 +133,9 @@ theorem additive_unique {δ : X → X → ℝ} (hδ : IsAdditive δ) :
     rw [hempty T hT, hempty T' hT']
     exact ⟨rfl, fun _ _ _ A hA => absurd hA (notMem_empty A)⟩
 
-/-- **The rooted tree is not unique** (`bg:additive-unique`, p. 19): the rooted trees `((0,1),2)` and
-`(0,(1,2))` on three taxa, with positive branch lengths, have the same distances. -/
+/-- **The rooted tree is not unique** (`bg:rooted-not-unique`, on `bg:additive-unique`, p. 19): the
+rooted trees `((0,1),2)` and `(0,(1,2))` on three taxa, with positive branch lengths, have the same
+distances. -/
 theorem rooted_not_unique : ∃ (H H' : Finset (Finset (Fin 3))) (ℓ ℓ' : Finset (Fin 3) → ℝ),
     IsHierarchy H ∧ IsHierarchy H' ∧ (∀ C ∈ H, C ≠ univ → 0 < ℓ C) ∧
       (∀ C ∈ H', C ≠ univ → 0 < ℓ' C) ∧ H ≠ H' ∧ rootedMetric H ℓ = rootedMetric H' ℓ' := by
