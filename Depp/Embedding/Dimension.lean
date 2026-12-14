@@ -12,7 +12,7 @@ allow that (the embedding size is fixed after training). Thus, there is no guara
 embeddings remain correct after addition, even if they are before addition."
 
 With positive branch lengths, every embedding of the `n` taxa whose distances are the square roots
-of the tree distances spans `n − 1` dimensions (Layer and Rhodes, Theorem 3.1 and the remark after
+of the tree distances spans `n − 1` dimensions (Layer and Rhodes, Theorem 2 and the remark after
 it).
 
 * `card_sub_one_le_of_sqrt_embedding_unrooted`, `card_sub_one_le_of_sqrt_embedding`

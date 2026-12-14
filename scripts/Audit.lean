@@ -205,14 +205,14 @@ namespace Audit
 general, in `Basic/`, and, in a conditional formalization, the propositions assumed as hypotheses.
 The traversal stops at them. -/
 meta def externalResults : List (String × Name) :=
-  [("Layer, Rhodes 2017, Lemma 2.2", ``External.LayerRhodes2017.lemma2_2),
-   ("Layer, Rhodes 2017, Lemma 2.2, last claim", ``External.LayerRhodes2017.lemma2_2_ne_zero),
-   ("Layer, Rhodes 2017, Theorem 2.3", ``External.LayerRhodes2017.theorem2_3),
+  [("Layer, Rhodes 2017, Lemma 1", ``External.LayerRhodes2017.lemma1),
+   ("Layer, Rhodes 2017, Lemma 1, last claim", ``External.LayerRhodes2017.lemma1_ne_zero),
+   ("Layer, Rhodes 2017, Theorem 1", ``External.LayerRhodes2017.theorem1),
    ("Layer, Rhodes 2017, end of Section 2", ``External.LayerRhodes2017.exists_configuration),
-   ("Layer, Rhodes 2017, Theorem 3.1", ``External.LayerRhodes2017.theorem3_1),
-   ("Layer, Rhodes 2017, Theorem 3.1, affine independence",
-     ``External.LayerRhodes2017.theorem3_1_affineIndependent),
-   ("Layer, Rhodes 2017, after Theorem 3.1", ``External.LayerRhodes2017.card_le_of_configuration),
+   ("Layer, Rhodes 2017, Theorem 2", ``External.LayerRhodes2017.theorem2),
+   ("Layer, Rhodes 2017, Theorem 2, affine independence",
+     ``External.LayerRhodes2017.theorem2_affineIndependent),
+   ("Layer, Rhodes 2017, after Theorem 2", ``External.LayerRhodes2017.card_le_of_configuration),
    ("Buneman 1974, four-point condition", ``External.Buneman1974.four_point),
    ("Buneman 1974, Theorem 2", ``External.Buneman1974.theorem2),
    ("Jukes, Cantor 1969, p. 100", ``External.JukesCantor1969.pathLength_eq_log),

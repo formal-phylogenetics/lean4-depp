@@ -12,8 +12,8 @@ Status of the formalization:
 - Every mathematical claim of the paper is stated and proved, except two cited results that are not
   formalized yet (Section 9): the convergence of the Jukes–Cantor distance (p. 19) and Theorem 2.2.1
   of Politis, Romano, Wolf (1999) (p. 22).
-- The results that the claims rest on are proved: Layer and Rhodes' embedding, Lemma 2.2, Theorems
-  2.2 and 3.1, by their arguments; Buneman's uniqueness, from the library `Phylogenetics`; the
+- The results that the claims rest on are proved: Layer and Rhodes' embedding, Lemma 1, Theorems
+  1 and 2, by their arguments; Buneman's uniqueness, from the library `Phylogenetics`; the
   central limit theorem, from Mathlib (Section 2).
 - Nothing is assumed. `lake build` succeeds; the only `sorry`s are in the Challenge, by design;
   there is no `axiom`. [`scripts/Audit.lean`](../../scripts/Audit.lean) checks that every declaration of the library depends
@@ -30,7 +30,7 @@ Status of the formalization:
 
 | Kind | Findings |
 | --- | --- |
-| Errors | E2: "matches a unique tree" holds for the unrooted tree, not for the rooted `T` of the paper. E7: the HGT sum is at least 17, but 17 is attained only by an unrooted tree with six taxa, not on the paper's trees (minimum 18). E8: the Discussion says Layer and Rhodes do not state that `n − 1` dimensions are necessary; their Theorem 3.1 does. |
+| Errors | E2: "matches a unique tree" holds for the unrooted tree, not for the rooted `T` of the paper. E7: the HGT sum is at least 17, but 17 is attained only by an unrooted tree with six taxa, not on the paper's trees (minimum 18). E8: the Discussion says Layer and Rhodes do not state that `n − 1` dimensions are necessary; their Theorem 2 does. |
 | Inconsistencies | E5: an LR embedding has a coordinate for each edge, not `n − 1`; inserting a leaf divides one coordinate and adds one. E6: `m` sites are said to be masked, while the theorem and the factor `√(m/n)` that motivate `m` make it the number of sites kept. |
 | Citations | E3: the result credited to de Vienne et al. (2012) is in their 2011 paper. |
 | Misprints | E1: the Jukes–Cantor distance is printed without its minus sign, with `h` the Hamming distance instead of the proportion of differing sites. E4: Eq. (1) weights the diagonal pairs by `1/0`. E9: minor slips. |
@@ -44,12 +44,12 @@ Status of the formalization:
 
 | Result | Where the paper uses it | Source | Theorem in `External/` | Argument |
 | --- | --- | --- | --- | --- |
-| The square root embedding, Definition 2.1 | p. 20, for the insertion of a leaf (beyond the statement: the construction) | Layer, Rhodes 2017 | [`External.LayerRhodes2017.sqrtEmbedding`](../../Depp/External/LayerRhodes2017/Embedding.lean#L55), `sqrtCoord` | the source's construction, for the taxa, with a taxon as base node |
-| Lemma 2.2 | through Theorem 2.3 | Layer, Rhodes 2017 | [`External.LayerRhodes2017.lemma2_2`](../../Depp/External/LayerRhodes2017/Embedding.lean#L68), `lemma2_2_ne_zero` | the source's |
-| Theorem 2.3, last claim | through the configuration | Layer, Rhodes 2017 | [`External.LayerRhodes2017.theorem2_3`](../../Depp/External/LayerRhodes2017/Embedding.lean#L149) | the source's (Lemma 2.2 and Pythagoras) |
-| Configuration in `ℝ^(n-1)` (end of Section 2) | p. 20, "there exists a collection of points … in the R^{n−1}" | de Vienne, Aguileta, Ollier 2011; Layer, Rhodes 2017 | [`External.LayerRhodes2017.exists_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L158) | Layer and Rhodes': the affine span of `n` points has dimension at most `n − 1` |
-| Theorem 3.1 | p. 20, "requires n−1 dimensions"; p. 31 | Layer, Rhodes 2017 | [`External.LayerRhodes2017.theorem3_1`](../../Depp/External/LayerRhodes2017/Embedding.lean#L231), `theorem3_1_affineIndependent` | the source's pendant-edge coordinates (Section 7) |
-| The remark after Theorem 3.1 | p. 20, p. 31 | Layer, Rhodes 2017 | [`External.LayerRhodes2017.card_le_of_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L243) | the source's: configurations with the same distances are affinely independent together |
+| The square root embedding, Definition 1 | p. 20, for the insertion of a leaf (beyond the statement: the construction) | Layer, Rhodes 2017 | [`External.LayerRhodes2017.sqrtEmbedding`](../../Depp/External/LayerRhodes2017/Embedding.lean#L56), `sqrtCoord` | the source's construction, for the taxa, with a taxon as base node |
+| Lemma 1 | through Theorem 1 | Layer, Rhodes 2017 | [`External.LayerRhodes2017.lemma1`](../../Depp/External/LayerRhodes2017/Embedding.lean#L69), `lemma1_ne_zero` | the source's |
+| Theorem 1, last claim | through the configuration | Layer, Rhodes 2017 | [`External.LayerRhodes2017.theorem1`](../../Depp/External/LayerRhodes2017/Embedding.lean#L150) | the source's (Lemma 1 and Pythagoras) |
+| Configuration in `ℝ^(n-1)` (end of Section 2) | p. 20, "there exists a collection of points … in the R^{n−1}" | de Vienne, Aguileta, Ollier 2011; Layer, Rhodes 2017 | [`External.LayerRhodes2017.exists_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L159) | Layer and Rhodes': the affine span of `n` points has dimension at most `n − 1` |
+| Theorem 2 | p. 20, "requires n−1 dimensions"; p. 31 | Layer, Rhodes 2017 | [`External.LayerRhodes2017.theorem2`](../../Depp/External/LayerRhodes2017/Embedding.lean#L232), `theorem2_affineIndependent` | the source's pendant-edge coordinates (Section 7) |
+| The remark after Theorem 2 | p. 20, p. 31 | Layer, Rhodes 2017 | [`External.LayerRhodes2017.card_le_of_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L244) | the source's: configurations with the same distances are affinely independent together |
 | Uniqueness of the tree of an additive matrix | p. 19 | Buneman 1974 | `External.Buneman1974.tree_unique` | the library's [`Phylogenetics.TreeMetric.eq_of_treeMetric_eq`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/3fcabfd7d191990dda268b0b3968d945b65eb59a/Phylogenetics/Tree/Metric.lean#L386) (Buneman 1971's argument by quartets) |
 | Assumption 2.2.1 for a sample mean, with `τ_n = √n` | p. 22 | Politis, Romano, Wolf 1999; the central limit theorem | [`External.PolitisRomanoWolf1999.assumption2_2_1_sampleMean`](../../Depp/External/PolitisRomanoWolf1999/Rate.lean#L42) | Mathlib's central limit theorem |
 
@@ -67,7 +67,7 @@ Status of the formalization:
 | Cited result | Where | Verdict |
 | --- | --- | --- |
 | de Vienne et al. (2012) | p. 20 | The reference is to the wrong paper (E3); the result itself is correct. |
-| Layer, Rhodes 2017 | p. 20 | Correct: their configuration lies in `ℝ^(n-1)`, and their Theorem 3.1 makes `n − 1` necessary. The description of their embedding is imprecise (E5). |
+| Layer, Rhodes 2017 | p. 20 | Correct: their configuration lies in `ℝ^(n-1)`, and their Theorem 2 makes `n − 1` necessary. The description of their embedding is imprecise (E5). |
 | Layer, Rhodes 2017 | p. 31 | Misdescribed (E8). |
 | Buneman 1974 | p. 19 | Correct for unrooted trees with positive edge lengths; not for the rooted tree of the paper (E2). The note itself could not be read: its content is not compared with this use. |
 | Jukes, Cantor 1969 | p. 19 | Misprinted (E1); the corrected statement is the standard consistency of the JC distance. Not formalized (Section 9). |
@@ -170,7 +170,7 @@ for ranking queries is unaffected.
 ### E8. "LR embedding … does not state that n−1 dimensions are necessary", p. 31
 
 "Note that LR embedding states that n−1 dimensions are sufficient, but it does not state that n−1
-dimensions are necessary." Layer and Rhodes' Theorem 3.1 states that the images of `n` taxa "span an
+dimensions are necessary." Layer and Rhodes' Theorem 2 states that the images of `n` taxa "span an
 affine space of dimension exactly n−1", after the sentence "the following theorem shows that
 embedded taxa always span spaces of the maximum dimension possible", and the remark after it that
 "any other point configuration of n points with the same pairwise distances can be obtained from it
@@ -255,7 +255,7 @@ results follow their sources, with one difference of form:
 
 | Result | The source's argument | The formalization's | Why |
 | --- | --- | --- | --- |
-| Layer, Rhodes 2017, Theorem 3.1 | Induction on the number of nodes: remove a leaf `w` of the subtree spanned by the nodes; the coordinate of its pendant edge is positive at `w` and `0` on the others, so `w` is off the affine span of the others | The same coordinates, for all the taxa at once: the vectors `Ψ(x) − Ψ(x₀)` each have a coordinate that is nonzero on that vector only, so they are linearly independent | A cited result may be proved by any sound argument; this one is Layer and Rhodes' idea without the induction, and is named in the docstring |
+| Layer, Rhodes 2017, Theorem 2 | Induction on the number of nodes: remove a leaf `w` of the subtree spanned by the nodes; the coordinate of its pendant edge is positive at `w` and `0` on the others, so `w` is off the affine span of the others | The same coordinates, for all the taxa at once: the vectors `Ψ(x) − Ψ(x₀)` each have a coordinate that is nonzero on that vector only, so they are linearly independent | A cited result may be proved by any sound argument; this one is Layer and Rhodes' idea without the induction, and is named in the docstring |
 
 ## 8. What each result depends on
 
@@ -268,11 +268,11 @@ Generated from [`scripts/Audit.lean`](../../scripts/Audit.lean). Every result us
 | Not every matrix is additive | [`Depp.exists_not_isAdditive`](../../Depp/Background.lean#L117) | – |
 | An additive matrix matches a unique tree | [`Depp.additive_unique`](../../Depp/Background.lean#L127) | `External.Buneman1974.tree_unique` |
 | The rooted tree is not unique | [`Depp.rooted_not_unique`](../../Depp/Background.lean#L153) | – |
-| The square root embedding | [`Depp.sqrt_embedding`](../../Depp/Embedding/Existence.lean#L62), [`Depp.sqrt_embedding_unrooted`](../../Depp/Embedding/Existence.lean#L54) | [`External.LayerRhodes2017.exists_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L158) |
-| An embedding of the sequences | [`Depp.exists_sequence_embedding_iff`](../../Depp/Embedding/Existence.lean#L73), [`Depp.distances_function_of_sequences_iff`](../../Depp/Embedding/Existence.lean#L100), [`Depp.exists_loss_eq_zero`](../../Depp/Embedding/Existence.lean#L153) | [`External.LayerRhodes2017.exists_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L158) |
+| The square root embedding | [`Depp.sqrt_embedding`](../../Depp/Embedding/Existence.lean#L62), [`Depp.sqrt_embedding_unrooted`](../../Depp/Embedding/Existence.lean#L54) | [`External.LayerRhodes2017.exists_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L159) |
+| An embedding of the sequences | [`Depp.exists_sequence_embedding_iff`](../../Depp/Embedding/Existence.lean#L73), [`Depp.distances_function_of_sequences_iff`](../../Depp/Embedding/Existence.lean#L100), [`Depp.exists_loss_eq_zero`](../../Depp/Embedding/Existence.lean#L153) | [`External.LayerRhodes2017.exists_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L159) |
 | The estimated distance | [`Depp.estimated_distance`](../../Depp/Embedding/Existence.lean#L175) | – |
-| `n − 1` dimensions are needed | [`Depp.card_sub_one_le_of_sqrt_embedding`](../../Depp/Embedding/Dimension.lean#L50), [`Depp.card_sub_one_le_of_sqrt_embedding_unrooted`](../../Depp/Embedding/Dimension.lean#L41) | [`External.LayerRhodes2017.card_le_of_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L243) |
-| `n − 1` dimensions are needed and enough; after insertion; the loss | [`Depp.exists_sqrt_embedding_iff`](../../Depp/Embedding/Dimension.lean#L61), [`Depp.not_sqrt_embedding_after_insertion`](../../Depp/Embedding/Dimension.lean#L73), [`Depp.exists_loss_eq_zero_iff`](../../Depp/Embedding/Dimension.lean#L92) | [`External.LayerRhodes2017.exists_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L158), [`External.LayerRhodes2017.card_le_of_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L243) |
+| `n − 1` dimensions are needed | [`Depp.card_sub_one_le_of_sqrt_embedding`](../../Depp/Embedding/Dimension.lean#L50), [`Depp.card_sub_one_le_of_sqrt_embedding_unrooted`](../../Depp/Embedding/Dimension.lean#L41) | [`External.LayerRhodes2017.card_le_of_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L244) |
+| `n − 1` dimensions are needed and enough; after insertion; the loss | [`Depp.exists_sqrt_embedding_iff`](../../Depp/Embedding/Dimension.lean#L61), [`Depp.not_sqrt_embedding_after_insertion`](../../Depp/Embedding/Dimension.lean#L73), [`Depp.exists_loss_eq_zero_iff`](../../Depp/Embedding/Dimension.lean#L92) | [`External.LayerRhodes2017.exists_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L159), [`External.LayerRhodes2017.card_le_of_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L244) |
 | Inserting a leaf in an LR embedding | [`Depp.lr_insertion`](../../Depp/Embedding/Insertion.lean#L601) | – (uses the definitions `sqrtEmbedding`, `sqrtCoord`) |
 | The default size | [`Depp.defaultEmbeddingSize_spec`](../../Depp/Embedding/Size.lean#L33), [`Depp.defaultEmbeddingSize_eq`](../../Depp/Embedding/Size.lean#L57), [`Depp.defaultEmbeddingSize_eq_128_iff`](../../Depp/Embedding/Size.lean#L65), [`Depp.defaultEmbeddingSize_eq_512_iff`](../../Depp/Embedding/Size.lean#L85), [`Depp.defaultEmbeddingSize_10575`](../../Depp/Embedding/Size.lean#L110), `Depp.embedding_gap` | – |
 | The subsample size and its correction | [`Depp.subsampleSize_tendsto_atTop`](../../Depp/Uncertainty.lean#L46), [`Depp.subsampleSize_div_tendsto_zero`](../../Depp/Uncertainty.lean#L67), [`Depp.subsampleCorrection_eq`](../../Depp/Uncertainty.lean#L84), [`Depp.variance_subsample_correction`](../../Depp/Uncertainty.lean#L108) | – |
@@ -280,7 +280,7 @@ Generated from [`scripts/Audit.lean`](../../scripts/Audit.lean). Every result us
 | The HGT sum | [`Depp.hgt_sum_ge_seventeen`](../../Depp/Evaluation/HGT.lean#L91), [`Depp.hgt_sum_ge_seventeen_unrooted`](../../Depp/Evaluation/HGT.lean#L98), [`Depp.hgt_sum_eq_seventeen`](../../Depp/Evaluation/HGT.lean#L106), [`Depp.hgt_sum_ge_eighteen`](../../Depp/Evaluation/HGT.lean#L117), [`Depp.hgt_sum_ge_eighteen_unrooted`](../../Depp/Evaluation/HGT.lean#L124), [`Depp.hgt_sum_eq_eighteen`](../../Depp/Evaluation/HGT.lean#L148), [`Depp.hgt_sum_eq_eighteen_unrooted`](../../Depp/Evaluation/HGT.lean#L157), [`Depp.hgtLevel_nonneg`](../../Depp/Evaluation/HGT.lean#L172), [`Depp.one_fifth_le_hgtLevel`](../../Depp/Evaluation/HGT.lean#L181) | – |
 | MAG coverage | [`Depp.magCoverage_mem_Icc`](../../Depp/Evaluation/Coverage.lean#L29) | – |
 | 19,900 pairs | [`Depp.pairs_200`](../../Depp/Discussion.lean#L28) | – |
-| `n − 1` dimensions are necessary (Discussion) | [`Depp.lr_necessity`](../../Depp/Discussion.lean#L34) | [`External.LayerRhodes2017.card_le_of_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L243) |
+| `n − 1` dimensions are necessary (Discussion) | [`Depp.lr_necessity`](../../Depp/Discussion.lean#L34) | [`External.LayerRhodes2017.card_le_of_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L244) |
 
 The route check ([`scripts/route_check.py`](../../scripts/route_check.py)) compares the results that each formal proof uses with
 those the paper's claim rests on; it passes, with one difference recorded in
@@ -322,7 +322,7 @@ root embedding; the papers of this hub's catalog).
   motion on the tree, and used the configuration for principal coordinates analysis; their 2012
   paper (Mol. Biol. Evol.), which DEPP cites, applies it to detect outlier genes and species.
 - Layer and Rhodes (J. Math. Biol. 74, 2017) gave the direct construction formalized here, proved
-  that `n` taxa span exactly `n − 1` dimensions (Theorem 3.1), and related the configuration to the
+  that `n` taxa span exactly `n − 1` dimensions (Theorem 2), and related the configuration to the
   splits of the tree and to NJ and BIONJ. They note that the existence of the configuration also
   follows from general theorems of distance geometry.
 - Buneman (1971, 1974) proved that a tree metric determines its unrooted tree and characterized tree
@@ -381,7 +381,7 @@ The library `Phylogenetics` formalizes Buneman's theorems, which this formalizat
   positive semidefinite matrices of rank one. A square root of `G` gives the configuration in one
   step. This is the covariance argument of de Vienne et al., with the base taxon as root. Checked
   only on paper.
-- **Theorem 3.1 of Layer and Rhodes**, without induction (Section 7). Checked in Lean.
+- **Theorem 2 of Layer and Rhodes**, without induction (Section 7). Checked in Lean.
 
 ### The formalization
 

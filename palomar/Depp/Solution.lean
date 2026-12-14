@@ -40,7 +40,7 @@ theorem exists_sequence_embedding_iff {X : Type*} [Fintype X] [DecidableEq X] {�
       ∀ i j, s i = s j → rootedMetric H ℓ i j = 0 :=
   Depp.exists_sequence_embedding_iff hH hℓ s
 
-/-- **The embedding needs `n − 1` dimensions** (DEPP p. 20; Layer, Rhodes 2017, Theorem 3.1). -/
+/-- **The embedding needs `n − 1` dimensions** (DEPP p. 20; Layer, Rhodes 2017, Theorem 2). -/
 theorem card_sub_one_le_of_sqrt_embedding {X : Type*} [Fintype X] [DecidableEq X]
     {H : Finset (Finset X)} {ℓ : Finset X → ℝ} (hH : IsHierarchy H)
     (hℓ : ∀ C ∈ H, C ≠ univ → 0 < ℓ C) {k : ℕ} (φ : X → EuclideanSpace ℝ (Fin k))

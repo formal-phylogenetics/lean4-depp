@@ -10,7 +10,7 @@ public import Depp.Embedding.Dimension
   observed pairwise distances for training".
 * `lr_necessity` (`disc:lr-necessity`, p. 31): "Note that LR embedding states that n−1 dimensions
   are sufficient, but it does not state that n−1 dimensions are necessary." Layer and Rhodes'
-  Theorem 3.1 states that the images of the taxa span an affine space of dimension exactly `n − 1`,
+  Theorem 2 states that the images of the taxa span an affine space of dimension exactly `n − 1`,
   and the remark after it that any configuration with the same distances is congruent to theirs;
   so `n − 1` dimensions are necessary, for any tree with positive branch lengths. This is the
   statement below, proved from them (`card_sub_one_le_of_sqrt_embedding`).

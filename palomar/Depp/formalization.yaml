@@ -50,7 +50,7 @@ sources:
     type: "article"
     location: "J. Math. Biol. 74 (2017) 99-111, https://doi.org/10.1007/s00285-016-1018-0"
     relationship: "background"
-    note: "Their square root embedding (Definition 2.1), Lemma 2.2, Theorem 2.3, the configuration in R^(n-1) and Theorem 3.1 with the remark after it, for the taxa of a tree. Stated and proved in Depp/External/LayerRhodes2017 by their arguments; Theorem 3.1 uses their pendant-edge coordinates for all taxa at once instead of their induction."
+    note: "Their square root embedding (Definition 1), Lemma 1, Theorem 1, the configuration in R^(n-1) and Theorem 2 with the remark after it, for the taxa of a tree. Stated and proved in Depp/External/LayerRhodes2017 by their arguments; Theorem 2 uses their pendant-edge coordinates for all taxa at once instead of their induction."
   - title: "Euclidean nature of phylogenetic distance matrices"
     authors:
       - "Damien M. de Vienne"
@@ -123,7 +123,7 @@ fidelity:
     Layer-Rhodes embedding is formalized for their embedding, with one coordinate per edge (E5); the
     central limit theorem is formalized for means of independent, identically distributed variables
     with finite variance. Proofs: the paper gives none; the proofs of the cited results follow their
-    sources, with Theorem 3.1 of Layer and Rhodes proved without their induction (Section 7).
+    sources, with Theorem 2 of Layer and Rhodes proved without their induction (Section 7).
 
 review:
   status: "agent-reviewed"

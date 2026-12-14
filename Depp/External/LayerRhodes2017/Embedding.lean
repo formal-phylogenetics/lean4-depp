@@ -8,28 +8,29 @@ public import Depp.Basic.Analysis.InnerProductSpace.Configuration
 # Layer and Rhodes (2017): the square root embedding of a metric tree
 
 M. Layer, J. A. Rhodes, *Phylogenetic trees and Euclidean embeddings*, J. Math. Biol. 74 (2017)
-99–111 (arXiv:1605.01039). Labels are those of the arXiv TeX source, prefixed `lr:`.
+99–111 (arXiv:1605.01039). Results are numbered as in the published version. Labels are those of the
+paper's routes in lean4-layer2017, prefixed `layer2017:`.
 
 Layer and Rhodes embed the nodes of a metric tree in `ℝ^E`, one coordinate for each edge `e`: with a
 base node `v`, the `e`-coordinate of the image of a node `u` is `√w(e)` when `e` lies on the path
-from `v` to `u`, and `0` otherwise (their Definition 2.1). DEPP uses the embedding of the taxa (the
+from `v` to `u`, and `0` otherwise (their Definition 1). DEPP uses the embedding of the taxa (the
 leaves). Here a tree is given, as in `Phylogenetics`, by the sides of its splits (`T`, with edge
 weights `w` that agree on the two sides of a split); the base node is a taxon `r`, and the edge of
 the split `A | Aᶜ` is named by its side `A` away from `r`. That edge lies on the path from `r` to
 `x` exactly when `x ∈ A`.
 
-* `sqrtEmbedding T w r`: the square root embedding `Ψ_r` of the taxa (Definition 2.1).
-* `lemma2_2`, `lemma2_2_ne_zero` (`lr:lem:posneglemma`): the coordinates of `Ψ(x) - Ψ(y)`.
-* `theorem2_3` (`lr:thm:subpath`, its last claim): `‖Ψ(x) - Ψ(y)‖ = √d(x, y)`.
-* `exists_configuration` (`lr:sec2:config`, the end of Section 2): there is a configuration of the
-  taxa in `ℝ^(n-1)` with distances `√d(x, y)`.
-* `theorem3_1` (`lr:thm:dimcor`): with positive edge lengths, the images of any `m` taxa span an
-  affine space of dimension exactly `m - 1`.
-* `card_le_of_configuration` (`lr:sec3:congruent`, the remark after Theorem 3.1): any configuration
-  of the taxa in `ℝ^k` with these distances has `n ≤ k + 1`.
+* `sqrtEmbedding T w r`: the square root embedding `Ψ_r` of the taxa (Definition 1).
+* `lemma1`, `lemma1_ne_zero` (`layer2017:lem:posneglemma`): the coordinates of `Ψ(x) - Ψ(y)`.
+* `theorem1` (`layer2017:thm:subpath`, its last claim): `‖Ψ(x) - Ψ(y)‖ = √d(x, y)`.
+* `exists_configuration` (`layer2017:sec2:config`, the end of Section 2): there is a configuration
+  of the taxa in `ℝ^(n-1)` with distances `√d(x, y)`.
+* `theorem2` (`layer2017:thm:dimcor`): with positive edge lengths, the images of any `m` taxa span
+  an affine space of dimension exactly `m - 1`.
+* `card_le_of_configuration` (`layer2017:sec3:congruent`, the remark after Theorem 2): any
+  configuration of the taxa in `ℝ^k` with these distances has `n ≤ k + 1`.
 
-Layer and Rhodes state Lemma 2.2, Theorem 2.3 and Theorem 3.1 for all the nodes of the tree,
-internal ones included; DEPP uses them for its taxa, which is what is formalized.
+Layer and Rhodes state Lemma 1, Theorem 1 and Theorem 2 for all the nodes of the tree, internal ones
+included; DEPP uses them for its taxa, which is what is formalized.
 -/
 
 @[expose] public noncomputable section
@@ -50,7 +51,7 @@ otherwise, including when `A` names no edge. -/
 def sqrtCoord (T : Finset (Finset X)) (w : Finset X → ℝ) (r x : X) (A : Finset X) : ℝ :=
   if A ∈ T ∧ r ∉ A ∧ x ∈ A then √(w A) else 0
 
-/-- **Definition 2.1** (Layer, Rhodes 2017): the square root embedding `Ψ_r` of the taxa of the tree
+/-- **Definition 1** (Layer, Rhodes 2017): the square root embedding `Ψ_r` of the taxa of the tree
 `T` with edge weights `w`, with base taxon `r`, in `ℝ^E`, one coordinate for each edge. -/
 def sqrtEmbedding (T : Finset (Finset X)) (w : Finset X → ℝ) (r x : X) :
     EuclideanSpace ℝ (Edge T r) :=
@@ -62,10 +63,10 @@ theorem sqrtEmbedding_apply (T : Finset (Finset X)) (w : Finset X → ℝ) (r x 
   simp [sqrtEmbedding, sqrtCoord, e.2.1, e.2.2]
 
 omit [Fintype X] in
-/-- **Lemma 2.2** (`lr:lem:posneglemma`), for taxa: the `e`-coordinate of `Ψ(x) - Ψ(y)` is
+/-- **Lemma 1** (`layer2017:lem:posneglemma`), for taxa: the `e`-coordinate of `Ψ(x) - Ψ(y)` is
 `√w(e)` when `e` is on the path from the base to `x` and not to `y`, `-√w(e)` in the opposite case,
 and `0` otherwise. -/
-theorem lemma2_2 (T : Finset (Finset X)) (w : Finset X → ℝ) (r x y : X) (e : Edge T r) :
+theorem lemma1 (T : Finset (Finset X)) (w : Finset X → ℝ) (r x y : X) (e : Edge T r) :
     (sqrtEmbedding T w r x - sqrtEmbedding T w r y) e =
       (if x ∈ e.1 ∧ y ∉ e.1 then √(w e.1) else 0) -
         (if y ∈ e.1 ∧ x ∉ e.1 then √(w e.1) else 0) := by
@@ -73,14 +74,14 @@ theorem lemma2_2 (T : Finset (Finset X)) (w : Finset X → ℝ) (r x y : X) (e :
   by_cases hx : x ∈ e.1 <;> by_cases hy : y ∈ e.1 <;> simp [hx, hy]
 
 omit [Fintype X] in
-/-- **Lemma 2.2** (`lr:lem:posneglemma`), its last claim, for taxa: with a positive length, the
+/-- **Lemma 1** (`layer2017:lem:posneglemma`), its last claim, for taxa: with a positive length, the
 `e`-coordinate of `Ψ(x) - Ψ(y)` is nonzero exactly when `e` lies on the path between `x` and
 `y`. -/
-theorem lemma2_2_ne_zero (T : Finset (Finset X)) (w : Finset X → ℝ) (r x y : X) (e : Edge T r)
+theorem lemma1_ne_zero (T : Finset (Finset X)) (w : Finset X → ℝ) (r x y : X) (e : Edge T r)
     (he : 0 < w e.1) :
     (sqrtEmbedding T w r x - sqrtEmbedding T w r y) e ≠ 0 ↔
       (x ∈ e.1 ∧ y ∉ e.1) ∨ (y ∈ e.1 ∧ x ∉ e.1) := by
-  rw [lemma2_2]
+  rw [lemma1]
   have hs : 0 < √(w e.1) := Real.sqrt_pos.2 he
   by_cases hx : x ∈ e.1 <;> by_cases hy : y ∈ e.1 <;> simp [hx, hy, hs.ne']
 
@@ -110,11 +111,11 @@ theorem dist_sq_sqrtEmbedding {T : Finset (Finset X)} {w : Finset X → ℝ} (hT
     (hw : ∀ A ∈ T, 0 ≤ w A ∧ w Aᶜ = w A) (r x y : X) :
     dist (sqrtEmbedding T w r x) (sqrtEmbedding T w r y) ^ 2 = treeMetric T w x y := by
   rw [EuclideanSpace.dist_sq_eq]
-  -- by Lemma 2.2, the coordinates of `Ψ(x) - Ψ(y)` are `±√w(e)` on the path and `0` elsewhere
+  -- by Lemma 1, the coordinates of `Ψ(x) - Ψ(y)` are `±√w(e)` on the path and `0` elsewhere
   have h1 : ∀ e : Edge T r, dist (sqrtEmbedding T w r x e) (sqrtEmbedding T w r y e) ^ 2 =
       if (x ∈ e.1 ∧ y ∉ e.1) ∨ (y ∈ e.1 ∧ x ∉ e.1) then w e.1 else 0 := by
     intro e
-    rw [Real.dist_eq, sq_abs, ← PiLp.sub_apply, lemma2_2]
+    rw [Real.dist_eq, sq_abs, ← PiLp.sub_apply, lemma1]
     have hw0 := (hw e.1 e.2.1).1
     by_cases hx : x ∈ e.1 <;> by_cases hy : y ∈ e.1 <;> simp [hx, hy, Real.sq_sqrt hw0]
   simp_rw [h1]
@@ -144,14 +145,14 @@ theorem dist_sq_sqrtEmbedding {T : Finset (Finset X)} {w : Finset X → ℝ} (hT
   simp only [mem_filter, mem_compl, not_not]
   tauto
 
-/-- **Theorem 2.3** (`lr:thm:subpath`), its last claim, for taxa: the distance between the images
+/-- **Theorem 1** (`layer2017:thm:subpath`), its last claim, for taxa: the distance between the images
 of two taxa is the square root of their distance in the tree. -/
-theorem theorem2_3 {T : Finset (Finset X)} {w : Finset X → ℝ} (hT : ∀ A ∈ T, Aᶜ ∈ T)
+theorem theorem1 {T : Finset (Finset X)} {w : Finset X → ℝ} (hT : ∀ A ∈ T, Aᶜ ∈ T)
     (hw : ∀ A ∈ T, 0 ≤ w A ∧ w Aᶜ = w A) (r x y : X) :
     dist (sqrtEmbedding T w r x) (sqrtEmbedding T w r y) = √(treeMetric T w x y) := by
   rw [← dist_sq_sqrtEmbedding hT hw r x y, Real.sqrt_sq dist_nonneg]
 
-/-- **The configuration in `ℝ^(n-1)`** (`lr:sec2:config`, the end of Section 2 of Layer and
+/-- **The configuration in `ℝ^(n-1)`** (`layer2017:sec2:config`, the end of Section 2 of Layer and
 Rhodes): the affine span of the images of the `n` taxa has dimension at most `n - 1`, so there is a
 configuration of the taxa in `ℝ^(n-1)` whose distances are the square roots of the tree distances.
 This is the configuration of de Vienne, Aguileta, Ollier (2011). -/
@@ -164,7 +165,7 @@ theorem exists_configuration {T : Finset (Finset X)} {w : Finset X → ℝ} (hT 
   | inr h =>
     obtain ⟨r⟩ := h
     obtain ⟨φ, hφ⟩ := exists_euclideanSpace_fin_dist_eq (sqrtEmbedding T w r)
-    exact ⟨φ, fun x y => by rw [hφ, theorem2_3 hT hw]⟩
+    exact ⟨φ, fun x y => by rw [hφ, theorem1 hT hw]⟩
 
 /-- A family of vectors of `ℝ^κ` in which each vector has a coordinate that is nonzero on it and
 zero on the others is linearly independent. -/
@@ -180,14 +181,14 @@ theorem linearIndependent_of_private_coord {ι κ : Type*} [Fintype ι] [Fintype
   simp only [hv i, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte] at h
   exact (mul_eq_zero.1 h).resolve_right (hc i)
 
-/-- **Theorem 3.1** (`lr:thm:dimcor`), for taxa, as affine independence: with positive edge
+/-- **Theorem 2** (`layer2017:thm:dimcor`), for taxa, as affine independence: with positive edge
 lengths, the images of the taxa are affinely independent.
 
 The argument is Layer and Rhodes': the coordinate of the pendant edge of a taxon `x` is nonzero at
 `x` and constant on the other taxa, so `Ψ(x)` is not in the affine span of their images. Layer and
 Rhodes remove the taxa one at a time, by induction; the same coordinates are used here for all the
 taxa at once, in the vectors `Ψ(x) - Ψ(x₀)` from a fixed taxon `x₀`. -/
-theorem theorem3_1_affineIndependent {T : Finset (Finset X)} {w : Finset X → ℝ}
+theorem theorem2_affineIndependent {T : Finset (Finset X)} {w : Finset X → ℝ}
     (hT : IsUnrootedTree T) (hw : ∀ A ∈ T, 0 < w A) (r : X) :
     AffineIndependent ℝ (sqrtEmbedding T w r) := by
   cases subsingleton_or_nontrivial X with
@@ -226,17 +227,17 @@ theorem theorem3_1_affineIndependent {T : Finset (Finset X)} {w : Finset X → �
         · have hji : (j : X) ≠ i := fun h => hj (Subtype.ext h)
           simp [hji, Ne.symm hi, hj]
 
-/-- **Theorem 3.1** (`lr:thm:dimcor`), for taxa: with positive edge lengths, the images of any `m`
+/-- **Theorem 2** (`layer2017:thm:dimcor`), for taxa: with positive edge lengths, the images of any `m`
 taxa span an affine space of dimension exactly `m - 1`. -/
-theorem theorem3_1 {T : Finset (Finset X)} {w : Finset X → ℝ} (hT : IsUnrootedTree T)
+theorem theorem2 {T : Finset (Finset X)} {w : Finset X → ℝ} (hT : IsUnrootedTree T)
     (hw : ∀ A ∈ T, 0 < w A) (r : X) (L : Finset X) (hL : L.Nonempty) :
     finrank ℝ (vectorSpan ℝ (Set.range fun x : L => sqrtEmbedding T w r x)) = L.card - 1 := by
-  have hai := (theorem3_1_affineIndependent hT hw r).comp_embedding
+  have hai := (theorem2_affineIndependent hT hw r).comp_embedding
     (Function.Embedding.subtype (· ∈ L))
   have := hL.card_pos
   exact hai.finrank_vectorSpan (by simp; omega)
 
-/-- **The configuration is essentially unique** (`lr:sec3:congruent`, the remark after Theorem 3.1
+/-- **The configuration is essentially unique** (`layer2017:sec3:congruent`, the remark after Theorem 2
 of Layer and Rhodes): any configuration of the taxa with these distances is the image of theirs by
 an isometry, so it spans an affine space of dimension `n - 1` too. Hence a configuration in `ℝ^k`
 needs `n ≤ k + 1`. -/
@@ -248,9 +249,9 @@ theorem card_le_of_configuration {T : Finset (Finset X)} {w : Finset X → ℝ}
   | inl _ => simp
   | inr h =>
     obtain ⟨r⟩ := h
-    have hai := (theorem3_1_affineIndependent hT (fun A hA => (hw A hA).1) r).of_forall_dist_eq
+    have hai := (theorem2_affineIndependent hT (fun A hA => (hw A hA).1) r).of_forall_dist_eq
       (q := φ) fun x y => by
-        rw [hφ, theorem2_3 (fun A hA => hT.compl_mem hA)
+        rw [hφ, theorem1 (fun A hA => hT.compl_mem hA)
           (fun A hA => ⟨(hw A hA).1.le, (hw A hA).2⟩)]
     calc Fintype.card X ≤ finrank ℝ (vectorSpan ℝ (Set.range φ)) + 1 := hai.card_le_finrank_succ
       _ ≤ finrank ℝ (EuclideanSpace ℝ (Fin k)) + 1 := by

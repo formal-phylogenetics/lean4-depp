@@ -59,7 +59,7 @@ The report, [`docs/Depp/REPORT.md`](docs/Depp/REPORT.md), lists every claim and 
 | --- | --- |
 | E2 | The paper's tree is rooted, but a distance matrix determines only the unrooted tree: two different rooted trees on three taxa have the same distances. |
 | E7 | The HGT sum is at least 17, but 17 is attained only by an unrooted tree with six taxa, a caterpillar rather than the "balanced" tree; on the paper's rooted trees the minimum is 18, so the HGT level is at least 1/5 and never 0. |
-| E8 | The Discussion says that Layer and Rhodes do not state that `n − 1` dimensions are necessary; their Theorem 3.1 states it. |
+| E8 | The Discussion says that Layer and Rhodes do not state that `n − 1` dimensions are necessary; their Theorem 2 states it. |
 | E6 | The text masks `m` sites, while the theorem and the factor `√(m/n)` that motivate `m` make it the number of sites kept. |
 | E3 | The result credited to de Vienne et al. (2012) is in their 2011 paper. |
 | E1 | The Jukes–Cantor distance is printed without its minus sign. |
