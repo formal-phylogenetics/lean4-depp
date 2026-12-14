@@ -12,9 +12,10 @@ How this formalization was made, from the run log and the session transcripts.
 - Procedure: the [formalize-math-paper](https://github.com/vltanh/formalize-math-paper) skill,
   version 4.8.1, with the conventions of the collection rooted at
   [lean4-phylogenetics](https://github.com/formal-phylogenetics/lean4-phylogenetics).
-- Review: no person has reviewed the proofs. An independent agent (`claude-opus-5-5`) checked the
+- Review: no person has reviewed the proofs. Independent agents (`claude-opus-5-5`) checked the
   statements and the Challenge against the paper and Layer and Rhodes' source before the proofs
-  were finished; another checked the report against the paper and the literature.
+  were finished, the report against the paper and the literature, and, in the second round, the
+  statements of Politis and Romano's theorem against their paper.
 
 ## First formalization (2026-12-13)
 
@@ -44,3 +45,44 @@ Figures, from 2026-12-13 19:31 PST (UTC−8) to the commit that completes [`REPO
 The figures are those of the session transcript (`session_stats.py` of the skill). They leave out
 the time of the builds of the dependencies made by other repositories, whose compiled files were
 reused.
+
+## Second round (2026-12-13, from 20:45 PST)
+
+At 20:45 the maintainer answered the decisions that the first round left open: build the
+Jukes–Cantor model in this repository, and formalize Theorem 2.2.1 of Politis, Romano and Wolf. The
+maintainer also supplied Buneman's note of 1974. The independent check of the report, launched in
+the first round, asked for corrections, and Layer and Rhodes (2017) became a paper of the catalogs
+of its own, formalized in lean4-layer2017.
+
+How it was made:
+
+- The main session read Buneman's note and restated what it proves ([`Depp/External/Buneman1974/`](../../Depp/External/Buneman1974)),
+  and built the Jukes–Cantor model on a rooted tree and the consistency of its distance
+  ([`Depp/External/JukesCantor1969/`](../../Depp/External/JukesCantor1969), [`Depp.jc_consistency`](../../Depp/Background.lean#L189)).
+- A sub-agent (`claude-opus-5-5`) formalized Theorem 2.1 of Politis and Romano (1994): Hoeffding's
+  inequality for U-statistics, inequality (2.4), parts (i), (ii) and (iv), the counterexample to
+  part (iii), and DEPP's subsampling claim. A sub-agent that it launched (`claude-opus-5-5`) checked
+  its statements against a scan of the paper before the proofs. A sub-agent (`claude-haiku-5-5`)
+  had looked for the theorem's statement on the web.
+- A sub-agent (`claude-opus-5-5`) renamed Layer and Rhodes' results to their published numbering
+  and to the labels of lean4-layer2017, and brought the README, the report, these credits and the
+  Palomar metadata up to date, with the corrections of the independent check of the report.
+- Over the same period, the main session and other sub-agents (`claude-opus-5-5`) formalized Layer
+  and Rhodes (2017) in its own repository, lean4-layer2017.
+
+Figures, from 2026-12-13 20:45 PST (UTC−8), the maintainer's answer, to the commit that completes
+[`REPORT.md`](REPORT.md), at 22:44:
+
+- elapsed time: 2.0 hours;
+- the sub-agents of this repository's work: 4, at most 2 running at once, 1.5 hours of working time
+  in all, 333 tool calls; tokens: 0.58 M output, 1.48 M input, 105 M cache reads; model calls:
+  `claude-opus-5-5` 317, `claude-haiku-5-5` 4;
+- the main session: 298 tool calls; tokens: 0.58 M output, 0.94 M input, 146 M cache reads; model
+  calls: `claude-opus-5-5` 285.
+
+The main session worked on this repository and on lean4-layer2017 in turns over the same period,
+and its figures cannot be separated between the two: they cover both. The sub-agents of
+lean4-layer2017 (5 of them, 1.5 hours of working time, 316 tool calls), and the end of the first
+round's checks of the report and of the follow-up papers (0.3 hours), are left out of the sub-agent
+figures. The figures are those of the session transcript, taken with `session_stats.py` of the skill
+and its functions for each group of sub-agents.

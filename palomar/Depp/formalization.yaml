@@ -126,14 +126,14 @@ automation:
     - method: "agent"
       models: ["claude-opus-5-5", "claude-haiku-5-5"]
       framework: "Claude Code 2.1.346 (VS Code extension, Claude Agent SDK)"
-      tool_setup: "The formalize-math-paper skill, version 4.8.1 (https://github.com/vltanh/formalize-math-paper), with the conventions of the collection of lean4-phylogenetics; a main agent (claude-opus-5-5) that wrote the statements and the proofs and compiled against a local Lean toolchain (Lean and Mathlib v4.37.0-rc1), and 5 sub-agents (at most 3 at once): two (claude-opus-5-5) that checked the statements and the report against the paper, and three that read web pages (claude-haiku-5-5)."
+      tool_setup: "The formalize-math-paper skill, version 4.8.1 (https://github.com/vltanh/formalize-math-paper), with the conventions of the collection of lean4-phylogenetics, in one session. First round: a main agent (claude-opus-5-5) that wrote the statements and the proofs and compiled against a local Lean toolchain (Lean and Mathlib v4.37.0-rc1), and 5 sub-agents (at most 3 at once): two (claude-opus-5-5) that checked the statements and the report against the paper, and three that read web pages (claude-haiku-5-5). Second round: the main agent built the Jukes-Cantor model; sub-agents (claude-opus-5-5) formalized Politis and Romano's Theorem 2.1, checked its statements, and updated the documents; one (claude-haiku-5-5) read web pages."
       cost:
-        wall_time: "1.1 hours elapsed (2026-12-13 19:31 to 20:36 UTC-8) to the first version of the report; 0.3 hours of sub-agent working time; tokens: 0.5 M output, 1.2 M input, 99 M cache reads"
+        wall_time: "First round: 1.1 hours elapsed (2026-12-13 19:31 to 20:36 UTC-8) to the first version of the report, 0.3 hours of sub-agent working time, tokens 0.5 M output, 1.2 M input, 99 M cache reads. Second round: 2.0 hours elapsed (20:45 to 22:44 UTC-8), 1.5 hours of working time of this repository's sub-agents, tokens 1.2 M output, 2.4 M input, 251 M cache reads; the main session's share also covers the formalization of Layer and Rhodes (2017) in lean4-layer2017, made in turns in the same period."
         spend_usd: "not tracked"
         hardware: "local machine for Lean; models via API"
-      prompting_notes: "One prompt invoking the skill to formalize DEPP."
+      prompting_notes: "One prompt invoking the skill to formalize DEPP; then the maintainer's answers on where to build the Jukes-Cantor model and whether to formalize the subsampling theorem."
   spend_usd: "not tracked"
-  notes: "The formalization, the audit of the paper and the packaging were made by AI agents following the formalize-math-paper skill, under the direction of The-Anh Vu-Le. An agent other than the writer reviewed the statements against the paper before the proofs were finished, and another checked the report. Details: docs/Depp/CREDITS.md."
+  notes: "The formalization, the audit of the paper and the packaging were made by AI agents following the formalize-math-paper skill, under the direction of The-Anh Vu-Le. Agents other than the writers reviewed the statements against the paper before the proofs were finished, the report, and the statements of the subsampling theorem. Details: docs/Depp/CREDITS.md."
 
 fidelity:
   divergences: >-
