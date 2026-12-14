@@ -11,9 +11,10 @@
 # theorem. `eval:hgt-18` and `bg:rooted-not-unique` are findings of the formalization, not claims of
 # the paper.
 intro:three-quartets	claim	0
-bn:unique	claim	0
+bn:four-point	claim	0
+bn:thm2	theorem	0
 bg:not-all-additive	claim	0
-bg:additive-unique	claim	1	bn:unique
+bg:additive-unique	claim	0
 bg:rooted-not-unique	finding	0
 bg:jc-consistency	claim	0
 lr:lem:posneglemma	lemma	1

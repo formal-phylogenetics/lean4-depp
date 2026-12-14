@@ -13,7 +13,7 @@ mean of independent, identically distributed observations with a finite variance
 ## How the paper uses it
 
 DEPP, p. 22: Theorem 2.2.1 of the book, under Assumption 2.2.1, motivates the correction `√(m/n)`
-of its subsampling; "by central limit theorem, for any estimator that can be described as the sum
+of its subsampling; "by central theorem limit [sic], for any estimator that can be described as the sum
 of independent random variables, `τ_n = √n` is the correct choice" ([`Depp.clt_rate`](../../Uncertainty.lean#L123)). Theorem 2.2.1
 itself is not formalized.
 

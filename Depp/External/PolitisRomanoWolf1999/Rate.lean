@@ -9,7 +9,7 @@ D. N. Politis, J. P. Romano, M. Wolf, *Subsampling*, Springer (1999), Section 2.
 
 Their Assumption 2.2.1 asks that `τ_n (θ̂_n − θ)` converge weakly to some distribution, for an
 estimator `θ̂_n` computed from `n` observations and a normalizing sequence `τ_n`. DEPP (p. 22)
-takes `τ_n = √n`, "by central limit theorem, for any estimator that can be described as the sum of
+takes `τ_n = √n`, "by central theorem limit [sic], for any estimator that can be described as the sum of
 independent random variables". For the mean of independent, identically distributed variables with
 a finite variance, this is the central limit theorem of Mathlib.
 

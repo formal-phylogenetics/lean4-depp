@@ -19,7 +19,7 @@ import all Depp.Embedding.Size
 import all Depp.Evaluation.Coverage
 import all Depp.Evaluation.HGT
 import all Depp.Evaluation.Kraft
-import all Depp.External.Buneman1974.Uniqueness
+import all Depp.External.Buneman1974.FourPoint
 import all Depp.External.LayerRhodes2017.Embedding
 import all Depp.External.PolitisRomanoWolf1999.Rate
 import all Depp.Introduction
@@ -196,15 +196,16 @@ namespace Audit
 general, in `Basic/`, and, in a conditional formalization, the propositions assumed as hypotheses.
 The traversal stops at them. -/
 meta def externalResults : List (String × Name) :=
-  [("Layer, Rhodes 2017, Lemma 2.1", ``External.LayerRhodes2017.lemma2_1),
-   ("Layer, Rhodes 2017, Lemma 2.1, last claim", ``External.LayerRhodes2017.lemma2_1_ne_zero),
-   ("Layer, Rhodes 2017, Theorem 2.2", ``External.LayerRhodes2017.theorem2_2),
+  [("Layer, Rhodes 2017, Lemma 2.2", ``External.LayerRhodes2017.lemma2_2),
+   ("Layer, Rhodes 2017, Lemma 2.2, last claim", ``External.LayerRhodes2017.lemma2_2_ne_zero),
+   ("Layer, Rhodes 2017, Theorem 2.3", ``External.LayerRhodes2017.theorem2_3),
    ("Layer, Rhodes 2017, end of Section 2", ``External.LayerRhodes2017.exists_configuration),
    ("Layer, Rhodes 2017, Theorem 3.1", ``External.LayerRhodes2017.theorem3_1),
    ("Layer, Rhodes 2017, Theorem 3.1, affine independence",
      ``External.LayerRhodes2017.theorem3_1_affineIndependent),
    ("Layer, Rhodes 2017, after Theorem 3.1", ``External.LayerRhodes2017.card_le_of_configuration),
-   ("Buneman 1974, uniqueness", ``External.Buneman1974.tree_unique),
+   ("Buneman 1974, four-point condition", ``External.Buneman1974.four_point),
+   ("Buneman 1974, Theorem 2", ``External.Buneman1974.theorem2),
    ("Politis, Romano, Wolf 1999, Assumption 2.2.1 for a mean",
      ``External.PolitisRomanoWolf1999.assumption2_2_1_sampleMean)]
 

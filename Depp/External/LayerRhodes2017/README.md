@@ -11,9 +11,9 @@ For a metric tree with positive edge lengths, Layer and Rhodes embed its nodes i
 coordinate for each edge `e`: with a base node `v`, the `e`-coordinate of the image of `u` is
 `√w(e)` when `e` lies on the path from `v` to `u` (Definition 2.1). Then:
 
-- Lemma 2.1 (`lemma2_1`, `lemma2_1_ne_zero`): the coordinates of `Ψ(u₁) - Ψ(u₂)` are `±√w(e)` on the
+- Lemma 2.2 (`lemma2_2`, `lemma2_2_ne_zero`): the coordinates of `Ψ(u₁) - Ψ(u₂)` are `±√w(e)` on the
   path between `u₁` and `u₂` and `0` elsewhere;
-- Theorem 2.2 (`theorem2_2`), its last claim: `‖Ψ(u₁) - Ψ(u₂)‖ = √d(u₁, u₂)`;
+- Theorem 2.3 (`theorem2_3`), its last claim: `‖Ψ(u₁) - Ψ(u₂)‖ = √d(u₁, u₂)`;
 - the end of Section 2 (`exists_configuration`): the images of the `n` taxa span at most `n - 1`
   dimensions, so there is a configuration of the taxa in `ℝ^(n-1)` with distances `√d`;
 - Theorem 3.1 (`theorem3_1`, `theorem3_1_affineIndependent`): any `m` nodes have images spanning an
@@ -40,7 +40,7 @@ embedding itself, `sqrtEmbedding` and `sqrtCoord`).
 
 ## The proofs
 
-Layer and Rhodes' arguments. Theorem 2.2 follows from Lemma 2.1 by the Pythagorean theorem, and
+Layer and Rhodes' arguments. Theorem 2.3 follows from Lemma 2.2 by the Pythagorean theorem, and
 the configuration in `ℝ^(n-1)` from the dimension of the affine span (a general lemma,
 [`exists_euclideanSpace_fin_dist_eq`](../../Basic/Analysis/InnerProductSpace/Configuration.lean#L45), in [`Depp/Basic/`](../../Basic)). For Theorem 3.1 the coordinate of the
 pendant edge of a taxon is nonzero at that taxon and constant on the others; Layer and Rhodes remove

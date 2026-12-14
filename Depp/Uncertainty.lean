@@ -11,9 +11,9 @@ them as gaps", `r` times; the distances `D̂_1, …, D̂_r` computed from the ma
 corrected as `D̃_i = √(m/n) (D̂_i − D̄) + D`, with `m = n / log^{0.1}(n)` and `n` the length of the
 sequence. "The √(m/n) term adjusts for the
 increased variance of estimates obtained from fewer data points." The motivation is Theorem 2.2.1
-of Politis, Romano, Wolf (1999): "the distribution of τ_b(θ̂_b − θ̂_n) converges to that of
-τ_n(θ̂_n − θ) as n → ∞ as long as b → ∞ and b/n → 0", with `τ_n = √n` "by central limit
-theorem", "which gives us the √(m/n) correction term".
+of Politis, Romano, Wolf (1999): "the distribution of τ_b(θ̂_b − θ_n) [sic: θ̂_n] converges to that of
+τ_n(θ̂_n − θ) as n → ∞ as long as b → ∞ and b/n → 0", with `τ_n = √n` "by central theorem
+limit" [sic], "which gives us the √(m/n) correction term".
 
 In Politis et al., `b` is the size of the subsample, and the factor `τ_b / τ_n = √(b/n)` is that of
 `b`; so `m` is read here as the number of sites kept. As printed, `m` sites are masked and `n − m`
@@ -118,7 +118,7 @@ theorem variance_subsample_correction {Ω : Type*} [MeasurableSpace Ω] {P : Mea
   have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
   field_simp
 
-/-- **The rate `√n`** (`ext:clt-rate`, p. 22): "by central limit theorem, for any estimator that can
+/-- **The rate `√n`** (`ext:clt-rate`, p. 22): "by central theorem limit [sic], for any estimator that can
 be described as the sum of independent random variables, `τ_n = √n` is the correct choice". -/
 theorem clt_rate {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {Y : ℕ → Ω → ℝ} (hY : MemLp (Y 0) 2 P) (hindep : iIndepFun Y P)

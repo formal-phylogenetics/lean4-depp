@@ -19,8 +19,8 @@ the split `A | Aᶜ` is named by its side `A` away from `r`. That edge lies on t
 `x` exactly when `x ∈ A`.
 
 * `sqrtEmbedding T w r`: the square root embedding `Ψ_r` of the taxa (Definition 2.1).
-* `lemma2_1`, `lemma2_1_ne_zero` (`lr:lem:posneglemma`): the coordinates of `Ψ(x) - Ψ(y)`.
-* `theorem2_2` (`lr:thm:subpath`, its last claim): `‖Ψ(x) - Ψ(y)‖ = √d(x, y)`.
+* `lemma2_2`, `lemma2_2_ne_zero` (`lr:lem:posneglemma`): the coordinates of `Ψ(x) - Ψ(y)`.
+* `theorem2_3` (`lr:thm:subpath`, its last claim): `‖Ψ(x) - Ψ(y)‖ = √d(x, y)`.
 * `exists_configuration` (`lr:sec2:config`, the end of Section 2): there is a configuration of the
   taxa in `ℝ^(n-1)` with distances `√d(x, y)`.
 * `theorem3_1` (`lr:thm:dimcor`): with positive edge lengths, the images of any `m` taxa span an
@@ -28,7 +28,7 @@ the split `A | Aᶜ` is named by its side `A` away from `r`. That edge lies on t
 * `card_le_of_configuration` (`lr:sec3:congruent`, the remark after Theorem 3.1): any configuration
   of the taxa in `ℝ^k` with these distances has `n ≤ k + 1`.
 
-Layer and Rhodes state Lemma 2.1, Theorem 2.2 and Theorem 3.1 for all the nodes of the tree,
+Layer and Rhodes state Lemma 2.2, Theorem 2.3 and Theorem 3.1 for all the nodes of the tree,
 internal ones included; DEPP uses them for its taxa, which is what is formalized.
 -/
 
@@ -62,10 +62,10 @@ theorem sqrtEmbedding_apply (T : Finset (Finset X)) (w : Finset X → ℝ) (r x 
   simp [sqrtEmbedding, sqrtCoord, e.2.1, e.2.2]
 
 omit [Fintype X] in
-/-- **Lemma 2.1** (`lr:lem:posneglemma`), for taxa: the `e`-coordinate of `Ψ(x) - Ψ(y)` is
+/-- **Lemma 2.2** (`lr:lem:posneglemma`), for taxa: the `e`-coordinate of `Ψ(x) - Ψ(y)` is
 `√w(e)` when `e` is on the path from the base to `x` and not to `y`, `-√w(e)` in the opposite case,
 and `0` otherwise. -/
-theorem lemma2_1 (T : Finset (Finset X)) (w : Finset X → ℝ) (r x y : X) (e : Edge T r) :
+theorem lemma2_2 (T : Finset (Finset X)) (w : Finset X → ℝ) (r x y : X) (e : Edge T r) :
     (sqrtEmbedding T w r x - sqrtEmbedding T w r y) e =
       (if x ∈ e.1 ∧ y ∉ e.1 then √(w e.1) else 0) -
         (if y ∈ e.1 ∧ x ∉ e.1 then √(w e.1) else 0) := by
@@ -73,14 +73,14 @@ theorem lemma2_1 (T : Finset (Finset X)) (w : Finset X → ℝ) (r x y : X) (e :
   by_cases hx : x ∈ e.1 <;> by_cases hy : y ∈ e.1 <;> simp [hx, hy]
 
 omit [Fintype X] in
-/-- **Lemma 2.1** (`lr:lem:posneglemma`), its last claim, for taxa: with a positive length, the
+/-- **Lemma 2.2** (`lr:lem:posneglemma`), its last claim, for taxa: with a positive length, the
 `e`-coordinate of `Ψ(x) - Ψ(y)` is nonzero exactly when `e` lies on the path between `x` and
 `y`. -/
-theorem lemma2_1_ne_zero (T : Finset (Finset X)) (w : Finset X → ℝ) (r x y : X) (e : Edge T r)
+theorem lemma2_2_ne_zero (T : Finset (Finset X)) (w : Finset X → ℝ) (r x y : X) (e : Edge T r)
     (he : 0 < w e.1) :
     (sqrtEmbedding T w r x - sqrtEmbedding T w r y) e ≠ 0 ↔
       (x ∈ e.1 ∧ y ∉ e.1) ∨ (y ∈ e.1 ∧ x ∉ e.1) := by
-  rw [lemma2_1]
+  rw [lemma2_2]
   have hs : 0 < √(w e.1) := Real.sqrt_pos.2 he
   by_cases hx : x ∈ e.1 <;> by_cases hy : y ∈ e.1 <;> simp [hx, hy, hs.ne']
 
@@ -110,11 +110,11 @@ theorem dist_sq_sqrtEmbedding {T : Finset (Finset X)} {w : Finset X → ℝ} (hT
     (hw : ∀ A ∈ T, 0 ≤ w A ∧ w Aᶜ = w A) (r x y : X) :
     dist (sqrtEmbedding T w r x) (sqrtEmbedding T w r y) ^ 2 = treeMetric T w x y := by
   rw [EuclideanSpace.dist_sq_eq]
-  -- by Lemma 2.1, the coordinates of `Ψ(x) - Ψ(y)` are `±√w(e)` on the path and `0` elsewhere
+  -- by Lemma 2.2, the coordinates of `Ψ(x) - Ψ(y)` are `±√w(e)` on the path and `0` elsewhere
   have h1 : ∀ e : Edge T r, dist (sqrtEmbedding T w r x e) (sqrtEmbedding T w r y e) ^ 2 =
       if (x ∈ e.1 ∧ y ∉ e.1) ∨ (y ∈ e.1 ∧ x ∉ e.1) then w e.1 else 0 := by
     intro e
-    rw [Real.dist_eq, sq_abs, ← PiLp.sub_apply, lemma2_1]
+    rw [Real.dist_eq, sq_abs, ← PiLp.sub_apply, lemma2_2]
     have hw0 := (hw e.1 e.2.1).1
     by_cases hx : x ∈ e.1 <;> by_cases hy : y ∈ e.1 <;> simp [hx, hy, Real.sq_sqrt hw0]
   simp_rw [h1]
@@ -144,9 +144,9 @@ theorem dist_sq_sqrtEmbedding {T : Finset (Finset X)} {w : Finset X → ℝ} (hT
   simp only [mem_filter, mem_compl, not_not]
   tauto
 
-/-- **Theorem 2.2** (`lr:thm:subpath`), its last claim, for taxa: the distance between the images
+/-- **Theorem 2.3** (`lr:thm:subpath`), its last claim, for taxa: the distance between the images
 of two taxa is the square root of their distance in the tree. -/
-theorem theorem2_2 {T : Finset (Finset X)} {w : Finset X → ℝ} (hT : ∀ A ∈ T, Aᶜ ∈ T)
+theorem theorem2_3 {T : Finset (Finset X)} {w : Finset X → ℝ} (hT : ∀ A ∈ T, Aᶜ ∈ T)
     (hw : ∀ A ∈ T, 0 ≤ w A ∧ w Aᶜ = w A) (r x y : X) :
     dist (sqrtEmbedding T w r x) (sqrtEmbedding T w r y) = √(treeMetric T w x y) := by
   rw [← dist_sq_sqrtEmbedding hT hw r x y, Real.sqrt_sq dist_nonneg]
@@ -164,7 +164,7 @@ theorem exists_configuration {T : Finset (Finset X)} {w : Finset X → ℝ} (hT 
   | inr h =>
     obtain ⟨r⟩ := h
     obtain ⟨φ, hφ⟩ := exists_euclideanSpace_fin_dist_eq (sqrtEmbedding T w r)
-    exact ⟨φ, fun x y => by rw [hφ, theorem2_2 hT hw]⟩
+    exact ⟨φ, fun x y => by rw [hφ, theorem2_3 hT hw]⟩
 
 /-- A family of vectors of `ℝ^κ` in which each vector has a coordinate that is nonzero on it and
 zero on the others is linearly independent. -/
@@ -250,7 +250,7 @@ theorem card_le_of_configuration {T : Finset (Finset X)} {w : Finset X → ℝ}
     obtain ⟨r⟩ := h
     have hai := (theorem3_1_affineIndependent hT (fun A hA => (hw A hA).1) r).of_forall_dist_eq
       (q := φ) fun x y => by
-        rw [hφ, theorem2_2 (fun A hA => hT.compl_mem hA)
+        rw [hφ, theorem2_3 (fun A hA => hT.compl_mem hA)
           (fun A hA => ⟨(hw A hA).1.le, (hw A hA).2⟩)]
     calc Fintype.card X ≤ finrank ℝ (vectorSpan ℝ (Set.range φ)) + 1 := hai.card_le_finrank_succ
       _ ≤ finrank ℝ (EuclideanSpace ℝ (Fin k)) + 1 := by

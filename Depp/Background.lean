@@ -1,7 +1,7 @@
 module
 
 public import Depp.Trees.Rooted
-public import Depp.External.Buneman1974.Uniqueness
+public import Depp.External.Buneman1974.FourPoint
 public import Phylogenetics.Hierarchy.Counts
 
 /-!
@@ -17,8 +17,11 @@ matches a unique tree and is called additive (Buneman 1974)."
   positive edge lengths; `isAdditive_iff_rooted`: equivalently, of a rooted tree with positive
   branch lengths, like the paper's `T`.
 * `exists_not_isAdditive` (`bg:not-all-additive`): a distance matrix need not be additive.
-* `additive_unique` (`bg:additive-unique`): an additive matrix matches a unique unrooted tree
-  (Buneman).
+* `additive_unique` (`bg:additive-unique`): an additive matrix matches a unique unrooted tree with
+  positive edge lengths. DEPP cites Buneman (1974), whose note proves the four-point
+  characterization of the metrics of trees (`External.Buneman1974.theorem2`) but not the uniqueness;
+  the proof is the library's (`Phylogenetics.TreeMetric.eq_of_treeMetric_eq`, which it attributes to
+  Buneman 1971).
 * `rooted_not_unique` (`bg:rooted-not-unique`): the rooted tree is not unique: two rooted trees on three
   taxa, with different clusters and positive branch lengths, have the same distances. The distances
   determine the tree without its root.
@@ -108,9 +111,9 @@ theorem exists_not_isAdditive : ∃ δ : Fin 3 → Fin 3 → ℝ, ¬ IsAdditive 
   rw [h] at this
   norm_num at this
 
-/-- **An additive matrix matches a unique tree** (`bg:additive-unique`, p. 19; Buneman 1974): an
-additive matrix is the matrix of exactly one unrooted tree with positive edge lengths, and
-determines its edge lengths. -/
+/-- **An additive matrix matches a unique tree** (`bg:additive-unique`, p. 19): an additive matrix is
+the matrix of exactly one unrooted tree with positive edge lengths, and determines its edge
+lengths. The proof is the library's theorem of uniqueness (attributed there to Buneman 1971). -/
 theorem additive_unique {δ : X → X → ℝ} (hδ : IsAdditive δ) :
     ∃ T : Finset (Finset X), IsUnrootedTree T ∧
       (∃ w : Finset X → ℝ, (∀ A ∈ T, 0 < w A ∧ w Aᶜ = w A) ∧ treeMetric T w = δ) ∧
@@ -121,9 +124,9 @@ theorem additive_unique {δ : X → X → ℝ} (hδ : IsAdditive δ) :
   obtain ⟨T, w, hT, hw, rfl⟩ := hδ
   refine ⟨T, hT, ⟨w, hw, rfl⟩, fun T' w' hT' hw' h => ?_⟩
   by_cases hX : 2 ≤ Fintype.card X
-  · obtain ⟨rfl, -⟩ := External.Buneman1974.tree_unique hX hT hT' hw hw' h.symm
+  · obtain ⟨rfl, -⟩ := Phylogenetics.TreeMetric.eq_of_treeMetric_eq hX hT hT' hw hw' h.symm
     refine ⟨rfl, fun w'' h'' hw'' A hA => ?_⟩
-    exact ((External.Buneman1974.tree_unique hX hT hT hw' hw'' (h.trans h''.symm)).2 A hA)
+    exact ((Phylogenetics.TreeMetric.eq_of_treeMetric_eq hX hT hT hw' hw'' (h.trans h''.symm)).2 A hA)
   · -- with at most one taxon, a side and its complement cannot both be nonempty: the trees are empty
     have hempty : ∀ T₀ : Finset (Finset X), IsUnrootedTree T₀ → T₀ = ∅ := by
       intro T₀ hT₀

@@ -12,7 +12,7 @@ Status of the formalization:
 - Every mathematical claim of the paper is stated and proved, except two cited results that are not
   formalized yet (Section 9): the convergence of the Jukes–Cantor distance (p. 19) and Theorem 2.2.1
   of Politis, Romano, Wolf (1999) (p. 22).
-- The results that the claims rest on are proved: Layer and Rhodes' embedding, Lemma 2.1, Theorems
+- The results that the claims rest on are proved: Layer and Rhodes' embedding, Lemma 2.2, Theorems
   2.2 and 3.1, by their arguments; Buneman's uniqueness, from the library `Phylogenetics`; the
   central limit theorem, from Mathlib (Section 2).
 - Nothing is assumed. `lake build` succeeds; the only `sorry`s are in the Challenge, by design;
@@ -45,8 +45,8 @@ Status of the formalization:
 | Result | Where the paper uses it | Source | Theorem in `External/` | Argument |
 | --- | --- | --- | --- | --- |
 | The square root embedding, Definition 2.1 | p. 20, for the insertion of a leaf (beyond the statement: the construction) | Layer, Rhodes 2017 | [`External.LayerRhodes2017.sqrtEmbedding`](../../Depp/External/LayerRhodes2017/Embedding.lean#L55), `sqrtCoord` | the source's construction, for the taxa, with a taxon as base node |
-| Lemma 2.1 | through Theorem 2.2 | Layer, Rhodes 2017 | [`External.LayerRhodes2017.lemma2_1`](../../Depp/External/LayerRhodes2017/Embedding.lean#L68), `lemma2_1_ne_zero` | the source's |
-| Theorem 2.2, last claim | through the configuration | Layer, Rhodes 2017 | [`External.LayerRhodes2017.theorem2_2`](../../Depp/External/LayerRhodes2017/Embedding.lean#L149) | the source's (Lemma 2.1 and Pythagoras) |
+| Lemma 2.2 | through Theorem 2.3 | Layer, Rhodes 2017 | [`External.LayerRhodes2017.lemma2_2`](../../Depp/External/LayerRhodes2017/Embedding.lean#L68), `lemma2_2_ne_zero` | the source's |
+| Theorem 2.3, last claim | through the configuration | Layer, Rhodes 2017 | [`External.LayerRhodes2017.theorem2_3`](../../Depp/External/LayerRhodes2017/Embedding.lean#L149) | the source's (Lemma 2.2 and Pythagoras) |
 | Configuration in `ℝ^(n-1)` (end of Section 2) | p. 20, "there exists a collection of points … in the R^{n−1}" | de Vienne, Aguileta, Ollier 2011; Layer, Rhodes 2017 | [`External.LayerRhodes2017.exists_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L158) | Layer and Rhodes': the affine span of `n` points has dimension at most `n − 1` |
 | Theorem 3.1 | p. 20, "requires n−1 dimensions"; p. 31 | Layer, Rhodes 2017 | [`External.LayerRhodes2017.theorem3_1`](../../Depp/External/LayerRhodes2017/Embedding.lean#L231), `theorem3_1_affineIndependent` | the source's pendant-edge coordinates (Section 7) |
 | The remark after Theorem 3.1 | p. 20, p. 31 | Layer, Rhodes 2017 | [`External.LayerRhodes2017.card_le_of_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L243) | the source's: configurations with the same distances are affinely independent together |
