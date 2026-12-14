@@ -13,7 +13,8 @@ assumptions*, Ann. Statist. 22(4) (1994) 2031–2050, Section 2.1.
 "`X_1, …, X_n` is a sample of `n` i.i.d. random variables taking values in an arbitrary sample space
 `S`. The common probability measure generating the observations is denoted `P`." `θ(P)` is real,
 `T_n = T_n(X_1, …, X_n)` is an estimator of `θ(P)`, and `J_n(P)` is "the sampling distribution of
-`τ_n(T_n − θ(P))` based on a sample of size `n` from `P`, with corresponding c.d.f. denoted `J_n(·, P)`".
+`τ_n(T_n − θ(P))` based on a sample of size `n` from `P`, with corresponding c.d.f. denoted
+`J_n(·, P)`".
 
 In Lean the observations are `X 0, X 1, …` (indexed from `0`), measurable maps on a probability
 space `(Ω, μ)`, independent (`iIndepFun X μ`) with the common law `P` (`μ.map (X i) = P`). The
@@ -63,8 +64,8 @@ def AssumptionA (P : Measure S) [IsProbabilityMeasure P] (T : (n : ℕ) → (Fin
   TendstoInDistribution (fun n (x : Fin n → S) => τ n * (T n x - θ)) atTop id
     (fun n => Measure.pi fun _ : Fin n => P) (J : Measure ℝ)
 
-/-- The subsets of size `b` of a sample of size `n`, as sets of indices: "the `N_n = C(n, b)` subsets
-of `{X_1, …, X_n}`". -/
+/-- The subsets of size `b` of a sample of size `n`, as sets of indices: "the `N_n = C(n, b)`
+subsets of `{X_1, …, X_n}`". -/
 abbrev Subsample (n b : ℕ) := {s : Finset (Fin n) // s.card = b}
 
 /-- `S_{n,i}`: the statistic `T_b` evaluated at the subset `Y_i` of the sample `x`, its elements
@@ -107,7 +108,8 @@ theorem subsamplingCdfTheta_eq_uStat (T : (n : ℕ) → (Fin n → S) → ℝ) (
     subsamplingCdfTheta T θ τ b x y = uStat (kernel T θ τ b y) x :=
   rfl
 
-variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : ℕ → Ω → S} {P : Measure S} [IsProbabilityMeasure P] {T : (n : ℕ) → (Fin n → S) → ℝ}
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : ℕ → Ω → S} {P : Measure S}
+  [IsProbabilityMeasure P] {T : (n : ℕ) → (Fin n → S) → ℝ}
 
 /-- `J_n(P)` is the law of `τ_n(T_n(X_1, …, X_n) − θ(P))`. -/
 theorem samplingDist_eq_map (hX : ∀ i, Measurable (X i)) (hindep : iIndepFun X μ)
@@ -172,8 +174,9 @@ theorem equation2_4 (hX : ∀ i, Measurable (X i)) (hindep : iIndepFun X μ)
     show -2 * ((n / b : ℕ) : ℝ) * t ^ 2 / (1 - 0) ^ 2 = -2 * (n / b : ℕ) * t ^ 2 by ring] at h
   exact h
 
-/-- **(2.4) for `t < 0`** (p. 2034): "One can obtain a similar inequality for `t < 0` by considering
-the U-statistic `−U_n(x)`": `Prob_P{U_n(x) − J_b(x, P) ≤ t} ≤ exp{−2[n/b]t²}`. -/
+/-- **(2.4) for `t < 0`** (`pr1994:eq:2.4`, p. 2034): "One can obtain a similar inequality for
+`t < 0` by considering the U-statistic `−U_n(x)`":
+`Prob_P{U_n(x) − J_b(x, P) ≤ t} ≤ exp{−2[n/b]t²}`. -/
 theorem equation2_4_neg (hX : ∀ i, Measurable (X i)) (hindep : iIndepFun X μ)
     (hlaw : ∀ i, μ.map (X i) = P) (hT : ∀ n, Measurable (T n)) (θ : ℝ) (τ : ℕ → ℝ) (b n : ℕ)
     (x : ℝ) {t : ℝ} (ht : t < 0) :

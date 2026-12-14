@@ -156,7 +156,23 @@ theorem subsampling_tendsto (hX : ∀ i, Measurable (X i)) (hindep : iIndepFun X
     (hx : ContinuousAt (cdf (J : Measure ℝ)) x) :
     TendstoInMeasure μ (fun n ω => subsamplingCdf T τ (b n) (sample X n ω) x -
       μ.real {ω' | τ n * (T n (sample X n ω') - θ) ≤ x}) atTop (fun _ => 0) := by
-  sorry
+  have hL := theorem2_2_1_i hX hindep hlaw hT hA hτ hτb hb hbn hx
+  have hJn : Tendsto (fun n => μ.real {ω' | τ n * (T n (sample X n ω') - θ) ≤ x}) atTop
+      (𝓝 (cdf (J : Measure ℝ) x)) := by
+    simp only [measureReal_le_eq_samplingCdf hX hindep hlaw hT]
+    exact tendsto_samplingCdf ((assumption2_2_1_iff_assumptionA hX hindep hlaw hT).1 hA) hx
+  rw [tendstoInMeasure_iff_measureReal_norm] at hL ⊢
+  intro ε hε
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds (hL (ε / 2) (by positivity))
+    (Eventually.of_forall fun n => measureReal_nonneg) ?_
+  filter_upwards [Metric.tendsto_nhds.1 hJn (ε / 2) (by positivity)] with n hn
+  refine measureReal_mono fun ω hω => ?_
+  simp only [Set.mem_ofPred_eq, Real.norm_eq_abs, sub_zero] at hω ⊢
+  rw [Real.dist_eq] at hn
+  have := abs_sub_le (subsamplingCdf T τ (b n) (sample X n ω) x) (cdf (J : Measure ℝ) x)
+    (μ.real {ω' | τ n * (T n (sample X n ω') - θ) ≤ x})
+  rw [abs_sub_comm (cdf (J : Measure ℝ) x)] at this
+  linarith
 
 /-- **The subsampling distribution converges uniformly** (`rem:subsample-rate`, p. 22): the claim of
 `subsampling_tendsto` uniformly in `x`, when the forgiving conditions are `τ_b/τ_n → 0` and the
@@ -170,8 +186,8 @@ theorem subsampling_tendsto_uniformly (hX : ∀ i, Measurable (X i)) (hindep : i
     (hJ : Continuous (cdf (J : Measure ℝ))) :
     TendstoInMeasure μ
       (fun n ω => ⨆ y, |subsamplingCdf T τ (b n) (sample X n ω) y -
-        μ.real {ω' | τ n * (T n (sample X n ω') - θ) ≤ y}|) atTop (fun _ => 0) := by
-  sorry
+        μ.real {ω' | τ n * (T n (sample X n ω') - θ) ≤ y}|) atTop (fun _ => 0) :=
+  theorem2_2_1_ii hX hindep hlaw hT hA hτ hτb hb hbn hJ
 
 /-- **DEPP's subsampling** (`rem:subsample-rate`, p. 22): with `τ_n = √n` and subsamples of
 `b = ⌊m⌋` observations, `m = n / log^{0.1}(n)` (DEPP's choices, with `m` read as the number of sites
@@ -186,7 +202,26 @@ theorem subsampling_tendsto_sqrt (hX : ∀ i, Measurable (X i)) (hindep : iIndep
     TendstoInMeasure μ (fun (n : ℕ) ω => subsamplingCdf T (fun n => √n) ⌊subsampleSize n⌋₊
       (sample X n ω) x - μ.real {ω' | √n * (T n (sample X n ω') - θ) ≤ x}) atTop
       (fun _ => 0) := by
-  sorry
+  have hb : Tendsto (fun n : ℕ => ⌊subsampleSize n⌋₊) atTop atTop :=
+    tendsto_nat_floor_atTop.comp subsampleSize_tendsto_atTop
+  have hbn : Tendsto (fun n : ℕ => ((⌊subsampleSize n⌋₊ : ℕ) : ℝ) / n) atTop (𝓝 0) := by
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds
+      subsampleSize_div_tendsto_zero (Eventually.of_forall fun n => by positivity) ?_
+    filter_upwards [eventually_ge_atTop 1] with n hn
+    have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
+    have hm : 0 ≤ subsampleSize n := by
+      unfold subsampleSize
+      exact div_nonneg (by linarith) (Real.rpow_nonneg (Real.log_nonneg hn') _)
+    exact div_le_div_of_nonneg_right (Nat.floor_le hm) (by linarith)
+  refine subsampling_tendsto hX hindep hlaw hT hA ?_ ?_ hb hbn hx
+  · filter_upwards [eventually_ge_atTop 1] with n hn
+    exact (Real.sqrt_pos.2 (by exact_mod_cast hn)).ne'
+  · have h := (Real.continuous_sqrt.tendsto 0).comp hbn
+    rw [Real.sqrt_zero] at h
+    refine h.congr' ?_
+    filter_upwards [eventually_ge_atTop 1] with n hn
+    simp only [Function.comp_apply]
+    rw [Real.sqrt_div' _ (Nat.cast_nonneg _)]
 
 end Subsampling
 

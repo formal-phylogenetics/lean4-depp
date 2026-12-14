@@ -34,7 +34,21 @@ variable {S : Type*} [MeasurableSpace S] {Ω : Type*} [MeasurableSpace Ω] {μ :
 theorem assumption2_2_1_iff_assumptionA (hX : ∀ i, Measurable (X i)) (hindep : iIndepFun X μ)
     (hlaw : ∀ i, μ.map (X i) = P) (hT : ∀ n, Measurable (T n)) :
     Assumption2_2_1 (fun n ω => T n (sample X n ω)) θ τ μ J ↔ AssumptionA P T θ τ J := by
-  sorry
+  have hm1 : ∀ n, Measurable fun x : Fin n → S => τ n * (T n x - θ) :=
+    fun n => measurable_const.mul ((hT n).sub_const θ)
+  have hm2 : ∀ n, Measurable fun ω => τ n * (T n (sample X n ω) - θ) :=
+    fun n => (hm1 n).comp (measurable_sample hX n)
+  have heq : (fun n => (⟨(Measure.pi fun _ : Fin n => P).map fun x => τ n * (T n x - θ),
+      inferInstance⟩ : ProbabilityMeasure ℝ)) =
+      fun n => ⟨μ.map fun ω => τ n * (T n (sample X n ω) - θ), inferInstance⟩ := by
+    funext n
+    exact Subtype.ext (samplingDist_eq_map hX hindep hlaw hT θ τ n)
+  unfold Assumption2_2_1 AssumptionA
+  constructor
+  · rintro ⟨-, hlim, htend⟩
+    exact ⟨fun n => (hm1 n).aemeasurable, hlim, heq ▸ htend⟩
+  · rintro ⟨-, hlim, htend⟩
+    exact ⟨fun n => (hm2 n).aemeasurable, hlim, heq ▸ htend⟩
 
 /-- **Theorem 2.2.1** (`prw:thm:2.2.1`), at a continuity point: under Assumption 2.2.1 for
 `θ̂_n = T_n(X_1, …, X_n)`, with `τ_b/τ_n → 0`, `b → ∞` and `b/n → 0`, the subsampling distribution
@@ -48,8 +62,9 @@ theorem theorem2_2_1_i (hX : ∀ i, Measurable (X i)) (hindep : iIndepFun X μ)
     (hb : Tendsto b atTop atTop) (hbn : Tendsto (fun n => (b n : ℝ) / n) atTop (𝓝 0)) {x : ℝ}
     (hx : ContinuousAt (cdf (J : Measure ℝ)) x) :
     TendstoInMeasure μ (fun n ω => subsamplingCdf T τ (b n) (sample X n ω) x) atTop
-      (fun _ => cdf (J : Measure ℝ) x) := by
-  sorry
+      (fun _ => cdf (J : Measure ℝ) x) :=
+  theorem2_1_i hX hindep hlaw hT ((assumption2_2_1_iff_assumptionA hX hindep hlaw hT).1 hA) hτ
+    hτb hb hbn hx
 
 /-- **Theorem 2.2.1** (`prw:thm:2.2.1`), uniformly: under the hypotheses of `theorem2_2_1_i`, if the
 limit law `J` has a continuous distribution function, then
@@ -65,6 +80,8 @@ theorem theorem2_2_1_ii (hX : ∀ i, Measurable (X i)) (hindep : iIndepFun X μ)
     TendstoInMeasure μ
       (fun n ω => ⨆ y, |subsamplingCdf T τ (b n) (sample X n ω) y -
         μ.real {ω' | τ n * (T n (sample X n ω') - θ) ≤ y}|) atTop (fun _ => 0) := by
-  sorry
+  simp only [measureReal_le_eq_samplingCdf hX hindep hlaw hT]
+  exact theorem2_1_ii hX hindep hlaw hT ((assumption2_2_1_iff_assumptionA hX hindep hlaw hT).1 hA)
+    hτ hτb hb hbn hJ
 
 end External.PolitisRomanoWolf1999

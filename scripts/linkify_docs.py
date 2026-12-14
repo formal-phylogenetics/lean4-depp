@@ -42,7 +42,8 @@ from pathlib import Path
 DOCS = ['README.md', 'docs/Depp/REPORT.md', 'docs/Depp/CREDITS.md',
         'Depp/Basic/README.md', 'Depp/External/README.md',
         'Depp/External/LayerRhodes2017/README.md', 'Depp/External/Buneman1974/README.md',
-        'Depp/External/PolitisRomanoWolf1999/README.md']
+        'Depp/External/PolitisRomanoWolf1999/README.md',
+        'Depp/External/PolitisRomano1994/README.md']
 # Namespaces in which the documents name declarations without their prefix, most specific last:
 # the paper's library, then its Challenge.
 NAMESPACES = ['Depp', 'DeppChallenge']
@@ -51,7 +52,13 @@ NAMESPACES = ['Depp', 'DeppChallenge']
 # names that paper's declaration; the first namespace that declares a name wins, and the longest
 # directory that contains the document is used. Example:
 # {'docs/PaperA': ['PaperA', 'PaperAChallenge'], 'docs/PaperB': ['PaperB', 'PaperBChallenge']}.
-NAMESPACES_BY_DIR = {}
+NAMESPACES_BY_DIR = {
+    'Depp/Basic': ['ProbabilityTheory', 'MeasureTheory'],
+    'Depp/External/PolitisRomano1994': ['ProbabilityTheory', 'MeasureTheory',
+                                        'External.PolitisRomano1994',
+                                        'External.PolitisRomano1994.Coverage'],
+    'Depp/External/PolitisRomanoWolf1999': ['External.PolitisRomanoWolf1999'],
+}
 # Top-level module names of the project: a code span naming such a module links to its file. With
 # one paper, every module is under `PaperName`: the library's (`PaperName.Main`,
 # `PaperName.Basic.…`) and the Challenge and the Solution (`PaperName.Challenge`,

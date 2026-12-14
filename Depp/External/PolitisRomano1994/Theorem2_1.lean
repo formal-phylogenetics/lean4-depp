@@ -30,13 +30,14 @@ to `1` (`tendstoInMeasure_normalized_error`), `U_n(x − ε) ≤ L_n(x) ≤ U_n(
 (`exists_continuousAt_cdf_sub_add`). For (ii), every subsequence has a further subsequence along
 which `L_n(r) → J(r, P)` almost surely at all rationals `r` at once
 (`MeasureTheory.exists_strictMono_forall_tendsto_ae`); then `L_n` converges at every point and, by
-Pólya's theorem, uniformly (`tendsto_iSup_abs_sub_samplingCdf`). The supremum in (2.2) is measurable,
-being the supremum over the rationals of right-continuous functions.
+Pólya's theorem, uniformly (`tendsto_iSup_abs_sub_samplingCdf`). The supremum in (2.2) is
+measurable, being the supremum over the rationals of right-continuous functions.
 
 The normalizing constants are nonzero from some `n` on (`∀ᶠ n in atTop, τ n ≠ 0`), which the ratio
 `τ_b/τ_n` of the hypotheses presupposes; `b` is a sequence `b : ℕ → ℕ` of subsample sizes. The
 sample space `S`, the probability space `(Ω, μ)`, the observations `X`, their law `P`, the statistic
-`T`, the parameter `θ` and the limit law `J` are as in `Depp.External.PolitisRomano1994.Subsampling`.
+`T`, the parameter `θ` and the limit law `J` are as in
+`Depp.External.PolitisRomano1994.Subsampling`.
 -/
 
 @[expose] public noncomputable section
@@ -258,7 +259,8 @@ theorem tendstoInMeasure_normalized_error (hX : ∀ i, Measurable (X i)) (hindep
     rw [abs_zero]; positivity)
   filter_upwards [h1, h2, h3, hτ] with n hn1 hn2 hn3 hn4
   set V : Ω → ℝ := fun ω => τ n * (T n (sample X n ω) - θ) with hV
-  have hVm : Measurable V := measurable_const.mul (((hT n).comp (measurable_sample hX n)).sub_const θ)
+  have hVm : Measurable V :=
+    measurable_const.mul (((hT n).comp (measurable_sample hX n)).sub_const θ)
   calc μ.real {ω | ε ≤ ‖τ (b n) * (T n (sample X n ω) - θ) - 0‖}
       ≤ μ.real ({ω | V ω ≤ a₀} ∪ {ω | V ω ≤ c₀}ᶜ) := by
         refine measureReal_mono fun ω hω => ?_
@@ -288,9 +290,9 @@ theorem tendstoInMeasure_normalized_error (hX : ∀ i, Measurable (X i)) (hindep
     _ < η := by linarith
 
 /-- The step from a countable dense set to uniform convergence in the proof of Theorem 2.1(ii):
-monotone functions with values in `[0, 1]` that converge to `J(·, P)` at the rationals converge to it
-at every point ("tends weakly"), and uniformly by Pólya's theorem when `J(·, P)` is continuous; so
-does `J_n(·, P)`, under Assumption A. Hence the functions converge uniformly to `J_n(·, P)`. -/
+monotone functions with values in `[0, 1]` that converge to `J(·, P)` at the rationals converge to
+it at every point ("tends weakly"), and uniformly by Pólya's theorem when `J(·, P)` is continuous;
+so does `J_n(·, P)`, under Assumption A. Hence the functions converge uniformly to `J_n(·, P)`. -/
 theorem tendsto_iSup_abs_sub_samplingCdf {ι : Type*} {l : Filter ι} {m : ι → ℕ}
     (hm : Tendsto m l atTop) (hA : AssumptionA P T θ τ J) (hJ : Continuous (cdf (J : Measure ℝ)))
     {F : ι → ℝ → ℝ} (hF : ∀ i, Monotone (F i)) (hF0 : ∀ i y, 0 ≤ F i y) (hF1 : ∀ i y, F i y ≤ 1)
@@ -367,8 +369,8 @@ theorem ae_tendsto_subsamplingCdfTheta_sub (hX : ∀ i, Measurable (X i))
   rw [Real.dist_eq, sub_zero]
   linarith
 
-/-- **Theorem 2.1(i)** (`pr1994:thm:2.1(i)`, p. 2033): under Assumption A, `τ_b/τ_n → 0`, `b → ∞` and
-`b/n → 0`, at a continuity point `x` of `J(·, P)`, "`L_n(x) → J(x, P)` in probability". -/
+/-- **Theorem 2.1(i)** (`pr1994:thm:2.1(i)`, p. 2033): under Assumption A, `τ_b/τ_n → 0`, `b → ∞`
+and `b/n → 0`, at a continuity point `x` of `J(·, P)`, "`L_n(x) → J(x, P)` in probability". -/
 theorem theorem2_1_i (hX : ∀ i, Measurable (X i)) (hindep : iIndepFun X μ)
     (hlaw : ∀ i, μ.map (X i) = P) (hT : ∀ n, Measurable (T n)) (hA : AssumptionA P T θ τ J)
     (hτ : ∀ᶠ n in atTop, τ n ≠ 0) (hτb : Tendsto (fun n => τ (b n) / τ n) atTop (𝓝 0))
@@ -383,10 +385,12 @@ theorem theorem2_1_i (hX : ∀ i, Measurable (X i)) (hindep : iIndepFun X μ)
   obtain ⟨δ₀, hδ₀, hcont⟩ := Metric.continuousAt_iff.1 hx (ε / 2) (by positivity)
   obtain ⟨δ, hδ, hδδ₀, hcm, hcp⟩ := exists_continuousAt_cdf_sub_add (J : Measure ℝ) x hδ₀
   have hJm : |cdf (J : Measure ℝ) (x - δ) - cdf (J : Measure ℝ) x| < ε / 2 := by
-    have := hcont (show dist (x - δ) x < δ₀ by rw [Real.dist_eq]; rw [abs_lt]; constructor <;> linarith)
+    have := hcont (show dist (x - δ) x < δ₀ by
+      rw [Real.dist_eq, abs_lt]; constructor <;> linarith)
     rwa [Real.dist_eq] at this
   have hJp : |cdf (J : Measure ℝ) (x + δ) - cdf (J : Measure ℝ) x| < ε / 2 := by
-    have := hcont (show dist (x + δ) x < δ₀ by rw [Real.dist_eq]; rw [abs_lt]; constructor <;> linarith)
+    have := hcont (show dist (x + δ) x < δ₀ by
+      rw [Real.dist_eq, abs_lt]; constructor <;> linarith)
     rwa [Real.dist_eq] at this
   -- `U_n(x ± δ) − J_b(x ± δ, P) → 0` in probability, and `J_b(x ± δ, P) → J(x ± δ, P)`
   have hUm := tendstoInMeasure_subsamplingCdfTheta_sub (θ := θ) (τ := τ) hX hindep hlaw hT hb hbn

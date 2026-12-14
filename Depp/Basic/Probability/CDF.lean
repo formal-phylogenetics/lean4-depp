@@ -71,8 +71,9 @@ theorem Monotone.tendsto_of_tendsto_dense {ι : Type*} {l : Filter ι} {F : ι �
     filter_upwards [(h d hdD).eventually (gt_mem_nhds hGd)] with i hi
     exact (hF i hd.1.le).trans_lt hi
 
-/-- **Pólya's theorem**: monotone functions with values in `[0, 1]` that converge pointwise to a
-continuous monotone function with limits `0` at `-∞` and `1` at `+∞` converge uniformly. -/
+/-- **Pólya's theorem** (`pr1994:polya`, as Politis and Romano (1994, p. 2035) cite it): monotone
+functions with values in `[0, 1]` that converge pointwise to a continuous monotone function with
+limits `0` at `-∞` and `1` at `+∞` converge uniformly. -/
 theorem tendsto_iSup_abs_sub_of_tendsto {ι : Type*} {l : Filter ι} {F : ι → ℝ → ℝ} {G : ℝ → ℝ}
     (hF : ∀ i, Monotone (F i)) (hF0 : ∀ i x, 0 ≤ F i x) (hF1 : ∀ i x, F i x ≤ 1)
     (hG : Continuous G) (hGm : Monotone G) (hGbot : Tendsto G atBot (𝓝 0))

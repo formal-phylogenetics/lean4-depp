@@ -60,7 +60,22 @@ meta def externalResults : List (String × Name) :=
    ("Buneman 1974, Theorem 2", ``External.Buneman1974.theorem2),
    ("Jukes, Cantor 1969, p. 100", ``External.JukesCantor1969.pathLength_eq_log),
    ("Politis, Romano, Wolf 1999, Assumption 2.2.1 for a mean",
-     ``External.PolitisRomanoWolf1999.assumption2_2_1_sampleMean)]
+     ``External.PolitisRomanoWolf1999.assumption2_2_1_sampleMean),
+   ("Politis, Romano 1994, (2.4)", ``External.PolitisRomano1994.equation2_4),
+   ("Politis, Romano 1994, (2.4) for t < 0", ``External.PolitisRomano1994.equation2_4_neg),
+   ("Polya's theorem, as Politis, Romano 1994 cite it", ``tendsto_iSup_abs_sub_of_tendsto),
+   ("Politis, Romano 1994, Theorem 2.1(i)", ``External.PolitisRomano1994.theorem2_1_i),
+   ("Politis, Romano 1994, Theorem 2.1(ii)", ``External.PolitisRomano1994.theorem2_1_ii),
+   ("Politis, Romano 1994, Theorem 2.1(iv), for (i)",
+     ``External.PolitisRomano1994.theorem2_1_iv_i),
+   ("Politis, Romano 1994, Theorem 2.1(iv), for (ii)",
+     ``External.PolitisRomano1994.theorem2_1_iv_ii),
+   ("Politis, Romano 1994, Theorem 2.1(iii) as printed is false",
+     ``External.PolitisRomano1994.not_theorem2_1_iii),
+   ("Politis, Romano, Wolf 1999, Theorem 2.2.1, at a continuity point",
+     ``External.PolitisRomanoWolf1999.theorem2_2_1_i),
+   ("Politis, Romano, Wolf 1999, Theorem 2.2.1, uniformly",
+     ``External.PolitisRomanoWolf1999.theorem2_2_1_ii)]
 
 /-- The results of the paper, in the order of the paper (it has no numbered results: each is a
 claim in running text, with its label). -/
@@ -93,6 +108,10 @@ meta def paperResults : List (String × Name) :=
    ("unc: the factor sqrt(m/n)", ``Depp.subsampleCorrection_eq),
    ("unc: the factor and the variance", ``Depp.variance_subsample_correction),
    ("unc: the rate sqrt(n)", ``Depp.clt_rate),
+   ("unc: the subsampling distribution converges", ``Depp.subsampling_tendsto),
+   ("unc: the subsampling distribution converges uniformly",
+     ``Depp.subsampling_tendsto_uniformly),
+   ("unc: DEPP's subsampling, tau_n = sqrt(n), b = m", ``Depp.subsampling_tendsto_sqrt),
    ("eval: HGT sum at least 17", ``Depp.hgt_sum_ge_seventeen),
    ("eval: HGT sum at least 17, unrooted", ``Depp.hgt_sum_ge_seventeen_unrooted),
    ("eval: 17 attained", ``Depp.hgt_sum_eq_seventeen),

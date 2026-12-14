@@ -6,10 +6,12 @@
 # (intro, bg: background, obj: learning objective, rem: remarks on the embedding, eq: displayed formula, impl:
 # implementation details, eval: evaluation procedure, def: definition, disc: discussion), and appears in the docstrings
 # of the Lean results. A claim the paper justifies by a citation is marked 1 with the cited result as its route.
-# `lr:` labels are those of Layer and Rhodes' arXiv TeX source (1605.01039), and `bn:`, `jukes1969:`, `prw:` mark
-# Buneman (1974), Jukes and Cantor (1969) and Politis, Romano, Wolf (1999); `prw:clt` is their Assumption 2.2.1 for a
-# sample mean, which is the central limit theorem. `eval:hgt-18` and `bg:rooted-not-unique` are findings of the formalization, not claims of
-# the paper.
+# `lr:` labels are those of Layer and Rhodes' arXiv TeX source (1605.01039), and `bn:`, `jukes1969:`, `prw:`, `pr1994:`
+# mark Buneman (1974), Jukes and Cantor (1969), Politis, Romano, Wolf (1999) and Politis, Romano (1994); `prw:clt` is their
+# Assumption 2.2.1 for a sample mean, which is the central limit theorem. `prw:thm:2.2.1` is stated from its first
+# publication, Theorem 2.1 of Politis and Romano (1994), whose parts (i), (ii) and (iv) are `pr1994:thm:2.1(...)`;
+# `pr1994:polya` is Polya's theorem as they cite it. `eval:hgt-18`, `bg:rooted-not-unique` and
+# `pr1994:thm:2.1(iii)-counterexample` are findings of the formalization, not claims of the papers.
 intro:three-quartets	claim	0
 bn:four-point	claim	0
 bn:thm2	theorem	0
@@ -33,8 +35,16 @@ impl:k-values	claim	0
 impl:k-gap	claim	0
 prw:clt	claim	0
 ext:clt-rate	claim	1	prw:clt
-prw:thm:2.2.1	theorem	0
-rem:subsample-rate	claim	0
+pr1994:assumption-A	assumption	0
+pr1994:eq:2.4	claim	0
+pr1994:polya	theorem	0
+pr1994:thm:2.1(i)	theorem	1	pr1994:eq:2.4
+pr1994:thm:2.1(ii)	theorem	1	pr1994:thm:2.1(i),pr1994:polya
+pr1994:thm:2.1(iii)	theorem	1	pr1994:thm:2.1(i)
+pr1994:thm:2.1(iii)-counterexample	finding	0
+pr1994:thm:2.1(iv)	theorem	1	pr1994:eq:2.4,pr1994:polya
+prw:thm:2.2.1	theorem	1	pr1994:thm:2.1(i),pr1994:thm:2.1(ii)
+rem:subsample-rate	claim	1	prw:thm:2.2.1
 eval:hgt-17	claim	0
 eval:hgt-18	finding	0
 def:mag-coverage	claim	0
