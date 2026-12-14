@@ -107,21 +107,57 @@ theorem subsamplingCdfTheta_eq_uStat (T : (n : ℕ) → (Fin n → S) → ℝ) (
     subsamplingCdfTheta T θ τ b x y = uStat (kernel T θ τ b y) x :=
   rfl
 
-variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
-  {X : ℕ → Ω → S} {P : Measure S} [IsProbabilityMeasure P] {T : (n : ℕ) → (Fin n → S) → ℝ}
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : ℕ → Ω → S} {P : Measure S} [IsProbabilityMeasure P] {T : (n : ℕ) → (Fin n → S) → ℝ}
 
 /-- `J_n(P)` is the law of `τ_n(T_n(X_1, …, X_n) − θ(P))`. -/
 theorem samplingDist_eq_map (hX : ∀ i, Measurable (X i)) (hindep : iIndepFun X μ)
     (hlaw : ∀ i, μ.map (X i) = P) (hT : ∀ n, Measurable (T n)) (θ : ℝ) (τ : ℕ → ℝ) (n : ℕ) :
     samplingDist P T θ τ n = μ.map fun ω => τ n * (T n (sample X n ω) - θ) := by
-  sorry
+  have hs : Measurable fun ω (i : Fin n) => X (i : ℕ) ω := measurable_pi_iff.2 fun i => hX _
+  have hf : Measurable fun x : Fin n → S => τ n * (T n x - θ) :=
+    measurable_const.mul ((hT n).sub_const θ)
+  rw [samplingDist, ← iIndepFun.map_comp_eq_pi hX hindep hlaw (g := fun i : Fin n => (i : ℕ))
+    Fin.val_injective, Measure.map_map hf hs]
+  rfl
+
+instance (P : Measure S) [IsProbabilityMeasure P] (T : (n : ℕ) → (Fin n → S) → ℝ) (θ : ℝ)
+    (τ : ℕ → ℝ) (n : ℕ) : IsProbabilityMeasure (samplingDist P T θ τ n) := by
+  unfold samplingDist
+  infer_instance
+
+theorem measurable_kernel (hT : ∀ n, Measurable (T n)) (θ : ℝ) (τ : ℕ → ℝ) (b : ℕ) (x : ℝ) :
+    Measurable (kernel T θ τ b x) :=
+  Measurable.ite (measurableSet_le (measurable_const.mul ((hT b).sub_const θ)) measurable_const)
+    measurable_const measurable_const
+
+omit [MeasurableSpace S] [IsProbabilityMeasure P] in
+theorem kernel_mem_Icc (θ : ℝ) (τ : ℕ → ℝ) (b : ℕ) (x : ℝ) (y : Fin b → S) :
+    kernel T θ τ b x y ∈ Set.Icc 0 1 := by
+  unfold kernel
+  split_ifs <;> simp
+
+/-- The kernel of `U_n(x)` has the mean `J_b(x, P)`. -/
+theorem integral_kernel (hT : ∀ n, Measurable (T n)) (θ : ℝ) (τ : ℕ → ℝ) (b : ℕ) (x : ℝ) :
+    ∫ y, kernel T θ τ b x y ∂(Measure.pi fun _ : Fin b => P) = samplingCdf P T θ τ b x := by
+  have hf : Measurable fun y : Fin b → S => τ b * (T b y - θ) :=
+    measurable_const.mul ((hT b).sub_const θ)
+  have hset : MeasurableSet {y : Fin b → S | τ b * (T b y - θ) ≤ x} :=
+    measurableSet_le hf measurable_const
+  have hk : kernel T θ τ b x = Set.indicator {y | τ b * (T b y - θ) ≤ x} 1 := by
+    funext y
+    simp [kernel, Set.indicator_apply]
+  rw [hk, integral_indicator_one hset, samplingCdf, cdf_eq_real, samplingDist,
+    measureReal_def, measureReal_def, Measure.map_apply hf measurableSet_Iic]
+  rfl
 
 /-- `E[U_n(x)] = J_b(x, P)` (p. 2034), for `b ≤ n`. -/
 theorem integral_subsamplingCdfTheta (hX : ∀ i, Measurable (X i)) (hindep : iIndepFun X μ)
     (hlaw : ∀ i, μ.map (X i) = P) (hT : ∀ n, Measurable (T n)) (θ : ℝ) (τ : ℕ → ℝ) {b n : ℕ}
     (hbn : b ≤ n) (x : ℝ) :
     μ[fun ω => subsamplingCdfTheta T θ τ b (sample X n ω) x] = samplingCdf P T θ τ b x := by
-  sorry
+  rw [← integral_kernel hT θ τ b x]
+  exact integral_uStat hX hindep hlaw hbn (measurable_kernel hT θ τ b x)
+    (kernel_mem_Icc θ τ b x)
 
 /-- **(2.4)** (`pr1994:eq:2.4`, p. 2034): "By an inequality of Hoeffding [see Serfling (1980),
 Theorem A, page 201]: for any `t > 0`, `Prob_P{U_n(x) − J_b(x, P) ≥ t} ≤ exp{−2[n/b]t²}`." -/
@@ -130,7 +166,11 @@ theorem equation2_4 (hX : ∀ i, Measurable (X i)) (hindep : iIndepFun X μ)
     (x : ℝ) {t : ℝ} (ht : 0 < t) :
     μ.real {ω | t ≤ subsamplingCdfTheta T θ τ b (sample X n ω) x - samplingCdf P T θ τ b x} ≤
       Real.exp (-2 * (n / b : ℕ) * t ^ 2) := by
-  sorry
+  have h := measureReal_uStat_sub_ge_le hX hindep hlaw b n (measurable_kernel hT θ τ b x)
+    (kernel_mem_Icc θ τ b x) ht.le
+  rw [integral_kernel hT θ τ b x,
+    show -2 * ((n / b : ℕ) : ℝ) * t ^ 2 / (1 - 0) ^ 2 = -2 * (n / b : ℕ) * t ^ 2 by ring] at h
+  exact h
 
 /-- **(2.4) for `t < 0`** (p. 2034): "One can obtain a similar inequality for `t < 0` by considering
 the U-statistic `−U_n(x)`": `Prob_P{U_n(x) − J_b(x, P) ≤ t} ≤ exp{−2[n/b]t²}`. -/
@@ -139,6 +179,22 @@ theorem equation2_4_neg (hX : ∀ i, Measurable (X i)) (hindep : iIndepFun X μ)
     (x : ℝ) {t : ℝ} (ht : t < 0) :
     μ.real {ω | subsamplingCdfTheta T θ τ b (sample X n ω) x - samplingCdf P T θ τ b x ≤ t} ≤
       Real.exp (-2 * (n / b : ℕ) * t ^ 2) := by
-  sorry
+  have hm : Measurable fun y => -kernel T θ τ b x y := (measurable_kernel hT θ τ b x).neg
+  have hb : ∀ y, -kernel T θ τ b x y ∈ Set.Icc (-1) 0 := fun y => by
+    have := kernel_mem_Icc (T := T) θ τ b x y
+    exact ⟨by linarith [this.2], by linarith [this.1]⟩
+  have h := measureReal_uStat_sub_ge_le hX hindep hlaw b n hm hb (neg_nonneg.2 ht.le)
+  have hneg : ∀ ω, uStat (fun y => -kernel T θ τ b x y) (fun i : Fin n => X i ω) =
+      -uStat (kernel T θ τ b x) (fun i : Fin n => X i ω) := fun ω => uStat_neg _ _
+  simp only [hneg] at h
+  rw [integral_neg, integral_kernel hT θ τ b x,
+    show -2 * ((n / b : ℕ) : ℝ) * (-t) ^ 2 / (0 - -1) ^ 2 = -2 * (n / b : ℕ) * t ^ 2 by ring] at h
+  refine le_of_eq_of_le ?_ h
+  congr 1
+  ext ω
+  have e : subsamplingCdfTheta T θ τ b (sample X n ω) x =
+      uStat (kernel T θ τ b x) (fun i : Fin n => X i ω) := rfl
+  simp only [Set.mem_ofPred_eq, e]
+  constructor <;> intro h' <;> linarith
 
 end External.PolitisRomano1994
