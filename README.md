@@ -1,5 +1,7 @@
 # DEPP (Jiang, Balaban, Zhu, Mirarab 2023), in Lean
 
+[![Lean Action CI](https://github.com/formal-phylogenetics/lean4-depp/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/formal-phylogenetics/lean4-depp/actions/workflows/lean_action_ci.yml)
+
 A Lean 4 formalization of Yueyu Jiang, Metin Balaban, Qiyun Zhu and Siavash Mirarab (2023), "DEPP:
 Deep Learning Enables Extending Species Trees using Single Genes", *Systematic Biology* 72(1):17–34,
 [doi:10.1093/sysbio/syac031](https://doi.org/10.1093/sysbio/syac031).
