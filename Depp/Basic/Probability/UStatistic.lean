@@ -26,7 +26,7 @@ block under the same number of permutations (`sum_perm_map_eq`). By the convexit
 variables with values in `[a, c]` and mean `EU` (`iIndepFun.blocks`, `iIndepFun.map_comp_eq_pi`), to
 which Hoeffding's lemma (`ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc`) applies.
 
-* `uStat`: the U-statistic; `uStat_neg`: that of `-h` is `-uStat h`.
+* `uStat`: the U-statistic; `uStat_neg`: that of `-h` is `-uStat h`; `measurable_uStat`.
 * `integral_uStat`: its mean is `∫ h d(μ^b)` when `b ≤ n`.
 * `hasSubgaussianMGF_uStat_sub`, `measureReal_uStat_sub_ge_le`: Hoeffding's inequality.
 -/
@@ -49,6 +49,12 @@ def uStat {b n : ℕ} (h : (Fin b → S) → ℝ) (x : Fin n → S) : ℝ :=
 theorem uStat_neg {b n : ℕ} (h : (Fin b → S) → ℝ) (x : Fin n → S) :
     uStat (fun y => -h y) x = -uStat h x := by
   simp [uStat, Finset.sum_neg_distrib]
+
+theorem measurable_uStat {b n : ℕ} {h : (Fin b → S) → ℝ} (hh : Measurable h) :
+    Measurable (uStat h : (Fin n → S) → ℝ) := by
+  unfold uStat
+  refine measurable_const.mul (Finset.measurable_sum _ fun s _ => hh.comp ?_)
+  exact measurable_pi_iff.2 fun j => measurable_pi_apply _
 
 /-- Independent observations with a common law `μ`, taken at distinct indices, have the product
 law. -/
