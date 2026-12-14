@@ -1,7 +1,7 @@
 module
 
 public import Depp.Defs
-public import Depp.External.PolitisRomanoWolf1999.Rate
+public import Depp.External.PolitisRomanoWolf1999.Subsampling
 
 /-!
 # Uncertainty: the subsampling correction
@@ -10,10 +10,10 @@ DEPP, *Uncertainty calculation* (pp. 21–22): "For each query, we randomly sele
 them as gaps", `r` times; the distances `D̂_1, …, D̂_r` computed from the masked sequences are
 corrected as `D̃_i = √(m/n) (D̂_i − D̄) + D`, with `m = n / log^{0.1}(n)` and `n` the length of the
 sequence. "The √(m/n) term adjusts for the
-increased variance of estimates obtained from fewer data points." The motivation is Theorem 2.2.1
-of Politis, Romano, Wolf (1999): "the distribution of τ_b(θ̂_b − θ_n) [sic: θ̂_n] converges to that of
-τ_n(θ̂_n − θ) as n → ∞ as long as b → ∞ and b/n → 0", with `τ_n = √n` "by central theorem
-limit" [sic], "which gives us the √(m/n) correction term".
+increased variance of estimates obtained from fewer data points." DEPP's motivation (p. 22) is
+Theorem 2.2.1 of Politis, Romano, Wolf (1999), in its words: "the distribution of τ_b(θ̂_b − θ_n)
+[sic: θ̂_n] converges to that of τ_n(θ̂_n − θ) as n → ∞ as long as b → ∞ and b/n → 0", with
+`τ_n = √n` "by central theorem limit" [sic], "which gives us the √(m/n) correction term".
 
 In Politis et al., `b` is the size of the subsample, and the factor `τ_b / τ_n = √(b/n)` is that of
 `b`; so `m` is read here as the number of sites kept. As printed, `m` sites are masked and `n − m`
@@ -27,6 +27,11 @@ kept, and then `(n − m)/n → 1`, against the theorem's `b/n → 0`.
   distributed variables with finite variance, `√(m/n)` times the error of the mean of `m` of them
   has the variance of the error of the mean of `n`.
 * `clt_rate` (`ext:clt-rate`): the rate `√n` for a sample mean.
+* `subsampling_tendsto`, `subsampling_tendsto_uniformly` (`rem:subsample-rate`): the distribution of
+  `τ_b(θ̂_b − θ̂_n)` over the subsets of size `b` of the sample converges to that of
+  `τ_n(θ̂_n − θ)`, by Theorem 2.2.1 of Politis et al.
+* `subsampling_tendsto_sqrt` (`rem:subsample-rate`): the same with DEPP's choices, `τ_n = √n` and
+  subsamples of `⌊m⌋` observations, `m = n / log^{0.1}(n)`.
 -/
 
 @[expose] public noncomputable section
@@ -35,7 +40,7 @@ namespace Depp
 
 open MeasureTheory ProbabilityTheory Filter Topology
 open DeppChallenge (subsampleSize)
-open External.PolitisRomanoWolf1999
+open External.PolitisRomanoWolf1999 External.PolitisRomano1994
 
 /-- **The subsample size grows** (`rem:subsample-rate`, p. 21): `m = n / log^{0.1}(n) → ∞`. -/
 theorem subsampleSize_tendsto_atTop :
@@ -126,5 +131,63 @@ theorem clt_rate {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabili
     Assumption2_2_1 (sampleMean Y) P[Y 0] (fun n => √n) P
       ⟨gaussianReal 0 (Var[Y 0; P]).toNNReal, inferInstance⟩ :=
   assumption2_2_1_sampleMean hY hindep hident
+
+section Subsampling
+
+variable {S : Type*} [MeasurableSpace S] {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+  [IsProbabilityMeasure μ] {X : ℕ → Ω → S} {P : Measure S} [IsProbabilityMeasure P]
+  {T : (n : ℕ) → (Fin n → S) → ℝ} {θ : ℝ} {J : ProbabilityMeasure ℝ}
+
+/-- **The subsampling distribution converges** (`rem:subsample-rate`, p. 22): "For a statistically
+consistent estimator `θ̂_n` of a parameter `θ` based on `n` data points, if there is some rate of
+convergence `τ_n` such that `τ_n(θ̂_n − θ)` weakly converges to some distribution as `n → ∞`
+(Assumption 2.2.1 of Politis et al. 1999), then, under forgiving conditions, the distribution of
+`τ_b(θ̂_b − θ_n)` [sic: `θ̂_n`] converges to that of `τ_n(θ̂_n − θ)` as `n → ∞` as long as `b → ∞` and
+`b/n → 0` (see Theorem 2.2.1 in Politis et al. 1999)". The estimator is `θ̂_n = T_n(X_1, …, X_n)` for
+independent observations with a common law; its consistency is not needed. The distribution of
+`τ_b(θ̂_b − θ̂_n)` is the subsampling distribution `L_n`, over the subsets of size `b` of the sample;
+the forgiving conditions are `τ_b/τ_n → 0` and, at the point `x`, the continuity of the limit law's
+distribution function. Then `L_n(x) − Prob{τ_n(θ̂_n − θ) ≤ x} → 0` in probability. -/
+theorem subsampling_tendsto (hX : ∀ i, Measurable (X i)) (hindep : iIndepFun X μ)
+    (hlaw : ∀ i, μ.map (X i) = P) (hT : ∀ n, Measurable (T n)) {τ : ℕ → ℝ} {b : ℕ → ℕ}
+    (hA : Assumption2_2_1 (fun n ω => T n (sample X n ω)) θ τ μ J)
+    (hτ : ∀ᶠ n in atTop, τ n ≠ 0) (hτb : Tendsto (fun n => τ (b n) / τ n) atTop (𝓝 0))
+    (hb : Tendsto b atTop atTop) (hbn : Tendsto (fun n => (b n : ℝ) / n) atTop (𝓝 0)) {x : ℝ}
+    (hx : ContinuousAt (cdf (J : Measure ℝ)) x) :
+    TendstoInMeasure μ (fun n ω => subsamplingCdf T τ (b n) (sample X n ω) x -
+      μ.real {ω' | τ n * (T n (sample X n ω') - θ) ≤ x}) atTop (fun _ => 0) := by
+  sorry
+
+/-- **The subsampling distribution converges uniformly** (`rem:subsample-rate`, p. 22): the claim of
+`subsampling_tendsto` uniformly in `x`, when the forgiving conditions are `τ_b/τ_n → 0` and the
+continuity of the limit law's distribution function:
+`sup_x |L_n(x) − Prob{τ_n(θ̂_n − θ) ≤ x}| → 0` in probability. -/
+theorem subsampling_tendsto_uniformly (hX : ∀ i, Measurable (X i)) (hindep : iIndepFun X μ)
+    (hlaw : ∀ i, μ.map (X i) = P) (hT : ∀ n, Measurable (T n)) {τ : ℕ → ℝ} {b : ℕ → ℕ}
+    (hA : Assumption2_2_1 (fun n ω => T n (sample X n ω)) θ τ μ J)
+    (hτ : ∀ᶠ n in atTop, τ n ≠ 0) (hτb : Tendsto (fun n => τ (b n) / τ n) atTop (𝓝 0))
+    (hb : Tendsto b atTop atTop) (hbn : Tendsto (fun n => (b n : ℝ) / n) atTop (𝓝 0))
+    (hJ : Continuous (cdf (J : Measure ℝ))) :
+    TendstoInMeasure μ
+      (fun n ω => ⨆ y, |subsamplingCdf T τ (b n) (sample X n ω) y -
+        μ.real {ω' | τ n * (T n (sample X n ω') - θ) ≤ y}|) atTop (fun _ => 0) := by
+  sorry
+
+/-- **DEPP's subsampling** (`rem:subsample-rate`, p. 22): with `τ_n = √n` and subsamples of
+`b = ⌊m⌋` observations, `m = n / log^{0.1}(n)` (DEPP's choices, with `m` read as the number of sites
+kept, as in the module's documentation), the conditions of
+`subsampling_tendsto` on `τ` and `b` hold, so that under Assumption 2.2.1 with the rate `√n`,
+`L_n(x) − Prob{√n(θ̂_n − θ) ≤ x} → 0` in probability at every continuity point `x` of the limit
+law. -/
+theorem subsampling_tendsto_sqrt (hX : ∀ i, Measurable (X i)) (hindep : iIndepFun X μ)
+    (hlaw : ∀ i, μ.map (X i) = P) (hT : ∀ n, Measurable (T n))
+    (hA : Assumption2_2_1 (fun n ω => T n (sample X n ω)) θ (fun n => √n) μ J) {x : ℝ}
+    (hx : ContinuousAt (cdf (J : Measure ℝ)) x) :
+    TendstoInMeasure μ (fun (n : ℕ) ω => subsamplingCdf T (fun n => √n) ⌊subsampleSize n⌋₊
+      (sample X n ω) x - μ.real {ω' | √n * (T n (sample X n ω') - θ) ≤ x}) atTop
+      (fun _ => 0) := by
+  sorry
+
+end Subsampling
 
 end Depp
