@@ -37,31 +37,31 @@ distance between the points Φ(t_i) and Φ(t_j) equals to √d_ij"
 ([`Depp.sqrt_embedding_unrooted`](../../Embedding/Existence.lean#L54), [`Depp.sqrt_embedding`](../../Embedding/Existence.lean#L62)); "The Layer and Rhodes (2017) (LR)
 formulation requires n−1 dimensions" ([`Depp.card_sub_one_le_of_sqrt_embedding`](../../Embedding/Dimension.lean#L50)); and "in LR
 embeddings, adding a leaf would require simply dividing one of the n−1 dimensions into two
-dimensions, leaving the rest of the embeddings intact" ([`Depp.lr_insertion`](../../Embedding/Insertion.lean#L601), which uses the
+dimensions, leaving the rest of the embeddings intact" ([`Depp.lr_insertion`](../../Embedding/Insertion.lean#L591), which uses the
 embedding itself, [`sqrtEmbedding`](Embedding.lean#L68) and [`sqrtCoord`](Embedding.lean#L63)).
 
 ## The proofs
 
 lean4-layer2017 states the paper for a tree given as a graph, a Mathlib `SimpleGraph` with a length
-for each edge, and for all its nodes ([`Layer2017Challenge.sqrtEmbedding`](https://github.com/formal-phylogenetics/lean4-layer2017/blob/4cdbc4f434cc54c76e59f761119312449780a806/Layer2017/Defs.lean#L70)). Theorem 2 and the remark
+for each edge, and for all its nodes ([`Layer2017Challenge.sqrtEmbedding`](https://github.com/formal-phylogenetics/lean4-layer2017/blob/b6493a576c904c14bf1bc8ee7fa4967b63076c7f/Layer2017/Defs.lean#L70)). Theorem 2 and the remark
 after it are proved from its theorems:
 
 | Lean | Statement | Proved from |
 | --- | --- | --- |
-| [`External.LayerRhodes2017.theorem2_affineIndependent`](Embedding.lean#L377) | Theorem 2, as the affine independence of the images of the taxa (`layer2017:thm:dimcor`) | [`Layer2017.theorem2_affineIndependent`](https://github.com/formal-phylogenetics/lean4-layer2017/blob/4cdbc4f434cc54c76e59f761119312449780a806/Layer2017/Features.lean#L148), Theorem 2 for any set of nodes, by Layer and Rhodes' induction |
+| [`External.LayerRhodes2017.theorem2_affineIndependent`](Embedding.lean#L377) | Theorem 2, as the affine independence of the images of the taxa (`layer2017:thm:dimcor`) | [`Layer2017.theorem2_affineIndependent`](https://github.com/formal-phylogenetics/lean4-layer2017/blob/b6493a576c904c14bf1bc8ee7fa4967b63076c7f/Layer2017/Features.lean#L148), Theorem 2 for any set of nodes, by Layer and Rhodes' induction |
 | [`External.LayerRhodes2017.theorem2`](Embedding.lean#L399) | Theorem 2 (`layer2017:thm:dimcor`) | the affine independence above |
-| [`External.LayerRhodes2017.card_le_of_configuration`](Embedding.lean#L415) | the remark after Theorem 2 (`layer2017:sec3:congruent`) | [`Layer2017.card_le_of_configuration`](https://github.com/formal-phylogenetics/lean4-layer2017/blob/4cdbc4f434cc54c76e59f761119312449780a806/Layer2017/Features.lean#L240), which lean4-layer2017 states with Figure 2 (`layer2017:fig:tet`), and [`Layer2017.dist_sqrtEmbedding`](https://github.com/formal-phylogenetics/lean4-layer2017/blob/4cdbc4f434cc54c76e59f761119312449780a806/Layer2017/Embedding.lean#L310) (Theorem 1) |
+| [`External.LayerRhodes2017.card_le_of_configuration`](Embedding.lean#L415) | the remark after Theorem 2 (`layer2017:sec3:congruent`) | [`Layer2017.card_le_of_configuration`](https://github.com/formal-phylogenetics/lean4-layer2017/blob/b6493a576c904c14bf1bc8ee7fa4967b63076c7f/Layer2017/Features.lean#L240), which lean4-layer2017 states with Figure 2 (`layer2017:fig:tet`), and [`Layer2017.dist_sqrtEmbedding`](https://github.com/formal-phylogenetics/lean4-layer2017/blob/b6493a576c904c14bf1bc8ee7fa4967b63076c7f/Layer2017/Embedding.lean#L310) (Theorem 1) |
 
 They are proved on the tree of the split family as a graph. Rooted at the base taxon `r`, the sides
 of `T` away from `r` form a laminar family ([`isLaminar_awaySides`](Embedding.lean#L195)), whose graph
-[`Phylogenetics.SplitsEquivalence.lamGraph`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/XTree.lean#L169), in the library `Phylogenetics`, is a tree
-([`Phylogenetics.SplitsEquivalence.lamGraph_isTree`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/XTree.lean#L293)): its nodes are these sides and the set of all
+[`Phylogenetics.SplitsEquivalence.lamGraph`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/XTree.lean#L138), in the library `Phylogenetics`, is a tree
+([`Phylogenetics.SplitsEquivalence.lamGraph_isTree`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/XTree.lean#L262)): its nodes are these sides and the set of all
 taxa, and its edges join each side to the least node above it. It has one edge for each split
 ([`edgeEquiv`](Embedding.lean#L269)), which gets the length of the split ([`edgeWeight`](Embedding.lean#L273)), and each taxon is placed at its
 label, the least node that contains it, distinct taxa at distinct labels ([`label_injective`](Embedding.lean#L332)). The
 edge of the split with side `A` is on the path from the root to the label of `x` exactly when
-`x ∈ A` ([`mem_pathEdges_toEdge`](Embedding.lean#L291), from [`Layer2017.mem_pathEdges_iff`](https://github.com/formal-phylogenetics/lean4-layer2017/blob/4cdbc4f434cc54c76e59f761119312449780a806/Layer2017/Tree/Path.lean#L77) and
-[`Phylogenetics.SplitsEquivalence.lam_reachable_deleteEdges_iff`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/XTree.lean#L267)). So Layer and Rhodes' embedding of
+`x ∈ A` ([`mem_pathEdges_toEdge`](Embedding.lean#L291), from [`Layer2017.mem_pathEdges_iff`](https://github.com/formal-phylogenetics/lean4-layer2017/blob/b6493a576c904c14bf1bc8ee7fa4967b63076c7f/Layer2017/Tree/Path.lean#L77) and
+[`Phylogenetics.SplitsEquivalence.lam_reachable_deleteEdges_iff`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/XTree.lean#L236)). So Layer and Rhodes' embedding of
 the nodes, with the root as base node, is at the labels the embedding of the taxa with its
 coordinates renamed ([`sqrtEmbedding_eq`](Embedding.lean#L321)), and the tree distances between the labels are the tree
 metric of `T` ([`treeDist_label`](Embedding.lean#L356)).
@@ -71,4 +71,4 @@ under complement, with nonnegative lengths. Such a family need not be a tree, an
 theorems ask for a tree with positive lengths, so these are proved here by Layer and Rhodes'
 arguments: Lemma 1 from the definition, Theorem 1 from Lemma 1 by the Pythagorean theorem, and the
 configuration from the dimension of the affine span, by lean4-layer2017's general lemma
-[`exists_euclideanSpace_fin_dist_eq`](https://github.com/formal-phylogenetics/lean4-layer2017/blob/4cdbc4f434cc54c76e59f761119312449780a806/Layer2017/Basic/Analysis/InnerProductSpace/Configuration.lean#L48).
+[`exists_euclideanSpace_fin_dist_eq`](https://github.com/formal-phylogenetics/lean4-layer2017/blob/b6493a576c904c14bf1bc8ee7fa4967b63076c7f/Layer2017/Basic/Analysis/InnerProductSpace/Configuration.lean#L48).

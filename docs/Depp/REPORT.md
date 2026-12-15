@@ -58,8 +58,8 @@ Status of the formalization:
 | Lemma 1 | through Theorem 1 | Layer, Rhodes 2017 | [`External.LayerRhodes2017.lemma1`](../../Depp/External/LayerRhodes2017/Embedding.lean#L81), [`External.LayerRhodes2017.lemma1_ne_zero`](../../Depp/External/LayerRhodes2017/Embedding.lean#L92) | the source's |
 | Theorem 1, last claim | through the configuration | Layer, Rhodes 2017 | [`External.LayerRhodes2017.theorem1`](../../Depp/External/LayerRhodes2017/Embedding.lean#L162) | the source's (Lemma 1 and Pythagoras) |
 | Configuration in `ℝ^(n-1)` (end of Section 2) | p. 20, "there exists a collection of points … in the R^{n−1}" | de Vienne, Aguileta, Ollier 2011; Layer, Rhodes 2017 | [`External.LayerRhodes2017.exists_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L171) | Layer and Rhodes': the affine span of `n` points has dimension at most `n − 1` |
-| Theorem 2 | p. 20, "requires n−1 dimensions"; p. 31 | Layer, Rhodes 2017 | [`External.LayerRhodes2017.theorem2`](../../Depp/External/LayerRhodes2017/Embedding.lean#L399), [`External.LayerRhodes2017.theorem2_affineIndependent`](../../Depp/External/LayerRhodes2017/Embedding.lean#L377) | from lean4-layer2017's Theorem 2 for the nodes of a tree, [`Layer2017.theorem2_affineIndependent`](https://github.com/formal-phylogenetics/lean4-layer2017/blob/4cdbc4f434cc54c76e59f761119312449780a806/Layer2017/Features.lean#L148) (the source's induction), on the tree of the split family as a graph ([`External.LayerRhodes2017.sqrtEmbedding_eq`](../../Depp/External/LayerRhodes2017/Embedding.lean#L321)) |
-| The remark after Theorem 2 | p. 20, p. 31 | Layer, Rhodes 2017 | [`External.LayerRhodes2017.card_le_of_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L415) | from lean4-layer2017's [`Layer2017.card_le_of_configuration`](https://github.com/formal-phylogenetics/lean4-layer2017/blob/4cdbc4f434cc54c76e59f761119312449780a806/Layer2017/Features.lean#L240), on the same tree, whose distances between the taxa are the tree metric ([`External.LayerRhodes2017.treeDist_label`](../../Depp/External/LayerRhodes2017/Embedding.lean#L356)) |
+| Theorem 2 | p. 20, "requires n−1 dimensions"; p. 31 | Layer, Rhodes 2017 | [`External.LayerRhodes2017.theorem2`](../../Depp/External/LayerRhodes2017/Embedding.lean#L399), [`External.LayerRhodes2017.theorem2_affineIndependent`](../../Depp/External/LayerRhodes2017/Embedding.lean#L377) | from lean4-layer2017's Theorem 2 for the nodes of a tree, [`Layer2017.theorem2_affineIndependent`](https://github.com/formal-phylogenetics/lean4-layer2017/blob/b6493a576c904c14bf1bc8ee7fa4967b63076c7f/Layer2017/Features.lean#L148) (the source's induction), on the tree of the split family as a graph ([`External.LayerRhodes2017.sqrtEmbedding_eq`](../../Depp/External/LayerRhodes2017/Embedding.lean#L321)) |
+| The remark after Theorem 2 | p. 20, p. 31 | Layer, Rhodes 2017 | [`External.LayerRhodes2017.card_le_of_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L415) | from lean4-layer2017's [`Layer2017.card_le_of_configuration`](https://github.com/formal-phylogenetics/lean4-layer2017/blob/b6493a576c904c14bf1bc8ee7fa4967b63076c7f/Layer2017/Features.lean#L240), on the same tree, whose distances between the taxa are the tree metric ([`External.LayerRhodes2017.treeDist_label`](../../Depp/External/LayerRhodes2017/Embedding.lean#L356)) |
 | The four-point condition; Theorem 2 of the note | p. 19, where the note is cited for the uniqueness of the tree, which it does not state (E2) | Buneman 1974 | [`External.Buneman1974.four_point`](../../Depp/External/Buneman1974/FourPoint.lean#L36), [`External.Buneman1974.theorem2`](../../Depp/External/Buneman1974/FourPoint.lean#L42) | the library `Phylogenetics`; its proof of Theorem 2 joins neighbours instead of following Buneman's induction (Section 7) |
 | The Jukes–Cantor model (p. 99), on a rooted tree | p. 19 | Jukes, Cantor 1969 | [`External.JukesCantor1969.siteLaw`](../../Depp/External/JukesCantor1969/Consistency.lean#L46), [`External.JukesCantor1969.jcProb`](../../Depp/External/JukesCantor1969/Model.lean#L47) | the model built from independent replacements along the branches, with the law of the model ([`External.JukesCantor1969.sum_inputProb_states_eq`](../../Depp/External/JukesCantor1969/Model.lean#L425)) |
 | "μ = 3/4 ln (3/(3 − 4p))" (p. 100) | p. 19 | Jukes, Cantor 1969 | [`External.JukesCantor1969.pathLength_eq_log`](../../Depp/External/JukesCantor1969/Consistency.lean#L103) | stated by Jukes and Cantor without proof; two taxa differ only if a branch between them is replaced, and then with probability `3/4` ([`External.JukesCantor1969.sum_inputProb_pattern_ne`](../../Depp/External/JukesCantor1969/Model.lean#L320)) |
@@ -79,7 +79,7 @@ configuration in `ℝ^(n-1)` are stated here for any family of sides closed unde
 nonnegative lengths, which need not be a tree, and are proved by Layer and Rhodes' arguments.
 
 The uniqueness of the unrooted tree of a tree metric with positive edge lengths, for which DEPP
-cites Buneman (1974), is the library's [`Phylogenetics.TreeMetric.eq_of_treeMetric_eq`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/Metric.lean#L386), which the
+cites Buneman (1974), is the library's [`Phylogenetics.TreeMetric.eq_of_treeMetric_eq`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/Metric.lean#L384), which the
 library attributes to Buneman (1971) and proves by his argument on quartets; [`Depp.additive_unique`](../../Depp/Background.lean#L127)
 uses it directly.
 
@@ -111,9 +111,9 @@ and (ii), and not the coverage of part (iii).
 | Fact | Where | In the formalization |
 | --- | --- | --- |
 | The distances of a rooted tree are those of its unrooted tree | throughout | [`Depp.rootedMetric_eq_treeMetric`](../../Depp/Trees/Rooted.lean#L78) |
-| `n` points of a Euclidean space have a congruent copy in `ℝ^(n-1)` | p. 20 | [`exists_euclideanSpace_fin_dist_eq`](https://github.com/formal-phylogenetics/lean4-layer2017/blob/4cdbc4f434cc54c76e59f761119312449780a806/Layer2017/Basic/Analysis/InnerProductSpace/Configuration.lean#L48) (lean4-layer2017) |
-| Families with the same distances are affinely independent together | p. 20 | [`AffineIndependent.of_forall_dist_eq`](https://github.com/formal-phylogenetics/lean4-layer2017/blob/4cdbc4f434cc54c76e59f761119312449780a806/Layer2017/Basic/Analysis/InnerProductSpace/Configuration.lean#L101) (lean4-layer2017) |
-| A resolved quartet tree is one of three on four taxa | p. 19 | [`Phylogenetics.card_treesOn`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/Splits.lean#L373) |
+| `n` points of a Euclidean space have a congruent copy in `ℝ^(n-1)` | p. 20 | [`exists_euclideanSpace_fin_dist_eq`](https://github.com/formal-phylogenetics/lean4-layer2017/blob/b6493a576c904c14bf1bc8ee7fa4967b63076c7f/Layer2017/Basic/Analysis/InnerProductSpace/Configuration.lean#L48) (lean4-layer2017) |
+| Families with the same distances are affinely independent together | p. 20 | [`AffineIndependent.of_forall_dist_eq`](https://github.com/formal-phylogenetics/lean4-layer2017/blob/b6493a576c904c14bf1bc8ee7fa4967b63076c7f/Layer2017/Basic/Analysis/InnerProductSpace/Configuration.lean#L101) (lean4-layer2017) |
+| A resolved quartet tree is one of three on four taxa | p. 19 | [`Phylogenetics.card_treesOn`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/Splits.lean#L568) |
 | The strong law of large numbers | p. 19, "asymptotically converges" | Mathlib's `ProbabilityTheory.strong_law_ae` |
 
 ### Does the paper use each cited result correctly?
@@ -165,7 +165,7 @@ The citation: Buneman's note, *A note on the metric properties of trees*, J. Com
 17 (1974) 48–50, states that the distances of a tree satisfy the four-point condition and proves, in
 its Theorem 2, that a metric satisfying it is the metric of a tree. It does not state that the tree
 is unique. The uniqueness is the library's
-[`Phylogenetics.TreeMetric.eq_of_treeMetric_eq`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/Metric.lean#L386),
+[`Phylogenetics.TreeMetric.eq_of_treeMetric_eq`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/Metric.lean#L384),
 which the library attributes to Buneman (1971), and the formalization states what the note proves
 ([`External.Buneman1974.four_point`](../../Depp/External/Buneman1974/FourPoint.lean#L36),
 [`External.Buneman1974.theorem2`](../../Depp/External/Buneman1974/FourPoint.lean#L42)).
@@ -201,7 +201,7 @@ labels. Inserting a leaf on an edge `e` divides `e` into two edges and adds a pe
 old taxa's coordinate on `e` becomes a pair, the old coordinate times a fixed unit vector of the
 plane of the two halves, their other coordinates are unchanged, and their coordinate on the new
 pendant edge is `0`. So the substance of the remark, that the rest of the embedding is intact,
-holds, with one dimension divided into two and one more added ([`Depp.lr_insertion`](../../Depp/Embedding/Insertion.lean#L601)). The remark is
+holds, with one dimension divided into two and one more added ([`Depp.lr_insertion`](../../Depp/Embedding/Insertion.lean#L591)). The remark is
 imprecise, not wrong.
 
 ### E6. The subsample size, pp. 21–22
@@ -314,7 +314,7 @@ hypotheses of their theorem, Assumption A and `b → ∞` only; its Lean stateme
 - **Trees.** The paper's rooted tree `T` is a hierarchy of clusters of `Phylogenetics`, with the
   length `ℓ C` of the branch above each cluster `C ≠ X`, and `d_ij` is `rootedMetric H ℓ i j`, the
   total length of the branches above the clusters containing exactly one of `i`, `j`. Unrooted trees
-  are split families, with [`Phylogenetics.treeMetric`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/Metric.lean#L40), and [`Depp.rootedMetric_eq_treeMetric`](../../Depp/Trees/Rooted.lean#L78) bridges
+  are split families, with [`Phylogenetics.treeMetric`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/Metric.lean#L40), and [`Depp.rootedMetric_eq_treeMetric`](../../Depp/Trees/Rooted.lean#L78) bridges
   the two. Additive matrices are those of unrooted trees with positive edge lengths, or equivalently
   of rooted trees with positive branch lengths ([`Depp.isAdditive_iff_rooted`](../../Depp/Background.lean#L57)).
 - **The Jukes–Cantor model** (p. 19). The sites are independent and identically distributed, each
@@ -366,7 +366,7 @@ that proves a cited result differs from its source's own:
 
 | Result | The source's argument | The formalization's | Why |
 | --- | --- | --- | --- |
-| Buneman 1974, Theorem 2 | Buneman's induction, through the triple that maximizes `d(p,r) + d(q,r) − d(p,q)` | The library's, by joining neighbours ([`Phylogenetics.FourPoint.exists_tree_of_isFourPoint`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/FourPoint.lean#L802)) | A cited result may be proved by a theorem of a library; no claim of DEPP uses it |
+| Buneman 1974, Theorem 2 | Buneman's induction, through the triple that maximizes `d(p,r) + d(q,r) − d(p,q)` | The library's, by joining neighbours ([`Phylogenetics.FourPoint.exists_tree_of_isFourPoint`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/FourPoint.lean#L802)) | A cited result may be proved by a theorem of a library; no claim of DEPP uses it |
 
 ## 8. What each result depends on
 
@@ -377,7 +377,7 @@ Generated from [`scripts/Audit.lean`](../../scripts/Audit.lean). Every result us
 | --- | --- | --- |
 | Three quartet topologies | [`Depp.three_quartet_topologies`](../../Depp/Introduction.lean#L24) | none |
 | Not every matrix is additive | [`Depp.exists_not_isAdditive`](../../Depp/Background.lean#L117) | none |
-| An additive matrix matches a unique tree | [`Depp.additive_unique`](../../Depp/Background.lean#L127) | none (the library's [`Phylogenetics.TreeMetric.eq_of_treeMetric_eq`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/10b63503e039bd264af3d7a6f9b680b67d77fb00/Phylogenetics/Tree/Metric.lean#L386)) |
+| An additive matrix matches a unique tree | [`Depp.additive_unique`](../../Depp/Background.lean#L127) | none (the library's [`Phylogenetics.TreeMetric.eq_of_treeMetric_eq`](https://github.com/formal-phylogenetics/lean4-phylogenetics/blob/20f36114cc17a2e4a40c12185693c7ceef19c1ce/Phylogenetics/Tree/Metric.lean#L384)) |
 | The rooted tree is not unique | [`Depp.rooted_not_unique`](../../Depp/Background.lean#L153) | none |
 | The JC distances converge to additivity | [`Depp.jc_consistency`](../../Depp/Background.lean#L189) | [`External.JukesCantor1969.pathLength_eq_log`](../../Depp/External/JukesCantor1969/Consistency.lean#L103) |
 | The square root embedding | [`Depp.sqrt_embedding`](../../Depp/Embedding/Existence.lean#L62), [`Depp.sqrt_embedding_unrooted`](../../Depp/Embedding/Existence.lean#L54) | [`External.LayerRhodes2017.exists_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L171) |
@@ -385,7 +385,7 @@ Generated from [`scripts/Audit.lean`](../../scripts/Audit.lean). Every result us
 | The estimated distance | [`Depp.estimated_distance`](../../Depp/Embedding/Existence.lean#L175) | none |
 | `n − 1` dimensions are needed | [`Depp.card_sub_one_le_of_sqrt_embedding`](../../Depp/Embedding/Dimension.lean#L50), [`Depp.card_sub_one_le_of_sqrt_embedding_unrooted`](../../Depp/Embedding/Dimension.lean#L41) | [`External.LayerRhodes2017.card_le_of_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L415) |
 | `n − 1` dimensions are needed and enough; after insertion; the loss | [`Depp.exists_sqrt_embedding_iff`](../../Depp/Embedding/Dimension.lean#L61), [`Depp.not_sqrt_embedding_after_insertion`](../../Depp/Embedding/Dimension.lean#L73), [`Depp.exists_loss_eq_zero_iff`](../../Depp/Embedding/Dimension.lean#L92) | [`External.LayerRhodes2017.exists_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L171), [`External.LayerRhodes2017.card_le_of_configuration`](../../Depp/External/LayerRhodes2017/Embedding.lean#L415) |
-| Inserting a leaf in an LR embedding | [`Depp.lr_insertion`](../../Depp/Embedding/Insertion.lean#L601) | none (it uses the definitions `sqrtEmbedding`, `sqrtCoord`) |
+| Inserting a leaf in an LR embedding | [`Depp.lr_insertion`](../../Depp/Embedding/Insertion.lean#L591) | none (it uses the definitions `sqrtEmbedding`, `sqrtCoord`) |
 | The default size | [`Depp.defaultEmbeddingSize_spec`](../../Depp/Embedding/Size.lean#L33), [`Depp.defaultEmbeddingSize_eq`](../../Depp/Embedding/Size.lean#L57), [`Depp.defaultEmbeddingSize_eq_128_iff`](../../Depp/Embedding/Size.lean#L65), [`Depp.defaultEmbeddingSize_eq_512_iff`](../../Depp/Embedding/Size.lean#L85), [`Depp.defaultEmbeddingSize_10575`](../../Depp/Embedding/Size.lean#L110), `Depp.embedding_gap` | none |
 | The subsample size and its correction | [`Depp.subsampleSize_tendsto_atTop`](../../Depp/Uncertainty.lean#L46), [`Depp.subsampleSize_div_tendsto_zero`](../../Depp/Uncertainty.lean#L67), [`Depp.subsampleCorrection_eq`](../../Depp/Uncertainty.lean#L84), [`Depp.variance_subsample_correction`](../../Depp/Uncertainty.lean#L108) | none |
 | The rate `√n` | [`Depp.clt_rate`](../../Depp/Uncertainty.lean#L128) | [`External.PolitisRomanoWolf1999.assumption2_2_1_sampleMean`](../../Depp/External/PolitisRomanoWolf1999/Rate.lean#L42) |

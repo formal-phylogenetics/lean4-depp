@@ -378,16 +378,6 @@ theorem isSpecial_of_oldPart {S : Finset (Option X)}
   rw [← mem_oldPart, ← mem_oldPart]
   rcases h with h | h | h | h <;> rw [h] <;> simp [hxy]
 
-omit [Fintype X] [DecidableEq X] in
-theorem compatible_swap {α : Type*} [Fintype α] [DecidableEq α] {S S' : Finset α}
-    (h : S ⊆ S' ∨ S' ⊆ S ∨ Disjoint S S' ∨ S ∪ S' = univ) :
-    S' ⊆ S ∨ S ⊆ S' ∨ Disjoint S' S ∨ S' ∪ S = univ := by
-  rcases h with h | h | h | h
-  · exact Or.inr (Or.inl h)
-  · exact Or.inl h
-  · exact Or.inr (Or.inr (Or.inl h.symm))
-  · exact Or.inr (Or.inr (Or.inr (by rw [union_comm]; exact h)))
-
 /-- The new tree is an unrooted tree. -/
 theorem insertLeaf_isUnrootedTree (hT : IsUnrootedTree T) (hA : A ∈ T) :
     IsUnrootedTree (insertLeaf T A) := by
@@ -460,7 +450,7 @@ theorem insertLeaf_isUnrootedTree (hT : IsUnrootedTree T) (hA : A ∈ T) :
       rcases hspec S' hS2 with ⟨B', hB', ⟨hB'A, hB'Ac⟩, rfl⟩ | h2
     · exact compatible_liftSide_liftSide hS hA hB hBA hB' hB'A
     · exact compatible_liftSide_special hS hA hB hBA hBAc h2
-    · exact compatible_swap (compatible_liftSide_special hS hA hB' hB'A hB'Ac h1)
+    · exact Compatible.symm (compatible_liftSide_special hS hA hB' hB'A hB'Ac h1)
     · exact compatible_of_isSpecial (isSpecial_of_oldPart h1) (isSpecial_of_oldPart h2)
   exact ⟨hne, fun S h => hne _ (hcompl S h), hcompl, hsing, hcompat⟩
 

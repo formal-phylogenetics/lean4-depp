@@ -13,19 +13,19 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "Phylogenetics"
 git = "https://github.com/formal-phylogenetics/lean4-phylogenetics"
-rev = "10b63503e039bd264af3d7a6f9b680b67d77fb00"
+rev = "20f36114cc17a2e4a40c12185693c7ceef19c1ce"
 
 # The hub of this paper: Phylogenetic placement.
 [[require]]
 name = "PhyloPlacement"
 git = "https://github.com/formal-phylogenetics/lean4-phylo-placement"
-rev = "994f5ababb6d3c540b31e9002b6a14dadb8ca4c6"
+rev = "f8700df98c8dc4ec5bb9e07ebdbac5ea97c9328f"
 
 # Layer, Rhodes 2017, which this paper builds on.
 [[require]]
 name = "Layer2017"
 git = "https://github.com/formal-phylogenetics/lean4-layer2017"
-rev = "4cdbc4f434cc54c76e59f761119312449780a806"
+rev = "b6493a576c904c14bf1bc8ee7fa4967b63076c7f"
 
 [[require]]
 name = "mathlib"
